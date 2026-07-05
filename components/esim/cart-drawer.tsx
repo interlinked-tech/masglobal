@@ -389,28 +389,7 @@ export function CartDrawer() {
                 {loading ? 'Redirigiendo…' : 'Pagar'}
               </button>
 
-              <div style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 6,
-                color: '#1c6b3f',
-                fontSize: 12.5,
-                fontWeight: 500,
-                marginBottom: 6,
-              }}>
-                <LeafIcon />
-                <span>
-                  El 5% de esta compra va a{' '}
-                  <Link
-                    href="/raiz-del-lugar"
-                    onClick={close}
-                    style={{ color: '#1c6b3f', fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: 2 }}
-                  >
-                    Raíz del Lugar
-                  </Link>
-                </span>
-              </div>
+              {/* TODO: programa social masGlobal — restaurar badge de impacto cuando esté definido */}
 
               <p style={{
                 textAlign: 'center',

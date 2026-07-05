@@ -318,7 +318,8 @@ export default async function HomePage() {
             { n: '01', bg: '#d3f00a', fg: '#0d3b54', fgSub: '#3a5240', title: 'Elige tu plan',    sub: 'Por país o región. Filtra por duración y datos hasta encontrar el plan que se ajuste a tu viaje.' },
             { n: '02', bg: '#0d3b54', fg: '#d3f00a', fgSub: 'rgba(255,255,255,.65)', title: 'Paga seguro',      sub: 'Cifrado de extremo a extremo. Paga con tu tarjeta de crédito o débito, sin vueltas ni letras chiquitas.' },
             { n: '03', bg: '#f9100c', fg: '#fff',    fgSub: 'rgba(255,255,255,.82)', title: 'Recibe tu QR',    sub: 'Llega a tu correo. Escanéalo, activa tu eSIM y listo. Conectado antes de aterrizar.' },
-            { n: '04', bg: '#2f6f4e', fg: '#d3f00a', fgSub: 'rgba(255,255,255,.8)',  title: 'Ya estás ayudando', sub: 'El 5% de tu compra ya está apoyando Raíz del Lugar: comunidades, conservación y economía local de nuestra región. Sin que hagas nada extra.' },
+            // TODO: paso 04 — programa social masGlobal (descomentar cuando esté definido)
+            // { n: '04', bg: '#1B1F3B', fg: '#FFB100', fgSub: 'rgba(255,255,255,.8)', title: 'Conectado al mundo', sub: '...' },
           ].map(({ n, bg, fg, fgSub, title, sub }) => (
             <div
               key={n}
@@ -373,7 +374,7 @@ export default async function HomePage() {
         <LandingPlanes packages={packages} regionalPackages={regionalPackages} />
       </div>
 
-      {/* ── ¿POR QUÉ UAIRA? ──────────────────────────────────────────── */}
+      {/* ── ¿POR QUÉ masGlobal? ──────────────────────────────────────── */}
       <div style={{ ...SECTION, paddingBottom: 0 }}>
         <h2
           style={{
@@ -428,7 +429,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          {/* UAIRA card */}
+          {/* masGlobal card */}
           <div
             style={{
               background: '#0d3b54',
@@ -455,7 +456,7 @@ export default async function HomePage() {
                 marginBottom: 14,
               }}
             >
-              Con UAIRA
+              Con masGlobal
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 11, position: 'relative' }}>
               {['Precio fijo, sin sorpresas', 'Activas con un QR en 60s', '5% siembra vida donde viajas'].map(t => (
@@ -476,8 +477,8 @@ export default async function HomePage() {
         </div>
       </div>
 
-      {/* ── RAÍZ DEL LUGAR ────────────────────────────────────────────── */}
-      <div
+      {/* TODO: programa social masGlobal — restaurar esta sección con el programa real */}
+      {false && <div
         id="raiz"
         style={{
           maxWidth: 1120,
@@ -616,7 +617,7 @@ export default async function HomePage() {
               />
               <Image
                 src="/images/artesana-raiz.jpg"
-                alt="Artesana tejiendo en telar tradicional, representando a las comunidades locales que apoya Raíz del Lugar"
+                alt="Artesana tejiendo en telar tradicional"
                 fill
                 style={{ objectFit: 'cover', objectPosition: 'center 15%' }}
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -625,7 +626,7 @@ export default async function HomePage() {
 
           </div>
         </div>
-      </div>
+      </div>}
 
       {/* ── TESTIMONIAL ───────────────────────────────────────────────── */}
       <div

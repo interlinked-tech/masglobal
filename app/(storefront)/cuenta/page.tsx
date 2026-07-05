@@ -42,8 +42,8 @@ export default async function AccountPage() {
 
   return (
     <div style={{
-      background: '#fbf3e4',
-      color: '#0d3b54',
+      background: '#F4F4F4',
+      color: '#1B1F3B',
       fontFamily: 'var(--font-sans)',
       minHeight: '100vh',
       overflowX: 'hidden',
@@ -91,57 +91,7 @@ export default async function AccountPage() {
           </div>
         </div>
 
-        {/* Impact banner */}
-        {totalImpact > 0 && (
-          <>
-            <div style={{
-              borderRadius: 24, overflow: 'hidden',
-              background: 'linear-gradient(150deg,#2f6f4e,#24563d)',
-              display: 'flex', flexWrap: 'wrap', alignItems: 'stretch',
-              marginBottom: 14,
-            }}>
-              <div style={{ flex: '1 1 340px', padding: 'clamp(20px,2.6vw,30px)' }}>
-                {/* Badge */}
-                <div style={{
-                  display: 'inline-flex', alignItems: 'center', gap: 7,
-                  fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '.08em',
-                  textTransform: 'uppercase', color: '#d3f00a',
-                  border: '1px solid rgba(211,240,10,.4)',
-                  padding: '5px 11px', borderRadius: 100,
-                }}>
-                  <LeafIcon />
-                  Tu impacto Raíz del Lugar
-                </div>
-
-                {/* Amount */}
-                <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10, marginTop: 14 }}>
-                  <span style={{
-                    fontFamily: 'var(--font-bricolage)', fontWeight: 800,
-                    fontSize: 'clamp(42px,6vw,64px)', lineHeight: .85, color: '#d3f00a',
-                  }}>
-                    ${totalImpact.toFixed(2)}
-                  </span>
-                  <span style={{ fontSize: 14, color: 'rgba(255,255,255,.82)', fontWeight: 600, marginBottom: 6 }}>
-                    aportados en total
-                  </span>
-                </div>
-                <p style={{ fontSize: 13.5, color: 'rgba(255,255,255,.78)', margin: '12px 0 0', maxWidth: 380, lineHeight: 1.45 }}>
-                  Cada viaje que hiciste dejó una raíz. Gracias por viajar con propósito.
-                </p>
-              </div>
-            </div>
-            <Link
-              href="/raiz-del-lugar"
-              style={{
-                display: 'inline-flex', alignItems: 'center', gap: 6,
-                fontSize: 13, fontWeight: 700, color: '#2f6f4e',
-                textDecoration: 'none', marginBottom: 30,
-              }}
-            >
-              Conoce el programa →
-            </Link>
-          </>
-        )}
+        {/* TODO: programa social masGlobal — restaurar impact banner cuando esté definido */}
 
         {/* eSIM list with tabs */}
         <AccountEsims orders={orders ?? []} />

@@ -3,7 +3,7 @@ import { LegalPage, H2, P, UL, LI, CalloutBox } from '@/components/legal/legal-p
 
 export const metadata = {
   title: 'Política de Reembolsos',
-  description: 'Condiciones de reembolso para planes de eSIM UAIRA.',
+  description: 'Condiciones de reembolso para planes de eSIM masGlobal.',
 }
 
 export default function PoliticaReembolsosPage() {
@@ -35,12 +35,12 @@ export default function PoliticaReembolsosPage() {
 
       <H2>3. Problemas de entrega del QR</H2>
       <P>Si no recibiste el código QR por email después de tu compra, o si el QR no funciona al escanearlo, <strong>primero contáctanos</strong>: lo resolvemos. Si después de nuestros intentos de solución el problema persiste y el eSIM nunca pudo instalarse, aplicamos reembolso completo sin restricción de plazo.</P>
-      <P>Revisa también la carpeta de spam. El email de entrega llega desde <code style={{ fontFamily: 'var(--font-mono)', fontSize: 13, background: '#f0e8da', padding: '2px 5px', borderRadius: 4 }}>no-reply@uaira.mx</code>.</P>
+      <P>Revisa también la carpeta de spam. El email de entrega llega desde <code style={{ fontFamily: 'var(--font-mono)', fontSize: 13, background: '#f0e8da', padding: '2px 5px', borderRadius: 4 }}>no-reply@masg.global</code>.</P>
 
       <H2>4. Cómo solicitar un reembolso</H2>
-      <P>Escribe a <a href="mailto:hola@uaira.mx" style={{ color: '#2f6f4e', fontWeight: 700 }}>hola@uaira.mx</a> con el asunto <strong>"Solicitud de reembolso"</strong> e incluye:</P>
+      <P>Escribe a <a href="mailto:hola@masg.global" style={{ color: '#2f6f4e', fontWeight: 700 }}>hola@masg.global</a> con el asunto <strong>"Solicitud de reembolso"</strong> e incluye:</P>
       <UL>
-        <LI>El email de tu cuenta UAIRA.</LI>
+        <LI>El email de tu cuenta masGlobal.</LI>
         <LI>El ID de tu pedido (lo encuentras en <Link href="/cuenta" style={{ color: '#2f6f4e', fontWeight: 700 }}>Mis eSIMs</Link> o en el email de confirmación).</LI>
         <LI>Una descripción breve del motivo.</LI>
       </UL>
@@ -50,7 +50,7 @@ export default function PoliticaReembolsosPage() {
       <P>Los reembolsos aprobados se acreditan en el mismo método de pago que usaste (tarjeta de crédito o débito vía Stripe). El tiempo de acreditación lo determina tu banco, habitualmente entre 3 y 7 días hábiles tras la aprobación de nuestra parte.</P>
 
       <H2>6. Contacto</H2>
-      <P>¿Tienes dudas sobre esta política? Escríbenos a <a href="mailto:hola@uaira.mx" style={{ color: '#2f6f4e', fontWeight: 700 }}>hola@uaira.mx</a> o visita nuestro <Link href="/ayuda" style={{ color: '#2f6f4e', fontWeight: 700 }}>Centro de Ayuda</Link>.</P>
+      <P>¿Tienes dudas sobre esta política? Escríbenos a <a href="mailto:hola@masg.global" style={{ color: '#2f6f4e', fontWeight: 700 }}>hola@masg.global</a> o visita nuestro <Link href="/ayuda" style={{ color: '#2f6f4e', fontWeight: 700 }}>Centro de Ayuda</Link>.</P>
     </LegalPage>
   )
 }

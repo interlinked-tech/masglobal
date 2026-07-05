@@ -218,23 +218,12 @@ function EsimCard({ esim }: { esim: FlatEsim }) {
         {showUsage ? (
           <div>
             <EsimUsage iccid={esim.iccid} expiresAt={esim.expires_at} />
-            <div style={{
-              marginTop: 14, paddingTop: 13,
-              borderTop: '1px dashed #e4d9c5',
-              display: 'flex', alignItems: 'center', gap: 7,
-              fontSize: 11.5, color: '#2f6f4e', fontWeight: 700,
-            }}>
-              <LeafIcon />
-              ${esim.raizAmount.toFixed(2)} aportados a Raíz del Lugar
-            </div>
+            {/* TODO: programa social masGlobal — restaurar badge de impacto */}
           </div>
         ) : (
           <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 8 }}>
             <div style={{ fontSize: 13, color: '#9aa6ac', fontWeight: 600 }}>{idleNote}</div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 11.5, color: '#2f6f4e', fontWeight: 700 }}>
-              <LeafIcon />
-              ${esim.raizAmount.toFixed(2)} aportados a Raíz del Lugar
-            </div>
+            {/* TODO: programa social masGlobal — restaurar badge de impacto */}
           </div>
         )}
       </div>

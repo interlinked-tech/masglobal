@@ -10,13 +10,11 @@ const FAQS = [
     q: '¿Mi teléfono es compatible?',
     a: 'La mayoría de los equipos desde 2018 soportan eSIM (iPhone XS+, Pixel 3+, Galaxy S20+ y más). Puedes verificarlo en Ajustes → General → Información y buscar el campo "EID" o "Número de eSIM".',
   },
-  {
-    q: '¿Qué es Raíz del Lugar exactamente?',
-    a: 'Es nuestro programa de impacto: el 5% de cada compra financia comunidades locales y conservación ambiental. Ya incluido en el precio que pagas, no es una donación aparte ni un botón al final.',
-  },
+  // TODO: programa social masGlobal — reemplazar cuando esté definido
+  // { q: '¿Qué es el programa de impacto de masGlobal?', a: '...' },
   {
     q: '¿Puedo seguir usando WhatsApp y mi número?',
-    a: 'Sí. Tu línea principal sigue activa para llamadas y mensajes; UAIRA te da los datos. Usas WhatsApp, mapas y todo con normalidad, sin cambiar tarjeta.',
+    a: 'Sí. Tu línea principal sigue activa para llamadas y mensajes; masGlobal te da los datos. Usas WhatsApp, mapas y todo con normalidad, sin cambiar tarjeta.',
   },
 ]
 

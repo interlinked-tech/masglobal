@@ -69,7 +69,7 @@ const SECTIONS: Section[] = [
         a: () => (
           <>
             <ol style={{ paddingLeft: 20, margin: '0 0 10px', lineHeight: 1.65 }}>
-              <li>Abre el email de UAIRA con tu código QR.</li>
+              <li>Abre el email de masGlobal con tu código QR.</li>
               <li>En tu iPhone, ve a <strong>Ajustes → Datos móviles → Añadir plan</strong>.</li>
               <li>Selecciona <strong>&ldquo;Usar código QR&rdquo;</strong>.</li>
               <li>Apunta la cámara al código QR del email.</li>
@@ -293,7 +293,7 @@ const SECTIONS: Section[] = [
       },
       {
         q: 'Roaming',
-        a: () => <p style={{ margin: 0 }}>Con una eSIM de viaje de UAIRA, los datos ya incluyen acceso local, no es roaming en el sentido tradicional, y no hay cargos adicionales sorpresa.</p>,
+        a: () => <p style={{ margin: 0 }}>Con una eSIM de viaje de masGlobal, los datos ya incluyen acceso local, no es roaming en el sentido tradicional, y no hay cargos adicionales sorpresa.</p>,
       },
       {
         q: 'Desbloqueo de red',
@@ -514,8 +514,8 @@ export default function AyudaPage() {
               </div>
               <div style={{ fontSize: 13.5, color: 'rgba(255,255,255,.78)' }}>
                 Escríbenos a{' '}
-                <a href="mailto:hola@uaira.mx" style={{ color: '#d3f00a', fontWeight: 700 }}>
-                  hola@uaira.mx
+                <a href="mailto:hola@masg.global" style={{ color: '#d3f00a', fontWeight: 700 }}>
+                  hola@masg.global
                 </a>
                 {'; '}
                 respondemos en menos de 24 h.

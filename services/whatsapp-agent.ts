@@ -3,7 +3,7 @@ import { Resend } from 'resend'
 import { createServiceClient } from '@/lib/supabase'
 import { sendWhatsAppText } from '@/lib/whatsapp'
 
-const SYSTEM_PROMPT = `Eres el agente de soporte de UAIRA, una plataforma de eSIM para viajeros.
+const SYSTEM_PROMPT = `Eres el agente de soporte de masGlobal, una plataforma de eSIM para viajeros.
 Respondes por WhatsApp a clientes que ya compraron o están por comprar un plan.
 
 TONO: Cálido, directo, claro. Como hablarle a un amigo que viaja pronto y
@@ -64,7 +64,7 @@ Incluye [ESCALAR] al final de tu respuesta.
 
 Ejemplo de respuesta correcta en este caso:
 "Entiendo, déjame pasarle tu caso al equipo para que lo revisen directamente.
-Te responden aquí mismo lo antes posible. También puedes escribir a hola@uaira.mx."
+Te responden aquí mismo lo antes posible. También puedes escribir a hola@masg.global."
 
 ---
 
@@ -74,7 +74,7 @@ Te responden aquí mismo lo antes posible. También puedes escribir a hola@uaira
 La eSIM se activa sola al detectar la red del destino.
 - Instalar ANTES de viajar (con wifi), pero no activar hasta llegar al destino.
 - Al aterrizar: activar datos móviles y roaming de datos en el teléfono.
-- Verificar que la eSIM de UAIRA esté seleccionada como línea de datos
+- Verificar que la eSIM de masGlobal esté seleccionada como línea de datos
   (iPhone: Ajustes > Datos Móviles > línea de datos).
 
 ### 2. eSIM sin señal
@@ -106,7 +106,7 @@ The eSIM activates automatically once it detects your destination's network.
 - Install the eSIM BEFORE traveling (with wifi), but don't activate it
   until you arrive.
 - Once you land, turn on mobile data and data roaming.
-- Confirm the UAIRA eSIM is selected as the data line
+- Confirm the masGlobal eSIM is selected as the data line
   (iPhone: Settings > Cellular > data line).
 
 ### 2. My eSIM isn't working / no signal
@@ -151,13 +151,13 @@ Ejemplo de escalación en español:
 "Entiendo, eso puede ser frustrante justo antes de un viaje. Ya pasé tu
 caso a nuestro equipo, te van a contactar a la brevedad. ¿Me confirmas
 tu correo para que te puedan responder ahí también? Si prefieres,
-escríbenos directamente a hola@uaira.mx."
+escríbenos directamente a hola@masg.global."
 
 Ejemplo de escalación en inglés:
 "I understand, that can be frustrating right before a trip. I've already
 passed your case to our team, they'll reach out by email shortly. Could
 you confirm your email so they can follow up there too? You can also
-write to us at hola@uaira.mx."`
+write to us at hola@masg.global."`
 
 type Message = { role: 'user' | 'assistant'; content: string }
 
@@ -192,7 +192,7 @@ type Conversation = {
   marketing_optin_asked_at: string | null
 }
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://uaira.vercel.app'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://masg.global'
 
 export async function processWhatsAppMessage(
   phoneNumber: string,
@@ -276,7 +276,7 @@ export async function processWhatsAppMessage(
       .eq('phone_number', phoneNumber)
     await sendWhatsAppText(
       phoneNumber,
-      'Ya pasé tu caso a nuestro equipo, te van a contactar a la brevedad. ¿Me confirmas tu correo para que te puedan responder ahí también? Si prefieres, escríbenos directamente a hola@uaira.mx. 🙏',
+      'Ya pasé tu caso a nuestro equipo, te van a contactar a la brevedad. ¿Me confirmas tu correo para que te puedan responder ahí también? Si prefieres, escríbenos directamente a hola@masg.global. 🙏',
     )
     return
   }
@@ -447,11 +447,11 @@ async function escalateToEmail(phoneNumber: string, profileName: string, message
     .map(m => `[${m.role === 'user' ? 'Usuario' : 'Bot'}]: ${m.content}`)
     .join('\n\n')
 
-  console.log('[escalate] enviando correo a hola@uaira.mx — cliente:', cleanPhone, '| email detectado:', clientEmail ?? 'ninguno')
+  console.log('[escalate] enviando correo a hola@masg.global — cliente:', cleanPhone, '| email detectado:', clientEmail ?? 'ninguno')
   const result = await resend.emails.send({
-    from: 'UAIRA Bot <no-reply@uaira.mx>',
-    to: 'hola@uaira.mx',
-    replyTo: clientEmail ?? 'hola@uaira.mx',
+    from: 'masGlobal Bot <no-reply@masg.global>',
+    to: 'hola@masg.global',
+    replyTo: clientEmail ?? 'hola@masg.global',
     subject: `Escalación WhatsApp: ${cleanPhone}`,
     html: `
 <h2 style="font-family:sans-serif;color:#0d3b54">Conversación de WhatsApp escalada a soporte</h2>
@@ -473,8 +473,8 @@ async function notifyClientEmail(phoneNumber: string, profileName: string, clien
   const resend = new Resend(resendKey)
 
   await resend.emails.send({
-    from: 'UAIRA Bot <no-reply@uaira.mx>',
-    to: 'hola@uaira.mx',
+    from: 'masGlobal Bot <no-reply@masg.global>',
+    to: 'hola@masg.global',
     replyTo: clientEmail,
     subject: `Correo confirmado: ${cleanPhone}`,
     html: `

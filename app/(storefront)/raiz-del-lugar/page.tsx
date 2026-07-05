@@ -1,9 +1,21 @@
+// TODO: Programa social masGlobal — esta página pertenecía a "Raíz del Lugar" de UAIRA.
+// Conservada para referencia. Reemplazar con el programa de impacto de masGlobal cuando esté definido.
+// Por ahora redirige al inicio.
+
+import { redirect } from 'next/navigation'
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import Link from 'next/link'
 
 export const metadata = {
-  title: 'Raíz del Lugar',
-  description: 'El 5% de cada eSIM que compras se destina a proyectos sociales y medioambientales en los destinos según la campaña activa.',
+  title: 'masGlobal',
+  description: 'eSIM global al instante para mas de 200 destinos.',
 }
+
+export default function RaizDelLugarPage() {
+  redirect('/')
+}
+
+// ── CONTENIDO ORIGINAL UAIRA — preservado para referencia al definir el programa masGlobal ──
 
 // ── Step icons — Cómo funciona ────────────────────────────────────────────
 
@@ -131,9 +143,9 @@ const PILLARS = [
   },
 ]
 
-// ── Page ─────────────────────────────────────────────────────────────────
-
-export default function RaizDelLugarPage() {
+// ── CONTENIDO ORIGINAL — preservado para referencia al definir el programa masGlobal ──
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+function RaizDelLugarOriginalContent() {
   return (
     <div style={{ background: '#fbf3e4', color: '#0d3b54', fontFamily: 'var(--font-sans)' }}>
 

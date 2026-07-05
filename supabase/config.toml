@@ -2,7 +2,7 @@
 # https://supabase.com/docs/guides/local-development/cli/config
 # A string used to distinguish different Supabase projects on the same host. Defaults to the
 # working directory name when running `supabase init`.
-project_id = "uaira"
+project_id = "masglobal"
 
 [api]
 enabled = true
@@ -252,7 +252,7 @@ subject = "Restablece tu contraseña"
 content_path = "./supabase/templates/recovery.html"
 
 [auth.email.template.invite]
-subject = "Te han invitado a UAIRA"
+subject = "Te han invitado a masGlobal"
 content_path = "./supabase/templates/invite.html"
 
 [auth.email.template.email_change]

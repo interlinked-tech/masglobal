@@ -3,17 +3,17 @@ import Image from 'next/image'
 
 export function Footer() {
   return (
-    <footer style={{ background: '#0a2e42' }}>
+    <footer style={{ background: '#1B1F3B' }}>
       <div className="mx-auto px-[clamp(20px,5vw,40px)] py-7" style={{ maxWidth: 1120 }}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <Link href="/" aria-label="UAIRA inicio">
+            <Link href="/" aria-label="masGlobal inicio">
               <Image
-                src="/logo-uaira.png"
-                alt="UAIRA"
+                src="/logo-masglobal-blanco.png"
+                alt="masGlobal"
                 width={1446}
                 height={534}
-                style={{ height: 28, width: 'auto', display: 'block', filter: 'brightness(0) invert(1)' }}
+                style={{ height: 28, width: 'auto', display: 'block' }}
               />
             </Link>
             <p
@@ -41,11 +41,12 @@ export function Footer() {
               Hecho en LatAm
             </span>
             <div className="flex items-center gap-3">
+              {/* TODO: update Instagram handle to masGlobal account */}
               <a
-                href="https://instagram.com/somos.uaira"
+                href="https://instagram.com/masglobal"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="UAIRA en Instagram"
+                aria-label="masGlobal en Instagram"
                 style={{ color: 'rgba(255,255,255,.5)' }}
                 className="hover:text-white transition-colors"
               >
@@ -57,6 +58,7 @@ export function Footer() {
           </div>
         </div>
 
+        {/* TODO: programa de impacto masGlobal — actualizar copy cuando esté definido */}
         <div
           className="mt-3 pt-3 text-[11.5px] leading-relaxed"
           style={{
@@ -65,10 +67,7 @@ export function Footer() {
             maxWidth: 560,
           }}
         >
-          eSIM de viaje con causa · Raíz del Lugar destina el 5% de cada compra a comunidades y conservación.{' '}
-          <Link href="/raiz-del-lugar" className="underline underline-offset-2 hover:text-white/70 transition-colors">
-            Conoce el programa →
-          </Link>
+          eSIM global al instante para mas de 200 destinos.
         </div>
 
         <div

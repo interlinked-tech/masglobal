@@ -43,8 +43,8 @@ export function Navbar() {
     <header
       className="sticky top-0 z-50 w-full border-b"
       style={{
-        background: 'rgba(251,243,228,.86)',
-        borderColor: 'rgba(236,220,194,.9)',
+        background: 'rgba(244,244,244,.92)',
+        borderColor: 'rgba(224,224,224,.9)',
         backdropFilter: 'blur(10px)',
         WebkitBackdropFilter: 'blur(10px)',
       }}
@@ -54,11 +54,10 @@ export function Navbar() {
         style={{ maxWidth: 1120 }}
       >
 
-        {/* Logo */}
-        <Link href="/" aria-label="UAIRA inicio" style={{ flexShrink: 0 }}>
+        <Link href="/" aria-label="masGlobal inicio" style={{ flexShrink: 0 }}>
           <Image
-            src="/logo-uaira.png"
-            alt="UAIRA"
+            src="/logo-masglobal.png"
+            alt="masGlobal"
             width={1446}
             height={534}
             style={{ height: 44, width: 'auto', display: 'block' }}
@@ -89,30 +88,24 @@ export function Navbar() {
             href="/planes"
             className="inline-flex items-center whitespace-nowrap font-bold rounded-full transition-all hover:brightness-105 hover:-translate-y-px"
             style={{
-              background: '#f9100c',
-              color: '#fbf3e4',
+              background: '#E9004C',
+              color: '#fff',
               fontSize: 13.5,
               padding: '7px 18px',
-              boxShadow: '0 6px 14px -4px rgba(249,16,12,.48)',
+              boxShadow: '0 6px 14px -4px rgba(233,0,76,.48)',
             }}
           >
             Planes
           </Link>
 
-          {/* Raíz del Lugar */}
-          <Link
-            href="/raiz-del-lugar"
-            className="font-semibold whitespace-nowrap hover:opacity-80 transition-opacity"
-            style={{ color: '#2f6f4e' }}
-          >
-            Raíz del Lugar
-          </Link>
+          {/* TODO: programa social masGlobal — descomentar cuando esté definido */}
+          {/* <Link href="/raiz-del-lugar" className="font-semibold whitespace-nowrap hover:opacity-80 transition-opacity" style={{ color: '#1B1F3B' }}>Programa de impacto</Link> */}
 
           {/* Referidos */}
           <Link
             href="/referidos"
             className="font-semibold whitespace-nowrap opacity-80 hover:opacity-100 transition-opacity"
-            style={{ color: '#0d3b54' }}
+            style={{ color: '#1B1F3B' }}
           >
             Referidos
           </Link>
@@ -122,7 +115,7 @@ export function Navbar() {
             <DropdownMenuTrigger
               className="inline-flex items-center gap-0.5 font-semibold opacity-80 hover:opacity-100 transition-opacity cursor-pointer select-none"
               style={{
-                color: '#0d3b54', background: 'none', border: 'none',
+                color: '#1B1F3B', background: 'none', border: 'none',
                 fontFamily: 'var(--font-sans)', fontSize: 'inherit',
               }}
             >
@@ -152,11 +145,11 @@ export function Navbar() {
             data-mobile-cta
             className="inline-flex items-center whitespace-nowrap font-bold rounded-full transition-all hover:brightness-105"
             style={{
-              background: '#f9100c',
-              color: '#fbf3e4',
+              background: '#E9004C',
+              color: '#fff',
               fontSize: 13,
               padding: '6px 14px',
-              boxShadow: '0 4px 10px -3px rgba(249,16,12,.45)',
+              boxShadow: '0 4px 10px -3px rgba(233,0,76,.45)',
             }}
           >
             <style>{`@media(min-width:820px){[data-mobile-cta]{display:none!important}}`}</style>
@@ -167,7 +160,7 @@ export function Navbar() {
           <Button
             variant="ghost"
             size="icon"
-            className="relative h-9 w-9 text-[#0d3b54] hover:bg-[#ecdcc2]/60"
+            className="relative h-9 w-9 text-[#1B1F3B] hover:bg-[#E0E0E0]/60"
             onClick={open}
             aria-label="Abrir carrito"
           >
@@ -175,7 +168,7 @@ export function Navbar() {
             {mounted && cartCount > 0 && (
               <Badge
                 className="absolute -top-1 -right-1 h-4 w-4 rounded-full p-0 flex items-center justify-center text-[9px] pointer-events-none"
-                style={{ background: '#f9100c', color: '#fff', border: 'none' }}
+                style={{ background: '#E9004C', color: '#fff', border: 'none' }}
               >
                 {cartCount}
               </Badge>
@@ -186,7 +179,7 @@ export function Navbar() {
           {mounted && user ? (
             <DropdownMenu>
               <DropdownMenuTrigger
-                className="flex h-9 w-9 items-center justify-center rounded-md text-[#0d3b54] hover:bg-[#ecdcc2]/60 transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-md text-[#1B1F3B] hover:bg-[#E0E0E0]/60 transition-colors"
                 aria-label="Menu de cuenta"
               >
                 <User className="h-5 w-5" />
@@ -218,13 +211,13 @@ export function Navbar() {
                 <Link
                   href="/signup"
                   className="hidden sm:inline-flex font-semibold text-sm opacity-75 hover:opacity-100 transition-opacity whitespace-nowrap"
-                  style={{ color: '#0d3b54' }}
+                  style={{ color: '#1B1F3B' }}
                 >
                   Regístrate
                 </Link>
                 <span
                   className="hidden sm:inline text-sm select-none"
-                  style={{ color: '#c4b49a' }}
+                  style={{ color: '#9AA0A3' }}
                   aria-hidden="true"
                 >
                   |
@@ -232,7 +225,7 @@ export function Navbar() {
                 <Link
                   href="/login"
                   className="hidden sm:inline-flex font-semibold text-sm opacity-75 hover:opacity-100 transition-opacity whitespace-nowrap"
-                  style={{ color: '#0d3b54' }}
+                  style={{ color: '#1B1F3B' }}
                 >
                   Iniciar sesión
                 </Link>

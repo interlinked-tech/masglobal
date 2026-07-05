@@ -3,7 +3,7 @@ import { LegalPage, H2, P, UL, LI, CalloutBox, DataTable } from '@/components/le
 
 export const metadata = {
   title: 'Política de Privacidad',
-  description: 'Cómo recopilamos, usamos y protegemos tus datos personales en UAIRA.',
+  description: 'Cómo recopilamos, usamos y protegemos tus datos personales en masGlobal.',
 }
 
 const THIRD_PARTIES: [string, string, string][] = [
@@ -21,7 +21,7 @@ export default function PoliticaPrivacidadPage() {
       title="Política de Privacidad"
       lastUpdated="22 de junio de 2026"
     >
-      <P>UAIRA es un servicio de eSIM para viajeros. Esta política describe qué datos personales recopilamos, cómo los usamos y con quién los compartimos.</P>
+      <P>masGlobal es un servicio de eSIM para viajeros. Esta política describe qué datos personales recopilamos, cómo los usamos y con quién los compartimos.</P>
 
       <H2>1. Datos que recopilamos</H2>
 
@@ -78,7 +78,7 @@ export default function PoliticaPrivacidadPage() {
       </UL>
 
       <H2>6. Tus derechos</H2>
-      <P>Puedes ejercer los siguientes derechos en cualquier momento escribiendo a <a href="mailto:hola@uaira.mx" style={{ color: '#2f6f4e', fontWeight: 700 }}>hola@uaira.mx</a>:</P>
+      <P>Puedes ejercer los siguientes derechos en cualquier momento escribiendo a <a href="mailto:hola@masg.global" style={{ color: '#2f6f4e', fontWeight: 700 }}>hola@masg.global</a>:</P>
       <UL>
         <LI><strong>Acceso:</strong> solicitar una copia de los datos personales que tenemos sobre ti.</LI>
         <LI><strong>Rectificación:</strong> corregir datos incorrectos o incompletos.</LI>
@@ -91,7 +91,7 @@ export default function PoliticaPrivacidadPage() {
       <P>Si realizamos cambios materiales a esta política, lo notificaremos por email con al menos 15 días de anticipación. El uso continuado del servicio tras esa fecha implica aceptación de la nueva versión.</P>
 
       <H2>8. Contacto</H2>
-      <P>Para cualquier consulta sobre privacidad: <a href="mailto:hola@uaira.mx" style={{ color: '#2f6f4e', fontWeight: 700 }}>hola@uaira.mx</a></P>
+      <P>Para cualquier consulta sobre privacidad: <a href="mailto:hola@masg.global" style={{ color: '#2f6f4e', fontWeight: 700 }}>hola@masg.global</a></P>
     </LegalPage>
   )
 }

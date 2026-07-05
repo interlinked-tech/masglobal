@@ -26,7 +26,7 @@ function closingMessage(lang: 'es' | 'en', includeMarketing: boolean): string {
         `One last thing: do you give us permission to reach out occasionally with news, promotions, and travel tips? You can say no, and we won't ask again.`,
       ] : []),
       ``,
-      `Thanks for traveling with UAIRA! ✈️`,
+      `Thanks for traveling with masGlobal! ✈️`,
     ].join('\n')
   }
 
@@ -41,7 +41,7 @@ function closingMessage(lang: 'es' | 'en', includeMarketing: boolean): string {
       `Una última cosa: ¿nos das permiso de escribirte de vez en cuando con noticias, promociones y tips de viaje? Puedes decir que no, y no te lo volveremos a preguntar.`,
     ] : []),
     ``,
-    `¡Gracias por viajar con UAIRA! ✈️`,
+    `¡Gracias por viajar con masGlobal! ✈️`,
   ].join('\n')
 }
 

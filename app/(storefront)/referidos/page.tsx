@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { createClient } from '@/lib/supabase/server'
 
 export const metadata = {
-  title: 'Programa de afiliados | UAIRA',
+  title: 'Programa de afiliados | masGlobal',
   description: '10% de comisión por cada venta. 90 días para que se acredite. Y el 5% de cada compra que generes también llega a comunidades reales en el destino.',
 }
 
@@ -44,7 +44,7 @@ export default async function ReferidosPage() {
               fontSize: 'clamp(30px,5vw,58px)', letterSpacing: '-.035em',
               margin: '0 0 20px', lineHeight: .94,
             }}>
-              Comparte UAIRA.<br />
+              Comparte masGlobal.<br />
               Gana con cada viaje.<br />
               <span style={{ color: '#d3f00a' }}>Cambia algo en el camino.</span>
             </h1>
@@ -209,7 +209,7 @@ export default async function ReferidosPage() {
                   fontSize: 'clamp(15px,1.8vw,18px)', color: '#0d3b54', lineHeight: 1.3,
                 }}>
                   Por cada $100 en ventas que generas,{' '}
-                  <span style={{ color: '#2f6f4e' }}>$5 llegan directo a Raíz del Lugar</span>
+                  <span style={{ color: '#E9004C' }}>$10 son tu comisión</span>
                 </div>
               </div>
             </div>
@@ -244,7 +244,7 @@ export default async function ReferidosPage() {
               { n: '01', title: 'Te registras', desc: 'Crea tu cuenta y activa tu link de referido desde el panel. Gratis, sin letra chica.' },
               { n: '02', title: 'Compartes tu link', desc: 'Por WhatsApp, Instagram, tu newsletter o donde tengas audiencia. Sin límite de referidos.' },
               { n: '03', title: 'Tu audiencia compra', desc: '90 días de ventana desde el primer clic. Tu audiencia decide cuándo viajar, no nosotros.' },
-              { n: '04', title: 'Cobras cada mes', desc: 'Ves tu comisión acumulada y cuánto generaste para Raíz del Lugar, todo en tu panel.' },
+              { n: '04', title: 'Cobras cada mes', desc: 'Ves tu comisión acumulada, todo en tu panel.' },
             ] as const).map(step => (
               <div key={step.n} style={{
                 background: '#fff', border: '1.5px solid #ecdcc2', borderRadius: 22,
@@ -292,7 +292,7 @@ export default async function ReferidosPage() {
             fontSize: 'clamp(24px,3.5vw,40px)', color: '#fff',
             letterSpacing: '-.03em', margin: '0 0 14px', lineHeight: 1.1,
           }}>
-            Comparte UAIRA.<br />Gana con cada viaje.
+            Comparte masGlobal.<br />Gana con cada viaje.
           </h2>
 
           <p style={{

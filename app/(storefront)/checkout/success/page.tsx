@@ -145,7 +145,7 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
               fontFamily: 'var(--font-bricolage)', fontWeight: 800, fontSize: 19,
               margin: '6px 0 2px',
             }}>
-              {esimData?.name ?? 'Tu eSIM UAIRA'}
+              {esimData?.name ?? 'Tu eSIM masGlobal'}
             </div>
             {esimData?.iccid && (
               <div style={{
@@ -154,17 +154,7 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
                 ICCID {esimData.iccid}
               </div>
             )}
-            {esimData?.raiz != null && (
-              <div style={{
-                display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 12,
-                fontSize: 11.5, color: '#2f6f4e', fontWeight: 700,
-                background: '#eef4f1', border: '1px solid #dce9e2',
-                padding: '6px 11px', borderRadius: 100,
-              }}>
-                <LeafIcon />
-                Aportaste ${esimData.raiz.toFixed(2)} USD a Raíz del Lugar
-              </div>
-            )}
+            {/* TODO: programa social masGlobal — restaurar badge de impacto cuando esté definido */}
             {!esimData && (
               <p style={{ fontSize: 13.5, color: '#6a7a82', marginTop: 8 }}>
                 Revisa tu correo: el QR de instalación ya está en camino.

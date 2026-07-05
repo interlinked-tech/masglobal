@@ -1,4 +1,4 @@
-# UAIRA — Guía de desarrollo para Claude Code
+# masGlobal — Guía de desarrollo para Claude Code
 
 ## Stack
 
@@ -12,78 +12,75 @@
 
 ## Sistema de diseño "Calor" — estándar de marca para todas las páginas públicas
 
-Todo el frontend de cara al cliente (storefront) sigue el sistema **Calor**. Aplica por defecto a cualquier página nueva bajo `app/(storefront)/`.
+Todo el frontend de cara al cliente (storefront) sigue el sistema **masGlobal**. Aplica por defecto a cualquier página nueva bajo `app/(storefront)/`.
 
 ### Paleta
 
-| Token CSS              | Valor     | Uso                                      |
-|------------------------|-----------|------------------------------------------|
-| `--color-sand`         | `#fbf3e4` | Fondo base de todas las páginas públicas |
-| `--color-sand-border`  | `#ecdcc2` | Bordes de cards y separadores            |
-| `--color-blue-primary` | `#0d3b54` | Color principal: headings, CTAs oscuros  |
-| `--color-blue-700`     | `#134b66` | Gradientes azules (hero, CTA bands)      |
-| `--color-green-raiz`   | `#2f6f4e` | Raíz del Lugar, impacto, elementos verdes|
-| `--color-lime`         | `#d3f00a` | Acento de énfasis, highlights, CTAs lime |
-| `--color-red-cta`      | `#f9100c` | CTA principal ("Ver planes", "Comprar")  |
-| `--color-ink-soft`     | `#3f5560` | Texto de cuerpo secundario               |
-| `--color-muted-brand`  | `#6a7a82` | Texto terciario / placeholders           |
+| Token CSS              | Valor     | Uso                                         |
+|------------------------|-----------|---------------------------------------------|
+| `--color-magenta`      | `#E9004C` | Color hero / acento primario / CTAs         |
+| `--color-navy`         | `#1B1F3B` | Azul marino: texto principal, fondos oscuros|
+| `--color-gold`         | `#FFB100` | Acento secundario / badges / highlights     |
+| `--color-bg`           | `#F4F4F4` | Fondo gris claro                            |
+| `--color-gray-mid`     | `#6F7271` | Texto secundario / placeholders             |
 
-Colores semánticos de datos (barra de consumo eSIM):
+Aliases backward-compat (inline styles existentes usan tokens anteriores remapeados):
+- `--color-sand` → `#F4F4F4` (era `#fbf3e4`)
+- `--color-blue-primary` → `#1B1F3B` (era `#0d3b54`)
+- `--color-red-cta` → `#E9004C` (era `#f9100c`)
+- `--color-lime` → `#FFB100` (era `#d3f00a`)
+
+Colores semanticos de datos eSIM (sin cambio: funcionales, no de marca):
 - Verde `#1c6b3f` — >50% restante
-- Ámbar `#d99000` — 20–50% restante
+- Ambar `#d99000` — 20-50% restante
 - Rojo `#f9100c` — <20% restante
 
-Badges de estado eSIM:
-- Activa: fg `#1c6b3f` / bg `#dff0e4`
-- Pendiente: fg `#8a5a00` / bg `#fbeccb`
-- Inactiva/Expirada: fg `#7a8890` / bg `#eef1f0`
-
-### Tipografías
+### Tipografias
 
 Definidas en `app/layout.tsx` como variables CSS:
 
-| Variable           | Fuente               | Uso                                         |
-|--------------------|----------------------|---------------------------------------------|
-| `--font-bricolage` | Bricolage Grotesque  | Headings, números grandes, display (`h1`–`h3`) |
-| `--font-sans`      | Hanken Grotesk       | Texto de cuerpo, párrafos, labels           |
-| `--font-mono`      | Spline Sans Mono     | Eyebrows, ICCID, badges de categoría, fechas en tabla |
+| Variable           | Fuente              | Uso                                             |
+|--------------------|---------------------|-------------------------------------------------|
+| `--font-bricolage` | Plus Jakarta Sans   | Headings, numeros grandes, display (`h1`-`h3`)  |
+| `--font-sans`      | Inter               | Texto de cuerpo, parrafos, labels               |
+| `--font-mono`      | Spline Sans Mono    | Eyebrows, ICCID, badges de categoria, fechas    |
 
 ### Patrones de componentes
 
-**Card estándar:**
+**Card estandar:**
 ```
 background: #fff
-border: 1.5px solid #ecdcc2
-border-radius: 18–22px
+border: 1.5px solid #E0E0E0
+border-radius: 18-22px
 padding: clamp(16px,2vw,22px)
 ```
 
-**Botón rojo CTA principal:**
+**Boton magenta CTA principal:**
 ```
-background: #f9100c | color: #fff | border-radius: 100px
-box-shadow: 0 6px 14px -4px rgba(249,16,12,.45)
+background: #E9004C | color: #fff | border-radius: 100px
+box-shadow: 0 6px 14px -4px rgba(233,0,76,.45)
 font-weight: 700
 ```
 
-**Botón secundario (outline):**
+**Boton secundario (outline):**
 ```
-background: #fff | color: #0d3b54
-border: 1.5px solid #ecdcc2 (o #0d3b54 para mayor contraste)
+background: #fff | color: #1B1F3B
+border: 1.5px solid #E0E0E0 (o #1B1F3B para mayor contraste)
 border-radius: 100px
 ```
 
-**Hero de sección:**
+**Hero de seccion:**
 ```
-background: linear-gradient(160deg, #0d3b54, #134b66)
+background: linear-gradient(160deg, #1B1F3B, #252a4d)
 padding: clamp(52px,7vw,88px) clamp(20px,5vw,40px)
-Eyebrow: font-mono, font-size 11px, letter-spacing .16em, uppercase, color rgba(211,240,10,.9)
-Heading: font-bricolage, font-weight 800, letter-spacing -.035em
+Eyebrow: font-mono, font-size 11px, letter-spacing .16em, uppercase, color rgba(255,177,0,.9)
+Heading: font-bricolage, font-weight 700, letter-spacing -.035em
 ```
 
-**Eyebrow (label sobre sección):**
+**Eyebrow (label sobre seccion):**
 ```
 font-family: var(--font-mono)
-font-size: 11px | letter-spacing: .14em | text-transform: uppercase | color: #a08a6a
+font-size: 11px | letter-spacing: .14em | text-transform: uppercase | color: #6F7271
 ```
 
 **Foto placeholder (cuando no hay imagen real):**
@@ -101,17 +98,17 @@ background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 2px,
 **Espaciado fluid:**  
 Usar `clamp()` para padding y font-size en lugar de breakpoints. Ejemplo: `clamp(20px,5vw,40px)`.
 
-### Páginas existentes con Calor aplicado (referencia)
+### Páginas existentes con sistema masGlobal aplicado (referencia)
 
 - `/` — landing
-- `/packages` — grid de planes
+- `/planes` — grid de planes
 - `/checkout/success` y `/checkout/cancel`
-- `/account` — dashboard del usuario
-- `/raiz-del-lugar` — programa de impacto
-- `/que-es-esim` — guía educativa
+- `/cuenta` — dashboard del usuario
+- `/que-es-esim` — guia educativa
 - `/ayuda` — centro de ayuda (`'use client'`)
-- `/partner` — dashboard de referidos (auth-gated)
-- `/referidos` — landing pública de referidos
+- `/afiliados` — dashboard de referidos (auth-gated)
+- `/referidos` — landing publica de referidos
+- `/raiz-del-lugar` — redirige a `/` (TODO: programa social masGlobal)
 
 ---
 
@@ -119,16 +116,15 @@ Usar `clamp()` para padding y font-size en lugar de breakpoints. Ejemplo: `clamp
 
 **Nunca publicar estadísticas aspiracionales o no verificadas.** Aplica a todo el sitio:
 
-- No usar cifras de prototipos de diseño que no estén respaldadas por datos reales (ej. "+12k árboles", "9 comunidades", "84t sargazo recolectado por el programa").
-- Para métricas del programa Raíz del Lugar: mantener texto honesto de "fase inicial, sin alianzas firmadas todavía" hasta que existan datos reales.
-- Los datos del problema del sargazo sí son reales y verificables (16,000 toneladas / $150M anuales) — se pueden usar en contexto.
+- No usar cifras de prototipos de diseño que no estén respaldadas por datos reales.
+- No usar datos del programa Raíz del Lugar (UAIRA) en el copy de masGlobal.
 - Si el diseño incluye cifras que parecen inventadas, **preguntar antes de implementarlas**.
 
 ---
 
 ## Excepción: /admin
 
-Las páginas bajo `app/(admin)/` quedan **fuera** del sistema Calor. Usan el estilo shadcn/Tailwind por defecto (neutro/funcional) ya que son de uso interno. No aplicar la paleta ni las tipografías de marca a rutas admin.
+Las páginas bajo `app/(admin)/` quedan **fuera** del sistema masGlobal. Usan el estilo shadcn/Tailwind por defecto (neutro/funcional) ya que son de uso interno. No aplicar la paleta ni las tipografias de marca a rutas admin.
 
 ---
 

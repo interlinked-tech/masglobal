@@ -1,17 +1,21 @@
 import type { Metadata } from 'next'
-import { Bricolage_Grotesque, Hanken_Grotesk, Spline_Sans_Mono } from 'next/font/google'
+import { Plus_Jakarta_Sans, Inter, Spline_Sans_Mono } from 'next/font/google'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import { Toaster } from '@/components/ui/sonner'
 import Script from 'next/script'
 import './globals.css'
 
-const bricolage = Bricolage_Grotesque({
+// Plus Jakarta Sans replaces Bricolage Grotesque as the heading/display font.
+// The CSS variable name --font-bricolage is kept for backward compatibility with
+// existing inline style references across the codebase.
+const jakartaSans = Plus_Jakarta_Sans({
   variable: '--font-bricolage',
   subsets: ['latin'],
-  weight: ['400', '700', '800'],
+  weight: ['400', '600', '700', '800'],
 })
 
-const hanken = Hanken_Grotesk({
+// Inter replaces Hanken Grotesk as the body font.
+const inter = Inter({
   variable: '--font-sans',
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
@@ -25,15 +29,15 @@ const splineMono = Spline_Sans_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'UAIRA',
-    template: '%s | UAIRA',
+    default: 'masGlobal',
+    template: '%s | masGlobal',
   },
-  description: 'eSIM al instante para más de 200 destinos. Conéctate a internet en cualquier parte del mundo.',
+  description: 'eSIM al instante para mas de 200 destinos. Conéctate a internet en cualquier parte del mundo.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${bricolage.variable} ${hanken.variable} ${splineMono.variable} h-full antialiased`}>
+    <html lang="es" className={`${jakartaSans.variable} ${inter.variable} ${splineMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         {children}
         {/* WhatsApp flotante */}

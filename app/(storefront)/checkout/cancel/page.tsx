@@ -5,7 +5,7 @@ export const metadata = { title: 'Pago cancelado' }
 export default function CheckoutCancelPage() {
   return (
     <div style={{
-      background: '#fbf3e4', color: '#0d3b54',
+      background: '#F4F4F4', color: '#1B1F3B',
       fontFamily: 'var(--font-sans)', minHeight: '100vh',
     }}>
       <div style={{ maxWidth: 540, margin: '0 auto', padding: 'clamp(60px,8vw,100px) clamp(20px,5vw,40px)', textAlign: 'center' }}>
@@ -55,8 +55,8 @@ export default function CheckoutCancelPage() {
               <div style={{ fontWeight: 700, fontSize: 14 }}>¿Tuviste algún problema?</div>
               <div style={{ fontSize: 13, color: '#6a7a82', marginTop: 3 }}>
                 Escríbenos a{' '}
-                <a href="mailto:hola@uaira.mx" style={{ color: '#0d3b54', fontWeight: 700 }}>
-                  hola@uaira.mx
+                <a href="mailto:hola@masg.global" style={{ color: '#0d3b54', fontWeight: 700 }}>
+                  hola@masg.global
                 </a>{' '}
                 y te ayudamos de inmediato.
               </div>
@@ -70,10 +70,10 @@ export default function CheckoutCancelPage() {
             href="/planes"
             style={{
               flex: '1 1 200px', textAlign: 'center',
-              background: '#f9100c', color: '#fff',
+              background: '#E9004C', color: '#fff',
               fontWeight: 700, fontSize: 15.5,
               padding: 16, borderRadius: 14, textDecoration: 'none',
-              boxShadow: '0 6px 14px -4px rgba(249,16,12,.45)',
+              boxShadow: '0 6px 14px -4px rgba(233,0,76,.45)',
             }}
           >
             Ver planes →
@@ -82,8 +82,8 @@ export default function CheckoutCancelPage() {
             href="/"
             style={{
               flex: '1 1 160px', textAlign: 'center',
-              background: '#fff', border: '2px solid #0d3b54',
-              color: '#0d3b54', fontWeight: 700, fontSize: 14,
+              background: '#fff', border: '2px solid #1B1F3B',
+              color: '#1B1F3B', fontWeight: 700, fontSize: 14,
               padding: 14, borderRadius: 14, textDecoration: 'none',
             }}
           >

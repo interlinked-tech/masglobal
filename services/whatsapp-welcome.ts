@@ -43,7 +43,7 @@ function buildFreeTextBody(
     `¡Hola ${firstName}! 🌍 Tu eSIM para ${planName} ya está lista.\n\n` +
     `${installSection}\n\n` +
     `Actívala cuando llegues a destino. Los datos no corren hasta entonces.\n\n` +
-    `¡Buen viaje! 🌱 UAIRA`
+    `¡Buen viaje! 🌍 masGlobal`
   )
 }
 

@@ -3,7 +3,7 @@ import { LegalPage, H2, P, UL, LI, CalloutBox, CookieTable } from '@/components/
 
 export const metadata = {
   title: 'Política de Cookies',
-  description: 'Información sobre las cookies que usa UAIRA y cómo controlarlas.',
+  description: 'Información sobre las cookies que usa masGlobal y cómo controlarlas.',
 }
 
 const COOKIES: [string, string, string][] = [
@@ -29,7 +29,7 @@ export default function PoliticaCookiesPage() {
       <P>Una <strong>cookie</strong> es un pequeño archivo de texto que tu navegador guarda cuando visitas un sitio web. Le permite al sitio recordar información entre visitas, por ejemplo, que ya iniciaste sesión.</P>
 
       <CalloutBox color="#2f6f4e">
-        <strong>Resumen directo:</strong> UAIRA solo usa dos cookies, ambas funcionales. No usamos cookies de analítica, publicidad ni rastreo de comportamiento. No necesitas aceptar nada: las cookies que usamos son estrictamente necesarias para que el servicio funcione.
+        <strong>Resumen directo:</strong> masGlobal solo usa dos cookies, ambas funcionales. No usamos cookies de analítica, publicidad ni rastreo de comportamiento. No necesitas aceptar nada: las cookies que usamos son estrictamente necesarias para que el servicio funcione.
       </CalloutBox>
 
       <H2>Cookies que usamos</H2>
@@ -38,7 +38,7 @@ export default function PoliticaCookiesPage() {
       <H2>Lo que NO usamos</H2>
       <UL>
         <LI><strong>Analítica de comportamiento:</strong> no usamos Google Analytics, Mixpanel, Amplitude ni ningún servicio similar. No rastreamos qué páginas visitas ni cómo navegas el sitio.</LI>
-        <LI><strong>Publicidad y retargeting:</strong> no usamos Meta Pixel, Google Ads, TikTok Pixel ni ningún píxel publicitario. Tu visita a UAIRA no alimenta ningún sistema de anuncios.</LI>
+        <LI><strong>Publicidad y retargeting:</strong> no usamos Meta Pixel, Google Ads, TikTok Pixel ni ningún píxel publicitario. Tu visita a masGlobal no alimenta ningún sistema de anuncios.</LI>
         <LI><strong>Grabación de sesiones:</strong> no usamos Hotjar, FullStory ni herramientas similares.</LI>
         <LI><strong>Cookies de terceros de marketing:</strong> ninguna.</LI>
       </UL>
@@ -56,7 +56,7 @@ export default function PoliticaCookiesPage() {
       <P>Si en el futuro incorporamos nuevas cookies, por ejemplo, de analítica para entender cómo mejorar el servicio, actualizaremos esta política y, si aplica bajo la regulación vigente, solicitaremos tu consentimiento antes de activarlas.</P>
 
       <H2>Contacto</H2>
-      <P>Preguntas sobre cookies o privacidad: <a href="mailto:hola@uaira.mx" style={{ color: '#2f6f4e', fontWeight: 700 }}>hola@uaira.mx</a> · Ver también: <Link href="/politica-de-privacidad" style={{ color: '#2f6f4e', fontWeight: 700 }}>Política de Privacidad</Link></P>
+      <P>Preguntas sobre cookies o privacidad: <a href="mailto:hola@masg.global" style={{ color: '#2f6f4e', fontWeight: 700 }}>hola@masg.global</a> · Ver también: <Link href="/politica-de-privacidad" style={{ color: '#2f6f4e', fontWeight: 700 }}>Política de Privacidad</Link></P>
     </LegalPage>
   )
 }
