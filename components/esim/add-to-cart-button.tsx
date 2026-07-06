@@ -22,7 +22,7 @@ export function AddToCartButton({ pkg }: { pkg: EsimPackage }) {
         display: 'inline-flex',
         alignItems: 'center',
         gap: 8,
-        background: '#f9100c',
+        background: '#E9004C',
         color: '#fff',
         fontFamily: 'var(--font-sans)',
         fontWeight: 700,
@@ -31,7 +31,7 @@ export function AddToCartButton({ pkg }: { pkg: EsimPackage }) {
         borderRadius: 100,
         border: 'none',
         cursor: 'pointer',
-        boxShadow: '0 6px 14px -4px rgba(249,16,12,.45)',
+        boxShadow: '0 6px 14px -4px rgba(233,0,76,.45)',
         whiteSpace: 'nowrap',
       }}
     >

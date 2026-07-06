@@ -148,10 +148,10 @@ export function DestinationCard({
       onMouseLeave={() => setHovered(false)}
       style={{
         background:   '#fff',
-        border:       `1.5px solid ${hovered && !isExpanded ? '#d4c4aa' : '#ecdcc2'}`,
+        border:       `1.5px solid ${hovered && !isExpanded ? '#C8CAD8' : '#E0E0E0'}`,
         borderRadius: 20,
         overflow:     'hidden',
-        boxShadow:    hovered && !isExpanded ? '0 4px 18px -4px rgba(13,59,84,.12)' : 'none',
+        boxShadow:    hovered && !isExpanded ? '0 4px 18px -4px rgba(27,31,59,.12)' : 'none',
         transition:   'box-shadow 0.15s, border-color 0.15s',
       }}
     >
@@ -175,7 +175,7 @@ export function DestinationCard({
           )}
           <span style={{
             fontFamily: 'var(--font-bricolage)', fontWeight: 800,
-            fontSize: 17, lineHeight: 1.2, color: '#0d3b54', letterSpacing: '-.025em',
+            fontSize: 17, lineHeight: 1.2, color: '#1B1F3B', letterSpacing: '-.025em',
             flex: 1, textAlign: 'left',
           }}>
             {label}
@@ -187,7 +187,7 @@ export function DestinationCard({
           fontFamily:    'var(--font-sans)',
           fontSize:      13,
           fontWeight:    600,
-          color:         '#3f5560',
+          color:         '#6F7271',
           marginBottom:  10,
           letterSpacing: '.01em',
         }}>
@@ -218,19 +218,19 @@ export function DestinationCard({
             <div style={{
               fontFamily: 'var(--font-mono)', fontSize: 9.5,
               letterSpacing: '.12em', textTransform: 'uppercase',
-              color: '#a08a6a', marginBottom: 1,
+              color: '#6F7271', marginBottom: 1,
             }}>
               desde
             </div>
             <div style={{
               fontFamily: 'var(--font-bricolage)', fontWeight: 800,
               fontSize: 'clamp(20px,2.5vw,26px)', letterSpacing: '-.03em',
-              color: '#0d3b54', lineHeight: 1,
+              color: '#1B1F3B', lineHeight: 1,
             }}>
               ${dest.minPrice.toFixed(2)}
               <span style={{
                 fontFamily: 'var(--font-mono)', fontWeight: 500,
-                fontSize: '0.42em', color: '#a08a6a',
+                fontSize: '0.42em', color: '#6F7271',
                 letterSpacing: '.08em', marginLeft: 4, verticalAlign: 'middle',
               }}>USD</span>
             </div>
@@ -238,21 +238,21 @@ export function DestinationCard({
 
           <div style={{
             display: 'flex', alignItems: 'center', gap: 5,
-            color: '#0d3b54', fontFamily: 'var(--font-sans)',
+            color: '#1B1F3B', fontFamily: 'var(--font-sans)',
             fontSize: 12.5, fontWeight: 600,
-            border: '1.5px solid #ecdcc2', borderRadius: 100,
-            padding: '7px 12px', background: isExpanded ? '#0d3b54' : '#fff',
+            border: '1.5px solid #E0E0E0', borderRadius: 100,
+            padding: '7px 12px', background: isExpanded ? '#1B1F3B' : '#fff',
             transition: 'background 0.15s, color 0.15s',
           }}
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          onMouseEnter={(e: any) => { if (!isExpanded) e.currentTarget.style.background = '#f0e8da' }}
+          onMouseEnter={(e: any) => { if (!isExpanded) e.currentTarget.style.background = '#F4F4F4' }}
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           onMouseLeave={(e: any) => { if (!isExpanded) e.currentTarget.style.background = '#fff' }}
           >
-            <span style={{ color: isExpanded ? '#fff' : '#0d3b54' }}>
+            <span style={{ color: isExpanded ? '#fff' : '#1B1F3B' }}>
               {count} opción{count !== 1 ? 'es' : ''}
             </span>
-            <span style={{ color: isExpanded ? '#fff' : '#6a7a82' }}>
+            <span style={{ color: isExpanded ? '#fff' : '#6F7271' }}>
               <ChevronIcon open={isExpanded} />
             </span>
           </div>
@@ -262,7 +262,7 @@ export function DestinationCard({
       {/* Expanded — step 1: duration pills, step 2: size options */}
       {isExpanded && (
         <div style={{
-          borderTop: '1px solid #ecdcc2',
+          borderTop: '1px solid #E0E0E0',
           padding: 'clamp(14px,1.8vw,18px) clamp(14px,1.8vw,20px)',
         }}>
           {/* Step 1: duration pills */}
@@ -276,8 +276,8 @@ export function DestinationCard({
                   onClick={() => setSelectedDay(active ? null : d)}
                   style={{
                     padding: '7px 14px', borderRadius: 100, border: 'none',
-                    background: active ? '#0d3b54' : '#f0e8da',
-                    color: active ? '#fff' : '#3f5560',
+                    background: active ? '#1B1F3B' : '#F4F4F4',
+                    color: active ? '#fff' : '#6F7271',
                     fontFamily: 'var(--font-sans)', fontWeight: 600, fontSize: 13,
                     cursor: 'pointer', transition: 'background 0.13s, color 0.13s',
                   }}
@@ -300,18 +300,18 @@ export function DestinationCard({
                   <div>
                     <div style={{
                       fontFamily: 'var(--font-sans)', fontSize: 13.5,
-                      fontWeight: 600, color: '#0d3b54', lineHeight: 1.3,
+                      fontWeight: 600, color: '#1B1F3B', lineHeight: 1.3,
                     }}>
                       {sizeLabel(v)}
                     </div>
                     <div style={{
                       fontFamily: 'var(--font-bricolage)', fontWeight: 800,
-                      fontSize: 16, color: '#0d3b54', marginTop: 2,
+                      fontSize: 16, color: '#1B1F3B', marginTop: 2,
                     }}>
                       ${v.price_usd.toFixed(2)}
                       <span style={{
                         fontFamily: 'var(--font-mono)', fontWeight: 500,
-                        fontSize: '0.62em', color: '#a08a6a',
+                        fontSize: '0.62em', color: '#6F7271',
                         letterSpacing: '.08em', marginLeft: 3, verticalAlign: 'middle',
                       }}>USD</span>
                     </div>
@@ -321,11 +321,11 @@ export function DestinationCard({
                     onClick={e => handleAdd(e, v)}
                     style={{
                       display: 'inline-flex', alignItems: 'center', gap: 5,
-                      background: '#f9100c', color: '#fff',
+                      background: '#E9004C', color: '#fff',
                       fontFamily: 'var(--font-sans)', fontWeight: 700,
                       fontSize: 11.5, padding: '7px 12px', borderRadius: 100,
                       border: 'none', cursor: 'pointer', flexShrink: 0,
-                      boxShadow: '0 3px 8px -2px rgba(249,16,12,.4)',
+                      boxShadow: '0 3px 8px -2px rgba(233,0,76,.4)',
                     }}
                   >
                     <CartIcon />

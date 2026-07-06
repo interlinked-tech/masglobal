@@ -43,17 +43,17 @@ export function LinkPanel({ link: initial, appUrl }: Props) {
   if (!link) {
     return (
       <div style={{
-        background: '#fff', border: '1.5px dashed #e4d9c5', borderRadius: 20,
+        background: '#fff', border: '1.5px dashed #D0D0D0', borderRadius: 20,
         padding: 'clamp(28px,3vw,40px)', textAlign: 'center',
       }}>
         <div style={{ fontSize: 36, marginBottom: 14 }}>🔗</div>
         <div style={{
           fontFamily: 'var(--font-bricolage)', fontWeight: 800, fontSize: 20,
-          color: '#0d3b54', marginBottom: 8,
+          color: '#1B1F3B', marginBottom: 8,
         }}>
           Aún no tienes un link de referido
         </div>
-        <p style={{ fontSize: 14, color: '#6a7a82', margin: '0 0 20px', lineHeight: 1.5 }}>
+        <p style={{ fontSize: 14, color: '#6F7271', margin: '0 0 20px', lineHeight: 1.5 }}>
           Genera tu link único y empieza a ganar 10% de comisión por cada venta que refieras.
         </p>
         <button
@@ -61,7 +61,7 @@ export function LinkPanel({ link: initial, appUrl }: Props) {
           disabled={generating}
           style={{
             cursor: generating ? 'not-allowed' : 'pointer',
-            background: generating ? '#e4d9c5' : '#f9100c',
+            background: generating ? '#D0D0D0' : '#E9004C',
             color: generating ? '#a08a6a' : '#fff',
             fontFamily: 'var(--font-sans)', fontWeight: 700, fontSize: 15,
             padding: '14px 28px', borderRadius: 100, border: 'none',
@@ -77,7 +77,7 @@ export function LinkPanel({ link: initial, appUrl }: Props) {
 
   return (
     <div style={{
-      background: 'linear-gradient(145deg,#0d3b54,#134b66)',
+      background: 'linear-gradient(145deg,#1B1F3B,#252a4d)',
       borderRadius: 20, padding: 'clamp(20px,2.5vw,28px)',
     }}>
       <div style={{
@@ -107,9 +107,9 @@ export function LinkPanel({ link: initial, appUrl }: Props) {
           style={{
             flexShrink: 0, cursor: 'pointer',
             width: 42, height: 42, borderRadius: 12,
-            background: copied ? '#d3f00a' : 'rgba(255,255,255,.15)',
-            border: `1px solid ${copied ? '#d3f00a' : 'rgba(255,255,255,.25)'}`,
-            color: copied ? '#0d3b54' : '#fff',
+            background: copied ? '#FFB100' : 'rgba(255,255,255,.15)',
+            border: `1px solid ${copied ? '#FFB100' : 'rgba(255,255,255,.25)'}`,
+            color: copied ? '#1B1F3B' : '#fff',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             transition: 'all .15s',
           }}
@@ -147,7 +147,7 @@ export function LinkPanel({ link: initial, appUrl }: Props) {
       </div>
 
       <p style={{ fontSize: 12.5, color: 'rgba(255,255,255,.68)', marginTop: 12 }}>
-        Ganas <strong style={{ color: '#d3f00a' }}>{link.commission_pct}%</strong> de comisión por cada pedido realizado a través de tu link. Tienes 90 días desde el primer clic para que se acredite la venta.
+        Ganas <strong style={{ color: '#FFB100' }}>{link.commission_pct}%</strong> de comisión por cada pedido realizado a través de tu link. Tienes 90 días desde el primer clic para que se acredite la venta.
       </p>
     </div>
   )

@@ -34,7 +34,7 @@ export function LandingFaq() {
             className="overflow-hidden"
             style={{
               background: '#fff',
-              border: '1.5px solid #ecdcc2',
+              border: '1.5px solid #E0E0E0',
               borderRadius: 18,
             }}
           >
@@ -44,18 +44,18 @@ export function LandingFaq() {
               style={{ background: 'none', border: 'none', fontFamily: 'var(--font-sans)' }}
               aria-expanded={isOpen}
             >
-              <span className="text-[15px] font-bold" style={{ color: '#0d3b54' }}>
+              <span className="text-[15px] font-bold" style={{ color: '#1B1F3B' }}>
                 {f.q}
               </span>
               <span
                 className="flex-none flex items-center justify-center w-[26px] h-[26px] rounded-full transition-transform duration-200"
                 style={{
-                  background: '#fbf3e4',
+                  background: '#F4F4F4',
                   transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
                 }}
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                  <path d="M6 9l6 6 6-6" stroke="#0d3b54" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M6 9l6 6 6-6" stroke="#1B1F3B" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
             </button>

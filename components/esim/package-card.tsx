@@ -92,14 +92,14 @@ export function PackageCard({ pkg }: { pkg: EsimPackage }) {
         onMouseLeave={() => setHovered(false)}
         style={{
           background: '#fff',
-          border: `1.5px solid ${hovered ? '#d4c4aa' : '#ecdcc2'}`,
+          border: `1.5px solid ${hovered ? '#C8CAD8' : '#E0E0E0'}`,
           borderRadius: 20,
           padding: 'clamp(14px,1.8vw,20px)',
           display: 'flex',
           flexDirection: 'column',
           height: '100%',
           boxSizing: 'border-box',
-          boxShadow: hovered ? '0 4px 18px -4px rgba(13,59,84,.12)' : 'none',
+          boxShadow: hovered ? '0 4px 18px -4px rgba(27,31,59,.12)' : 'none',
           transition: 'box-shadow 0.15s, border-color 0.15s',
         }}
       >
@@ -118,7 +118,7 @@ export function PackageCard({ pkg }: { pkg: EsimPackage }) {
             fontWeight: 800,
             fontSize: 17,
             lineHeight: 1.2,
-            color: '#0d3b54',
+            color: '#1B1F3B',
             letterSpacing: '-.025em',
           }}>
             {destination}
@@ -130,7 +130,7 @@ export function PackageCard({ pkg }: { pkg: EsimPackage }) {
           fontFamily: 'var(--font-mono)',
           fontSize: 12,
           letterSpacing: '.04em',
-          color: '#3f5560',
+          color: '#6F7271',
           flex: 1,
           marginBottom: 10,
         }}>
@@ -165,13 +165,13 @@ export function PackageCard({ pkg }: { pkg: EsimPackage }) {
             fontWeight: 800,
             fontSize: 'clamp(20px,2.5vw,26px)',
             letterSpacing: '-.03em',
-            color: '#0d3b54',
+            color: '#1B1F3B',
             lineHeight: 1,
           }}>
             ${pkg.price_usd.toFixed(2)}
             <span style={{
               fontFamily: 'var(--font-mono)', fontWeight: 500,
-              fontSize: '0.42em', color: '#a08a6a',
+              fontSize: '0.42em', color: '#6F7271',
               letterSpacing: '.08em', marginLeft: 4, verticalAlign: 'middle',
             }}>USD</span>
           </div>
@@ -182,7 +182,7 @@ export function PackageCard({ pkg }: { pkg: EsimPackage }) {
               display: 'inline-flex',
               alignItems: 'center',
               gap: 6,
-              background: '#f9100c',
+              background: '#E9004C',
               color: '#fff',
               fontFamily: 'var(--font-sans)',
               fontWeight: 700,
@@ -191,7 +191,7 @@ export function PackageCard({ pkg }: { pkg: EsimPackage }) {
               borderRadius: 100,
               border: 'none',
               cursor: 'pointer',
-              boxShadow: '0 4px 10px -3px rgba(249,16,12,.45)',
+              boxShadow: '0 4px 10px -3px rgba(233,0,76,.45)',
               whiteSpace: 'nowrap',
               flexShrink: 0,
             }}

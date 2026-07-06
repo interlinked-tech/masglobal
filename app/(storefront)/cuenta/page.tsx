@@ -9,7 +9,7 @@ function LeafIcon() {
   return (
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
       <path d="M12 21V11M12 11c0-3 2-5 5-5 0 3-2 5-5 5Zm0 0c0-3-2-5-5-5 0 3 2 5 5 5Z"
-        stroke="#d3f00a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        stroke="#FFB100" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
@@ -55,7 +55,7 @@ export default async function AccountPage() {
           <div>
             <div style={{
               fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.14em',
-              textTransform: 'uppercase', color: '#a08a6a',
+              textTransform: 'uppercase', color: '#6F7271',
             }}>
               Hola, {user.email?.split('@')[0]} 👋
             </div>
@@ -72,18 +72,18 @@ export default async function AccountPage() {
               href="/planes"
               style={{
                 display: 'inline-flex', alignItems: 'center', whiteSpace: 'nowrap',
-                background: '#f9100c', color: '#fff',
+                background: '#E9004C', color: '#fff',
                 fontSize: 13.5, fontWeight: 700,
                 padding: '9px 16px', borderRadius: 100, textDecoration: 'none',
-                boxShadow: '0 6px 14px -4px rgba(249,16,12,.5)',
+                boxShadow: '0 6px 14px -4px rgba(233,0,76,.5)',
               }}
             >
               + Nueva eSIM
             </Link>
             <div style={{
               width: 36, height: 36, borderRadius: '50%',
-              background: '#0d3b54', display: 'flex', alignItems: 'center', justifyContent: 'center',
-              color: '#d3f00a', fontFamily: 'var(--font-bricolage)', fontWeight: 800, fontSize: 15,
+              background: '#1B1F3B', display: 'flex', alignItems: 'center', justifyContent: 'center',
+              color: '#FFB100', fontFamily: 'var(--font-bricolage)', fontWeight: 800, fontSize: 15,
               flexShrink: 0,
             }}>
               {initial}
@@ -99,20 +99,20 @@ export default async function AccountPage() {
         {/* Help nudge */}
         <div style={{
           marginTop: 30, background: '#fff',
-          border: '1.5px solid #ecdcc2', borderRadius: 18,
+          border: '1.5px solid #E0E0E0', borderRadius: 18,
           padding: 18, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 14,
         }}>
           <div style={{ fontSize: 24 }}>💬</div>
           <div style={{ flex: '1 1 220px' }}>
             <div style={{ fontSize: 14.5, fontWeight: 700 }}>¿Algo no funciona como esperabas?</div>
-            <div style={{ fontSize: 12.5, color: '#6a7a82', marginTop: 2 }}>
+            <div style={{ fontSize: 12.5, color: '#6F7271', marginTop: 2 }}>
               Te ayudamos a instalar, activar o resolver tu QR.
             </div>
           </div>
           <Link
             href="/ayuda"
             style={{
-              whiteSpace: 'nowrap', background: '#0d3b54', color: '#fff',
+              whiteSpace: 'nowrap', background: '#1B1F3B', color: '#fff',
               fontWeight: 700, fontSize: 13.5, padding: '12px 18px',
               borderRadius: 12, textDecoration: 'none',
             }}

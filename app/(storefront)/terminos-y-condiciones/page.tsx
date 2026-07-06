@@ -24,15 +24,15 @@ export default function TerminosCondicionesPage() {
         <LI><strong>Dispositivo desbloqueado de red.</strong> Si compraste tu teléfono con un operador y está bloqueado a su red, el eSIM de masGlobal no funcionará hasta que lo desbloquees.</LI>
       </UL>
       <CalloutBox>
-        Es <strong>tu responsabilidad verificar la compatibilidad de tu dispositivo antes de comprar</strong>. Si tienes dudas, revisa nuestra guía en <Link href="/que-es-esim" style={{ color: '#2f6f4e', fontWeight: 700 }}>¿Qué es una eSIM?</Link> o escríbenos antes de hacer el pedido. No aceptamos reembolsos por incompatibilidad de dispositivo.
+        Es <strong>tu responsabilidad verificar la compatibilidad de tu dispositivo antes de comprar</strong>. Si tienes dudas, revisa nuestra guía en <Link href="/que-es-esim" style={{ color: '#E9004C', fontWeight: 700 }}>¿Qué es una eSIM?</Link> o escríbenos antes de hacer el pedido. No aceptamos reembolsos por incompatibilidad de dispositivo.
       </CalloutBox>
 
       <H2>3. Proceso de compra y entrega</H2>
       <UL>
         <LI>El precio mostrado en el sitio es el precio final en USD, sin cargos adicionales.</LI>
         <LI>El pago se procesa a través de Stripe. masGlobal nunca recibe ni almacena datos de tu tarjeta.</LI>
-        <LI>Una vez confirmado el pago, recibes el código QR de instalación por email en cuestión de segundos. El eSIM también queda disponible en tu cuenta, en <Link href="/cuenta" style={{ color: '#2f6f4e', fontWeight: 700 }}>Mis eSIMs</Link>.</LI>
-        <LI>Si no recibes el email en 10 minutos, revisa tu carpeta de spam o escríbenos a <a href="mailto:hola@masg.global" style={{ color: '#2f6f4e', fontWeight: 700 }}>hola@masg.global</a>.</LI>
+        <LI>Una vez confirmado el pago, recibes el código QR de instalación por email en cuestión de segundos. El eSIM también queda disponible en tu cuenta, en <Link href="/cuenta" style={{ color: '#E9004C', fontWeight: 700 }}>Mis eSIMs</Link>.</LI>
+        <LI>Si no recibes el email en 10 minutos, revisa tu carpeta de spam o escríbenos a <a href="mailto:hola@masg.global" style={{ color: '#E9004C', fontWeight: 700 }}>hola@masg.global</a>.</LI>
       </UL>
 
       <H2>4. Activación y uso</H2>
@@ -48,7 +48,7 @@ export default function TerminosCondicionesPage() {
       <P>Los planes muestran los países cubiertos, pero la cobertura puede variar entre zonas urbanas y rurales dentro de un mismo país. <strong>No garantizamos velocidades mínimas ni cobertura en ubicaciones específicas.</strong></P>
 
       <H2>6. Reembolsos</H2>
-      <P>Las condiciones de reembolso están detalladas en nuestra <Link href="/politica-de-reembolsos" style={{ color: '#2f6f4e', fontWeight: 700 }}>Política de Reembolsos</Link>. En resumen: aceptamos reembolso completo si el eSIM nunca fue activado y la solicitud se hace dentro de los 14 días naturales desde la compra.</P>
+      <P>Las condiciones de reembolso están detalladas en nuestra <Link href="/politica-de-reembolsos" style={{ color: '#E9004C', fontWeight: 700 }}>Política de Reembolsos</Link>. En resumen: aceptamos reembolso completo si el eSIM nunca fue activado y la solicitud se hace dentro de los 14 días naturales desde la compra.</P>
 
       {/* TODO: programa social masGlobal — actualizar esta sección cuando esté definido */}
 
@@ -60,7 +60,7 @@ export default function TerminosCondicionesPage() {
       </UL>
 
       <H2>9. Programa de referidos</H2>
-      <P>Las condiciones del programa de referidos están disponibles en <Link href="/referidos" style={{ color: '#2f6f4e', fontWeight: 700 }}>/referidos</Link>. masGlobal puede modificar o descontinuar el programa de referidos con aviso previo.</P>
+      <P>Las condiciones del programa de referidos están disponibles en <Link href="/referidos" style={{ color: '#E9004C', fontWeight: 700 }}>/referidos</Link>. masGlobal puede modificar o descontinuar el programa de referidos con aviso previo.</P>
 
       <H2>10. Limitación de responsabilidad</H2>
       <P>masGlobal no es responsable por:</P>
@@ -74,7 +74,7 @@ export default function TerminosCondicionesPage() {
       <P>En ningún caso nuestra responsabilidad total excederá el monto pagado por la compra específica que dio origen al reclamo.</P>
 
       <H2>11. Privacidad</H2>
-      <P>El tratamiento de tus datos personales está descrito en nuestra <Link href="/politica-de-privacidad" style={{ color: '#2f6f4e', fontWeight: 700 }}>Política de Privacidad</Link> y <Link href="/politica-de-cookies" style={{ color: '#2f6f4e', fontWeight: 700 }}>Política de Cookies</Link>.</P>
+      <P>El tratamiento de tus datos personales está descrito en nuestra <Link href="/politica-de-privacidad" style={{ color: '#E9004C', fontWeight: 700 }}>Política de Privacidad</Link> y <Link href="/politica-de-cookies" style={{ color: '#E9004C', fontWeight: 700 }}>Política de Cookies</Link>.</P>
 
       <H2>12. Modificaciones a estos términos</H2>
       <P>Podemos actualizar estos términos. Para cambios materiales, notificaremos por email con al menos 30 días de anticipación. El uso continuado del servicio tras esa fecha implica aceptación de los nuevos términos.</P>
@@ -83,7 +83,7 @@ export default function TerminosCondicionesPage() {
       <P>Estos términos se rigen por las leyes de México. Para cualquier controversia, las partes se someten a los tribunales competentes de Ciudad de México, salvo disposición legal en contrario.</P>
 
       <H2>14. Contacto</H2>
-      <P>Dudas sobre estos términos: <a href="mailto:hola@masg.global" style={{ color: '#2f6f4e', fontWeight: 700 }}>hola@masg.global</a></P>
+      <P>Dudas sobre estos términos: <a href="mailto:hola@masg.global" style={{ color: '#E9004C', fontWeight: 700 }}>hola@masg.global</a></P>
     </LegalPage>
   )
 }

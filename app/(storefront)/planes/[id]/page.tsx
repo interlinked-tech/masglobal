@@ -42,10 +42,10 @@ export default async function PlanPage({ params }: Props) {
 
   return (
     <div style={{
-      background: '#fbf3e4',
+      background: '#F4F4F4',
       minHeight: '100vh',
       fontFamily: 'var(--font-sans)',
-      color: '#0d3b54',
+      color: '#1B1F3B',
     }}>
       <div style={{ maxWidth: 760, margin: '0 auto', padding: 'clamp(28px,4vw,48px) clamp(20px,5vw,40px) 60px' }}>
 
@@ -60,7 +60,7 @@ export default async function PlanPage({ params }: Props) {
             fontSize: 11,
             letterSpacing: '.1em',
             textTransform: 'uppercase',
-            color: '#a08a6a',
+            color: '#6F7271',
             textDecoration: 'none',
             marginBottom: 24,
           }}
@@ -72,16 +72,16 @@ export default async function PlanPage({ params }: Props) {
         </Link>
 
         {/* Main card */}
-        <div style={{ background: '#fff', border: '1.5px solid #ecdcc2', borderRadius: 22, overflow: 'hidden' }}>
+        <div style={{ background: '#fff', border: '1.5px solid #E0E0E0', borderRadius: 22, overflow: 'hidden' }}>
 
           {/* Header: flags + name */}
-          <div style={{ padding: 'clamp(20px,3vw,32px)', borderBottom: '1px solid #ecdcc2' }}>
+          <div style={{ padding: 'clamp(20px,3vw,32px)', borderBottom: '1px solid #E0E0E0' }}>
             <div style={{ fontSize: 28, letterSpacing: 2, marginBottom: 14, lineHeight: 1 }}>
               {pkg.countries.slice(0, 8).map(code => (
                 <span key={code} title={code}>{countryFlag(code)}</span>
               ))}
               {pkg.countries.length > 8 && (
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: '#a08a6a', marginLeft: 8, letterSpacing: '.06em' }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: '#6F7271', marginLeft: 8, letterSpacing: '.06em' }}>
                   +{pkg.countries.length - 8} más
                 </span>
               )}
@@ -91,27 +91,27 @@ export default async function PlanPage({ params }: Props) {
               fontWeight: 800,
               fontSize: 'clamp(22px,3.5vw,32px)',
               letterSpacing: '-.03em',
-              color: '#0d3b54',
+              color: '#1B1F3B',
               margin: '0 0 8px',
             }}>
               {pkg.name}
             </h1>
             {pkg.description && (
-              <p style={{ fontSize: 14.5, color: '#6a7a82', margin: 0, lineHeight: 1.55 }}>
+              <p style={{ fontSize: 14.5, color: '#6F7271', margin: 0, lineHeight: 1.55 }}>
                 {pkg.description}
               </p>
             )}
           </div>
 
           {/* Spec pills */}
-          <div style={{ padding: 'clamp(16px,2.5vw,24px)', borderBottom: '1px solid #ecdcc2', display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          <div style={{ padding: 'clamp(16px,2.5vw,24px)', borderBottom: '1px solid #E0E0E0', display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             <span style={{
               fontFamily: 'var(--font-mono)',
               fontSize: 12,
               letterSpacing: '.06em',
               fontWeight: 700,
-              background: '#0d3b54',
-              color: '#d3f00a',
+              background: '#1B1F3B',
+              color: '#FFB100',
               padding: '5px 14px',
               borderRadius: 100,
             }}>
@@ -121,9 +121,9 @@ export default async function PlanPage({ params }: Props) {
               fontFamily: 'var(--font-mono)',
               fontSize: 12,
               letterSpacing: '.06em',
-              color: '#3f5560',
+              color: '#6F7271',
               background: '#fff',
-              border: '1.5px solid #ecdcc2',
+              border: '1.5px solid #E0E0E0',
               padding: '5px 14px',
               borderRadius: 100,
             }}>
@@ -148,9 +148,9 @@ export default async function PlanPage({ params }: Props) {
                 fontFamily: 'var(--font-mono)',
                 fontSize: 12,
                 letterSpacing: '.06em',
-                color: '#6a7a82',
+                color: '#6F7271',
                 background: '#f5ede0',
-                border: '1.5px solid #ecdcc2',
+                border: '1.5px solid #E0E0E0',
                 padding: '5px 14px',
                 borderRadius: 100,
               }}>
@@ -160,13 +160,13 @@ export default async function PlanPage({ params }: Props) {
           </div>
 
           {/* Coverage */}
-          <div style={{ padding: 'clamp(16px,2.5vw,24px)', borderBottom: '1px solid #ecdcc2' }}>
+          <div style={{ padding: 'clamp(16px,2.5vw,24px)', borderBottom: '1px solid #E0E0E0' }}>
             <div style={{
               fontFamily: 'var(--font-mono)',
               fontSize: 10.5,
               letterSpacing: '.12em',
               textTransform: 'uppercase',
-              color: '#a08a6a',
+              color: '#6F7271',
               marginBottom: 14,
             }}>
               Cobertura: {pkg.countries.length} {pkg.countries.length === 1 ? 'país' : 'países'}
@@ -181,13 +181,13 @@ export default async function PlanPage({ params }: Props) {
                     gap: 5,
                     fontSize: 14,
                     background: '#f5ede0',
-                    border: '1px solid #ecdcc2',
+                    border: '1px solid #E0E0E0',
                     padding: '4px 10px',
                     borderRadius: 8,
                   }}
                 >
                   {countryFlag(code)}
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: '#a08a6a', letterSpacing: '.06em' }}>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: '#6F7271', letterSpacing: '.06em' }}>
                     {code}
                   </span>
                 </span>
@@ -210,7 +210,7 @@ export default async function PlanPage({ params }: Props) {
                 fontSize: 10,
                 letterSpacing: '.12em',
                 textTransform: 'uppercase',
-                color: '#a08a6a',
+                color: '#6F7271',
                 marginBottom: 4,
               }}>
                 Precio
@@ -220,13 +220,13 @@ export default async function PlanPage({ params }: Props) {
                 fontWeight: 800,
                 fontSize: 'clamp(36px,5vw,48px)',
                 letterSpacing: '-.04em',
-                color: '#0d3b54',
+                color: '#1B1F3B',
                 lineHeight: 1,
               }}>
                 ${pkg.price_usd.toFixed(2)}
                 <span style={{
                   fontFamily: 'var(--font-mono)', fontWeight: 500,
-                  fontSize: '0.32em', color: '#a08a6a',
+                  fontSize: '0.32em', color: '#6F7271',
                   letterSpacing: '.1em', marginLeft: 5, verticalAlign: 'middle',
                 }}>USD</span>
               </div>

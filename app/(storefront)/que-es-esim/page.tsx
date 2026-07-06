@@ -71,23 +71,23 @@ const BRANDS = [
 function CheckBadge({ ok }: { ok: boolean }) {
   return ok
     ? <Check size={16} color="#1c6b3f" strokeWidth={2.5} />
-    : <X size={16} color="#ecdcc2" strokeWidth={2.5} />
+    : <X size={16} color="#E0E0E0" strokeWidth={2.5} />
 }
 
 export default function QueEsEsimPage() {
   return (
-    <div style={{ background: '#fbf3e4', color: '#0d3b54', fontFamily: 'var(--font-sans)' }}>
+    <div style={{ background: '#F4F4F4', color: '#1B1F3B', fontFamily: 'var(--font-sans)' }}>
 
       {/* Hero */}
       <section style={{
-        background: 'linear-gradient(160deg,#0d3b54,#134b66)',
+        background: 'linear-gradient(160deg,#1B1F3B,#252a4d)',
         color: '#fff', padding: 'clamp(52px,7vw,88px) clamp(20px,5vw,40px)',
         textAlign: 'center',
       }}>
         <div style={{ maxWidth: 700, margin: '0 auto' }}>
           <div style={{
             fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.16em',
-            textTransform: 'uppercase', color: 'rgba(211,240,10,.9)', marginBottom: 18,
+            textTransform: 'uppercase', color: 'rgba(255,177,0,.9)', marginBottom: 18,
           }}>
             Guía completa
           </div>
@@ -108,18 +108,18 @@ export default function QueEsEsimPage() {
 
         {/* Definition block */}
         <section style={{
-          background: '#0d3b54', borderRadius: 24, color: '#fff',
+          background: '#1B1F3B', borderRadius: 24, color: '#fff',
           padding: 'clamp(28px,3.5vw,44px)',
           margin: 'clamp(24px,3vw,40px) 0',
         }}>
           <div style={{
             fontFamily: 'var(--font-mono)', fontSize: 10.5, letterSpacing: '.12em',
-            textTransform: 'uppercase', color: '#d3f00a', marginBottom: 14,
+            textTransform: 'uppercase', color: '#FFB100', marginBottom: 14,
           }}>
             La versión simple
           </div>
           <p style={{ fontSize: 'clamp(15px,1.4vw,17.5px)', color: 'rgba(255,255,255,.9)', lineHeight: 1.6, margin: '0 0 14px' }}>
-            Tu teléfono necesita una SIM para conectarse a una red móvil. La SIM tradicional es esa pequeña tarjeta de plástico. Una <strong style={{ color: '#d3f00a' }}>eSIM (SIM embebida)</strong> hace exactamente lo mismo, pero está soldada dentro del teléfono de fábrica, no hay ranura, no hay tarjeta física.
+            Tu teléfono necesita una SIM para conectarse a una red móvil. La SIM tradicional es esa pequeña tarjeta de plástico. Una <strong style={{ color: '#FFB100' }}>eSIM (SIM embebida)</strong> hace exactamente lo mismo, pero está soldada dentro del teléfono de fábrica, no hay ranura, no hay tarjeta física.
           </p>
           <p style={{ fontSize: 'clamp(15px,1.4vw,17.5px)', color: 'rgba(255,255,255,.9)', lineHeight: 1.6, margin: 0 }}>
             Activar un plan en una eSIM es como instalar una app: escaneas un código QR y listo. En segundos tienes datos móviles activos en otro país.
@@ -130,7 +130,7 @@ export default function QueEsEsimPage() {
         <section style={{ marginBottom: 'clamp(36px,4vw,56px)' }}>
           <div style={{
             fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.14em',
-            textTransform: 'uppercase', color: '#a08a6a', marginBottom: 14,
+            textTransform: 'uppercase', color: '#6F7271', marginBottom: 14,
           }}>
             Por qué eSIM
           </div>
@@ -138,19 +138,19 @@ export default function QueEsEsimPage() {
             {BENEFITS.map(({ Icon, title, desc }) => (
               <div key={title} style={{
                 flex: '1 1 220px',
-                background: '#fff', border: '1.5px solid #ecdcc2', borderRadius: 18,
+                background: '#fff', border: '1.5px solid #E0E0E0', borderRadius: 18,
                 padding: 'clamp(16px,2vw,22px)',
               }}>
                 <div style={{
                   width: 40, height: 40, borderRadius: 12, marginBottom: 14,
                   background: '#eef4f1', display: 'flex', alignItems: 'center', justifyContent: 'center',
                 }}>
-                  <Icon size={20} color="#2f6f4e" strokeWidth={1.8} />
+                  <Icon size={20} color="#E9004C" strokeWidth={1.8} />
                 </div>
                 <div style={{ fontFamily: 'var(--font-bricolage)', fontWeight: 800, fontSize: 16.5, marginBottom: 6 }}>
                   {title}
                 </div>
-                <div style={{ fontSize: 13.5, color: '#6a7a82', lineHeight: 1.5 }}>{desc}</div>
+                <div style={{ fontSize: 13.5, color: '#6F7271', lineHeight: 1.5 }}>{desc}</div>
               </div>
             ))}
           </div>
@@ -160,7 +160,7 @@ export default function QueEsEsimPage() {
         <section style={{ marginBottom: 'clamp(36px,4vw,56px)' }}>
           <div style={{
             fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.14em',
-            textTransform: 'uppercase', color: '#a08a6a', marginBottom: 14,
+            textTransform: 'uppercase', color: '#6F7271', marginBottom: 14,
           }}>
             Cómo funciona
           </div>
@@ -170,7 +170,7 @@ export default function QueEsEsimPage() {
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flexShrink: 0 }}>
                   <div style={{
                     width: 42, height: 42, borderRadius: '50%',
-                    background: '#0d3b54', color: '#d3f00a',
+                    background: '#1B1F3B', color: '#FFB100',
                     fontFamily: 'var(--font-mono)', fontSize: 11.5, fontWeight: 700,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                   }}>
@@ -184,7 +184,7 @@ export default function QueEsEsimPage() {
                   <div style={{ fontFamily: 'var(--font-bricolage)', fontWeight: 800, fontSize: 17, marginBottom: 5 }}>
                     {step.title}
                   </div>
-                  <div style={{ fontSize: 13.5, color: '#6a7a82', lineHeight: 1.55 }}>{step.desc}</div>
+                  <div style={{ fontSize: 13.5, color: '#6F7271', lineHeight: 1.55 }}>{step.desc}</div>
                 </div>
               </div>
             ))}
@@ -195,23 +195,23 @@ export default function QueEsEsimPage() {
         <section style={{ marginBottom: 'clamp(36px,4vw,56px)' }}>
           <div style={{
             fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.14em',
-            textTransform: 'uppercase', color: '#a08a6a', marginBottom: 14,
+            textTransform: 'uppercase', color: '#6F7271', marginBottom: 14,
           }}>
             eSIM vs SIM física
           </div>
-          <div style={{ background: '#fff', border: '1.5px solid #ecdcc2', borderRadius: 20, overflow: 'hidden' }}>
+          <div style={{ background: '#fff', border: '1.5px solid #E0E0E0', borderRadius: 20, overflow: 'hidden' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.5 }}>
               <thead>
                 <tr style={{ background: '#f5ede0' }}>
-                  <th style={{ textAlign: 'left', padding: '13px 18px', fontWeight: 700, color: '#6a7a82', fontSize: 12 }}>Característica</th>
-                  <th style={{ textAlign: 'center', padding: '13px 14px', fontWeight: 800, color: '#0d3b54', fontSize: 13 }}>eSIM</th>
+                  <th style={{ textAlign: 'left', padding: '13px 18px', fontWeight: 700, color: '#6F7271', fontSize: 12 }}>Característica</th>
+                  <th style={{ textAlign: 'center', padding: '13px 14px', fontWeight: 800, color: '#1B1F3B', fontSize: 13 }}>eSIM</th>
                   <th style={{ textAlign: 'center', padding: '13px 14px', fontWeight: 600, color: '#9aa6ac', fontSize: 12 }}>SIM física</th>
                 </tr>
               </thead>
               <tbody>
                 {COMPARE.map((row, i) => (
                   <tr key={row.feat} style={{ borderTop: '1px solid #f1e8d8', background: i % 2 === 0 ? '#fff' : '#fdf8f0' }}>
-                    <td style={{ padding: '12px 18px', color: '#3f5560', fontWeight: 600 }}>{row.feat}</td>
+                    <td style={{ padding: '12px 18px', color: '#6F7271', fontWeight: 600 }}>{row.feat}</td>
                     <td style={{ padding: '12px 14px', textAlign: 'center' }}>
                       {typeof row.esim === 'boolean' ? <CheckBadge ok={row.esim} /> : (
                         <span style={{ fontWeight: 700, fontSize: 13 }}>{row.esim}</span>
@@ -233,7 +233,7 @@ export default function QueEsEsimPage() {
         <section style={{ marginBottom: 'clamp(36px,4vw,56px)' }}>
           <div style={{
             fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.14em',
-            textTransform: 'uppercase', color: '#a08a6a', marginBottom: 14,
+            textTransform: 'uppercase', color: '#6F7271', marginBottom: 14,
           }}>
             ¿Mi teléfono es compatible?
           </div>
@@ -241,23 +241,23 @@ export default function QueEsEsimPage() {
             {BRANDS.map(b => (
               <div key={b.brand} style={{
                 flex: '1 1 220px',
-                background: '#fff', border: '1.5px solid #ecdcc2', borderRadius: 16, padding: '16px 18px',
+                background: '#fff', border: '1.5px solid #E0E0E0', borderRadius: 16, padding: '16px 18px',
               }}>
                 <div style={{ fontFamily: 'var(--font-bricolage)', fontWeight: 800, fontSize: 16, marginBottom: 6 }}>
                   {b.brand}
                 </div>
-                <div style={{ fontSize: 12.5, color: '#6a7a82', lineHeight: 1.5 }}>{b.models}</div>
+                <div style={{ fontSize: 12.5, color: '#6F7271', lineHeight: 1.5 }}>{b.models}</div>
               </div>
             ))}
           </div>
 
           {/* Callout */}
           <div style={{
-            background: '#d3f00a', borderRadius: 16, padding: '16px 20px',
+            background: '#FFB100', borderRadius: 16, padding: '16px 20px',
             display: 'flex', gap: 14, alignItems: 'flex-start',
           }}>
-            <AlertTriangle size={20} color="#0d3b54" strokeWidth={2} style={{ flexShrink: 0, marginTop: 2 }} />
-            <div style={{ fontSize: 13.5, color: '#0d3b54', lineHeight: 1.55 }}>
+            <AlertTriangle size={20} color="#1B1F3B" strokeWidth={2} style={{ flexShrink: 0, marginTop: 2 }} />
+            <div style={{ fontSize: 13.5, color: '#1B1F3B', lineHeight: 1.55 }}>
               <strong>Importante:</strong> tu teléfono debe estar <strong>desbloqueado de red</strong>. Si lo compraste con un operador (Telcel, AT&T, Movistar…) y nunca lo desbloqueaste, contacta a tu operador antes de viajar: es gratuito en la mayoría de casos una vez terminado el contrato.
             </div>
           </div>
@@ -265,7 +265,7 @@ export default function QueEsEsimPage() {
 
         {/* CTA */}
         <section style={{
-          background: 'linear-gradient(145deg,#0d3b54,#134b66)',
+          background: 'linear-gradient(145deg,#1B1F3B,#252a4d)',
           borderRadius: 24, padding: 'clamp(28px,3vw,40px)',
           display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 22,
           justifyContent: 'space-between',
@@ -273,7 +273,7 @@ export default function QueEsEsimPage() {
           <div>
             <div style={{
               fontFamily: 'var(--font-mono)', fontSize: 10.5, letterSpacing: '.12em',
-              textTransform: 'uppercase', color: '#d3f00a', marginBottom: 10,
+              textTransform: 'uppercase', color: '#FFB100', marginBottom: 10,
             }}>
               Listo para conectarte
             </div>
@@ -291,10 +291,10 @@ export default function QueEsEsimPage() {
             <Link
               href="/planes"
               style={{
-                background: '#f9100c', color: '#fff',
+                background: '#E9004C', color: '#fff',
                 fontWeight: 700, fontSize: 15, padding: '14px 22px',
                 borderRadius: 100, textDecoration: 'none', whiteSpace: 'nowrap',
-                boxShadow: '0 6px 14px -4px rgba(249,16,12,.5)',
+                boxShadow: '0 6px 14px -4px rgba(233,0,76,.5)',
               }}
             >
               Ver planes →

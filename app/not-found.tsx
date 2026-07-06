@@ -3,14 +3,14 @@ import Link from 'next/link'
 export default function NotFound() {
   return (
     <div style={{
-      background: '#fbf3e4',
+      background: '#F4F4F4',
       minHeight: '100vh',
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
       justifyContent: 'center',
       fontFamily: 'var(--font-sans)',
-      color: '#0d3b54',
+      color: '#1B1F3B',
       position: 'relative',
       overflow: 'hidden',
       padding: 'clamp(40px,6vw,80px) clamp(20px,5vw,40px)',
@@ -22,28 +22,28 @@ export default function NotFound() {
 
       {/* 3 dots top-left — same pattern as navbar */}
       <div style={{ position: 'absolute', top: 32, left: 32, display: 'flex', gap: 6 }}>
-        <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#f9100c' }} />
-        <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#0d3b54' }} />
-        <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#0d3b54' }} />
+        <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#E9004C' }} />
+        <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#1B1F3B' }} />
+        <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#1B1F3B' }} />
       </div>
 
       {/* Accent: green dot top-right */}
       <div style={{
         position: 'absolute', top: 36, right: 36,
-        width: 9, height: 9, borderRadius: '50%', background: '#2f6f4e',
+        width: 9, height: 9, borderRadius: '50%', background: '#1B1F3B',
       }} />
 
       {/* Accent: lime dot bottom-right */}
       <div style={{
         position: 'absolute', bottom: 32, right: 40,
-        width: 16, height: 16, borderRadius: '50%', background: '#d3f00a',
+        width: 16, height: 16, borderRadius: '50%', background: '#FFB100',
       }} />
 
       {/* Accent: circle outline bottom-left */}
       <div style={{
         position: 'absolute', bottom: 28, left: 40,
         width: 24, height: 24, borderRadius: '50%',
-        border: '2px solid #0d3b54', opacity: 0.25,
+        border: '2px solid #1B1F3B', opacity: 0.25,
       }} />
 
       {/* Content */}
@@ -58,7 +58,7 @@ export default function NotFound() {
           fontWeight: 800,
           fontSize: 'clamp(96px,13vw,140px)',
           letterSpacing: '-4px',
-          color: '#0d3b54',
+          color: '#1B1F3B',
           lineHeight: 1,
           userSelect: 'none',
           marginBottom: 4,
@@ -72,7 +72,7 @@ export default function NotFound() {
           fontSize: 13,
           letterSpacing: '3px',
           textTransform: 'uppercase',
-          color: '#f9100c',
+          color: '#E9004C',
           marginBottom: 32,
         }}>
           Sin cobertura en esta ruta
@@ -84,7 +84,7 @@ export default function NotFound() {
           fontWeight: 700,
           fontSize: 'clamp(26px,4vw,38px)',
           letterSpacing: '-.03em',
-          color: '#0d3b54',
+          color: '#1B1F3B',
           maxWidth: 520,
           margin: '0 0 16px',
           lineHeight: 1.15,
@@ -96,7 +96,7 @@ export default function NotFound() {
         <p style={{
           fontFamily: 'var(--font-sans)',
           fontSize: 18,
-          color: '#0d3b54',
+          color: '#1B1F3B',
           opacity: 0.75,
           maxWidth: 420,
           margin: '0 0 44px',
@@ -114,8 +114,8 @@ export default function NotFound() {
               display: 'inline-block',
               padding: '15px 34px',
               borderRadius: 100,
-              background: '#f9100c',
-              color: '#fbf3e4',
+              background: '#E9004C',
+              color: '#F4F4F4',
               fontFamily: 'var(--font-sans)',
               fontWeight: 700,
               fontSize: 15,
@@ -134,12 +134,12 @@ export default function NotFound() {
               padding: '15px 34px',
               borderRadius: 100,
               background: 'transparent',
-              color: '#0d3b54',
+              color: '#1B1F3B',
               fontFamily: 'var(--font-sans)',
               fontWeight: 700,
               fontSize: 15,
               textDecoration: 'none',
-              border: '2px solid #0d3b54',
+              border: '2px solid #1B1F3B',
               transition: 'transform .15s',
             }}
           >
@@ -154,7 +154,7 @@ export default function NotFound() {
           fontSize: 11,
           letterSpacing: '1.5px',
           textTransform: 'uppercase',
-          color: '#0d3b54',
+          color: '#1B1F3B',
           opacity: 0.5,
         }}>
           Error 404 · Donde vayas, lleva algo de aquí

@@ -7,7 +7,7 @@ import { LandingPlanes } from '@/components/landing/landing-planes'
 import { LandingFaq } from '@/components/landing/landing-faq'
 import type { EsimPackage } from '@/types'
 
-// ── Shared style helpers ───────────────────────────────────────────────────
+// ── Shared layout helpers ──────────────────────────────────────────────────
 
 const SECTION = {
   padding: 'clamp(40px,6vw,88px) clamp(20px,5vw,40px)',
@@ -19,6 +19,12 @@ const SECTION = {
 
 const CURATED_CODES  = ['MX', 'US', 'ES', 'BR', 'FR', 'JP', 'CO', 'IT']
 const REGIONAL_CODES = ['Europe', 'Asia', 'Africa', 'Australasia', 'Caribbean Islands', 'North America', 'South America']
+
+function flagEmoji(code: string): string {
+  return [...code.toUpperCase()].map(c =>
+    String.fromCodePoint(0x1F1E0 + c.charCodeAt(0) - 0x41)
+  ).join('')
+}
 
 export default async function HomePage() {
   const supabase = await createClient()
@@ -58,660 +64,644 @@ export default async function HomePage() {
     .map(r => r.data?.[0])
     .filter((p): p is EsimPackage => p != null)
 
+  const heroPkg = packages[0]
+
   return (
-    <div style={{ background: '#fbf3e4', color: '#0d3b54', overflowX: 'hidden', fontFamily: 'var(--font-sans)' }}>
+    <div style={{ color: '#1B1F3B', overflowX: 'hidden', fontFamily: 'var(--font-sans)' }}>
 
       {/* ── HERO ──────────────────────────────────────────────────────── */}
-      <div style={{ ...SECTION, padding: 'clamp(28px,5vw,68px) clamp(20px,5vw,40px) clamp(20px,3vw,40px)' }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(28px,5vw,56px)', alignItems: 'center' }}>
+      <div style={{ background: '#F4F4F4', padding: 'clamp(36px,5vw,72px) clamp(20px,5vw,64px) 0' }}>
+        <div
+          style={{
+            maxWidth: 1120,
+            margin: '0 auto',
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: 'clamp(32px,4vw,48px)',
+            alignItems: 'center',
+          }}
+        >
 
           {/* Left col */}
-          <div style={{ flex: '1 1 380px', minWidth: 300 }}>
-            {/* Eyebrow sticker */}
+          <div style={{ flex: '1 1 360px', minWidth: 300 }}>
+
+            {/* Kicker */}
             <div
               style={{
-                display: 'inline-block',
-                transform: 'rotate(-2.5deg)',
-                background: '#0d3b54',
-                color: '#d3f00a',
-                fontFamily: 'var(--font-mono)',
-                fontSize: 11,
+                fontSize: 12,
+                color: '#E9004C',
+                letterSpacing: '0.1em',
+                fontFamily: 'var(--font-bricolage)',
                 fontWeight: 600,
-                letterSpacing: '.06em',
+                marginBottom: 16,
                 textTransform: 'uppercase',
-                padding: '6px 13px',
-                borderRadius: 8,
               }}
             >
-              eSIM con corazón ❤
+              MÁS GENIAL, EN CUALQUIER PARTE
             </div>
 
             {/* H1 */}
             <h1
               style={{
                 fontFamily: 'var(--font-bricolage)',
-                fontWeight: 800,
-                fontSize: 'clamp(42px,6.4vw,72px)',
-                lineHeight: 1.0,
-                letterSpacing: '-.035em',
-                color: '#0d3b54',
-                margin: '18px 0 0',
+                fontWeight: 600,
+                fontSize: 'clamp(30px,3.8vw,50px)',
+                color: '#1B1F3B',
+                lineHeight: 1.14,
+                letterSpacing: '-0.01em',
+                margin: '0 0 18px',
+                maxWidth: 520,
               }}
             >
-              Viaja conectado.{' '}
-              <span style={{ position: 'relative', display: 'inline-block', whiteSpace: 'nowrap', zIndex: 1 }}>
-                Sin perder
-                <span
-                  style={{
-                    position: 'absolute',
-                    left: -3,
-                    right: -3,
-                    bottom: 5,
-                    height: '0.24em',
-                    background: '#d3f00a',
-                    zIndex: -1,
-                    borderRadius: 3,
-                    transform: 'rotate(-1deg)',
-                  }}
-                />
-              </span>{' '}
-              <span style={{ color: '#f9100c' }}>la raíz.</span>
+              Tu eSIM lista antes de que abordes.
             </h1>
 
-            {/* Tagline */}
+            {/* Subcopy */}
             <p
               style={{
-                fontFamily: 'var(--font-bricolage)',
-                fontSize: 'clamp(13px,1.1vw,15px)',
-                fontWeight: 600,
-                color: '#2f6f4e',
-                margin: '10px 0 0',
-                letterSpacing: '0.01em',
+                fontFamily: 'var(--font-sans)',
+                fontSize: 'clamp(14px,1.3vw,16px)',
+                color: '#6F7271',
+                lineHeight: 1.6,
+                maxWidth: 440,
+                margin: '0 0 28px',
+                fontWeight: 400,
               }}
             >
-              Viaja, Conecta y Deja Huella.
+              Conéctate al instante en más de 200 destinos. La eSIM de confianza, ahora sin fronteras.
             </p>
 
-            {/* Subtext */}
-            <p
+            {/* Destination search */}
+            <form
+              action="/planes"
+              method="get"
               style={{
-                fontSize: 'clamp(15px,1.5vw,18px)',
-                lineHeight: 1.5,
-                color: '#3f5560',
-                margin: '20px 0 0',
-                maxWidth: 480,
-                fontWeight: 500,
+                background: '#fff',
+                borderRadius: 16,
+                padding: 8,
+                display: 'flex',
+                gap: 8,
+                boxShadow: '0 6px 20px rgba(27,31,59,0.10)',
+                maxWidth: 440,
               }}
             >
-              Datos móviles en +200 destinos, listos en segundos. Y el 5% de lo que pagas apoya comunidades y ecosistemas de nuestra región.
-            </p>
-
-            {/* CTAs */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 24 }}>
-              <Link
-                href="/planes"
+              <input
+                name="destino"
+                placeholder="¿A dónde viajas?"
                 style={{
-                  textAlign: 'center',
-                  background: '#f9100c',
+                  flex: 1,
+                  padding: '12px 16px',
+                  fontSize: 14,
+                  color: '#1B1F3B',
+                  border: 'none',
+                  outline: 'none',
+                  background: 'transparent',
+                  fontFamily: 'var(--font-sans)',
+                  minWidth: 0,
+                }}
+              />
+              <button
+                type="submit"
+                style={{
+                  background: '#1B1F3B',
                   color: '#fff',
-                  fontWeight: 700,
-                  fontSize: 16,
-                  padding: '16px 28px',
-                  borderRadius: 14,
-                  textDecoration: 'none',
-                  boxShadow: '0 8px 18px -6px rgba(249,16,12,.5)',
-                  transition: 'filter .15s, transform .15s',
-                }}
-                className="hover:brightness-105 hover:-translate-y-px"
-              >
-                Ver planes →
-              </Link>
-              <Link
-                href="#como"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  padding: '16px 24px',
-                  background: '#fff',
-                  border: '2px solid #0d3b54',
-                  borderRadius: 14,
-                  textDecoration: 'none',
-                  color: '#0d3b54',
-                  fontWeight: 700,
-                  fontSize: 15,
+                  fontSize: 14,
+                  fontWeight: 600,
+                  padding: '12px 22px',
+                  borderRadius: 10,
+                  border: 'none',
+                  cursor: 'pointer',
+                  fontFamily: 'var(--font-bricolage)',
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0,
                 }}
               >
-                ¿Cómo va?
-              </Link>
-            </div>
+                Buscar
+              </button>
+            </form>
 
-            {/* Social proof */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginTop: 20 }}>
-              <span style={{ fontSize: 13, color: '#3f5560', fontWeight: 600 }}>
-                +200 destinos · activación en segundos
-              </span>
+            {/* Trust strip */}
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: 'clamp(14px,2.5vw,28px)',
+                marginTop: 32,
+                paddingBottom: 'clamp(32px,4vw,52px)',
+              }}
+            >
+              <span style={{ fontSize: 13, color: '#6F7271' }}>🌍 +200 destinos</span>
+              <span style={{ fontSize: 13, color: '#6F7271' }}>🔒 Pago seguro</span>
+              <span style={{ fontSize: 13, color: '#6F7271' }}>⚡ Activa en 60s</span>
             </div>
           </div>
 
-          {/* Right col — hero photo */}
-          <div style={{ flex: '1 1 380px', minWidth: 300, position: 'relative' }}>
+          {/* Right col — hero photo + price badge */}
+          <div style={{ flex: '1 1 340px', minWidth: 280, position: 'relative' }}>
             <div
               style={{
                 position: 'relative',
-                height: 'clamp(240px,42vw,440px)',
-                borderRadius: 26,
+                height: 'clamp(260px,42vw,460px)',
+                borderRadius: 24,
                 overflow: 'hidden',
-                border: '3px solid #0d3b54',
               }}
             >
               <Image
                 src="/images/andreea-pop-V32AcJFktGQ-unsplash.jpg"
-                alt="Grupo de amigos abrazados sonriendo frente a un mural colorido"
+                alt="Viajera sonriendo con teléfono en mano en una ciudad soleada"
                 fill
                 style={{ objectFit: 'cover', objectPosition: 'center 20%' }}
-                sizes="(max-width: 768px) 100vw, 50vw"
+                sizes="(max-width:768px) 100vw, 50vw"
                 priority
               />
             </div>
 
-            {/* 5% sticker */}
-            <div
-              style={{
-                position: 'absolute',
-                right: -6,
-                top: -22,
-                width: 'clamp(84px,9vw,104px)',
-                height: 'clamp(84px,9vw,104px)',
-                borderRadius: '50%',
-                background: '#2f6f4e',
-                border: '4px solid #fbf3e4',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                transform: 'rotate(8deg)',
-                boxShadow: '0 12px 24px -6px rgba(47,111,78,.6)',
-              }}
-            >
-              <span
+            {/* Price badge */}
+            {heroPkg && (
+              <div
                 style={{
-                  fontFamily: 'var(--font-bricolage)',
-                  fontWeight: 800,
-                  fontSize: 'clamp(26px,3vw,34px)',
-                  color: '#d3f00a',
-                  lineHeight: 1,
+                  position: 'absolute',
+                  bottom: 20,
+                  left: 20,
+                  background: '#fff',
+                  borderRadius: 14,
+                  padding: '12px 16px',
+                  boxShadow: '0 6px 16px rgba(0,0,0,0.15)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 10,
+                  zIndex: 1,
                 }}
               >
-                5%
-              </span>
-              <span
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: 8,
-                  color: '#fff',
-                  letterSpacing: '.05em',
-                  textTransform: 'uppercase',
-                  marginTop: 2,
-                }}
-              >
-                a Raíz
-              </span>
-            </div>
+                <span style={{ fontSize: 22, lineHeight: 1 }}>
+                  {flagEmoji(heroPkg.countries[0] ?? 'MX')}
+                </span>
+                <div>
+                  <div
+                    style={{
+                      fontFamily: 'var(--font-bricolage)',
+                      fontWeight: 600,
+                      fontSize: 13.5,
+                      color: '#1B1F3B',
+                      lineHeight: 1.2,
+                    }}
+                  >
+                    {heroPkg.data_gb} GB · {heroPkg.validity_days} días
+                  </div>
+                  <div
+                    style={{
+                      color: '#E9004C',
+                      fontWeight: 700,
+                      fontSize: 13,
+                      fontFamily: 'var(--font-bricolage)',
+                    }}
+                  >
+                    desde ${heroPkg.price_usd.toFixed(2)} USD
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
+
         </div>
       </div>
 
-      {/* ── FRANJA EDITORIAL ──────────────────────────────────────────── */}
-      <div style={{ background: '#0d3b54', marginTop: 'clamp(24px,3vw,40px)' }}>
-        <div style={{
-          ...SECTION,
-          padding: 'clamp(36px,5vw,64px) clamp(20px,5vw,40px)',
-          textAlign: 'center',
-        }}>
-          <h2 style={{
-            fontFamily: 'var(--font-bricolage)',
-            fontWeight: 800,
-            fontSize: 'clamp(26px,4vw,46px)',
-            letterSpacing: '-.035em',
-            color: '#fff',
-            margin: '0 0 12px',
-          }}>
+      {/* ── FRANJA EDITORIAL (CO₂) ────────────────────────────────────── */}
+      <div style={{ background: '#1B1F3B', marginTop: 'clamp(24px,3vw,40px)' }}>
+        <div
+          style={{
+            ...SECTION,
+            padding: 'clamp(32px,4vw,56px) clamp(20px,5vw,40px)',
+            textAlign: 'center',
+          }}
+        >
+          <h2
+            style={{
+              fontFamily: 'var(--font-bricolage)',
+              fontWeight: 700,
+              fontSize: 'clamp(22px,3.4vw,40px)',
+              letterSpacing: '-.025em',
+              color: '#fff',
+              margin: '0 0 10px',
+            }}
+          >
             Conectarte también cuida el planeta
           </h2>
-          <p style={{
-            fontFamily: 'var(--font-sans)',
-            fontSize: 'clamp(14px,1.4vw,17px)',
-            color: 'rgba(255,255,255,.72)',
-            margin: 0,
-            fontWeight: 500,
-          }}>
+          <p
+            style={{
+              fontFamily: 'var(--font-sans)',
+              fontSize: 'clamp(13px,1.3vw,16px)',
+              color: 'rgba(255,255,255,.72)',
+              margin: 0,
+              fontWeight: 400,
+            }}
+          >
             106g menos de CO₂ por cada eSIM. Sin plástico, sin envíos, sin residuo.
           </p>
         </div>
       </div>
 
       {/* ── CÓMO FUNCIONA ─────────────────────────────────────────────── */}
-      <div
-        id="como"
-        style={{ ...SECTION, paddingBottom: 0, scrollMarginTop: 74 }}
-      >
-        <h2
-          style={{
-            fontFamily: 'var(--font-bricolage)',
-            fontWeight: 800,
-            fontSize: 'clamp(28px,4vw,46px)',
-            letterSpacing: '-.025em',
-            color: '#0d3b54',
-            margin: '0 0 4px',
-          }}
-        >
-          4 pasos y ya. ✦
-        </h2>
-        <p style={{ fontSize: 'clamp(13.5px,1.4vw,17px)', color: '#6a7a82', margin: '0 0 24px', fontWeight: 500 }}>
-          Del clic al avión, sin complicarte.
-        </p>
-        <div
-          style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14 }}
-        >
-          {[
-            { n: '01', bg: '#d3f00a', fg: '#0d3b54', fgSub: '#3a5240', title: 'Elige tu plan',    sub: 'Por país o región. Filtra por duración y datos hasta encontrar el plan que se ajuste a tu viaje.' },
-            { n: '02', bg: '#0d3b54', fg: '#d3f00a', fgSub: 'rgba(255,255,255,.65)', title: 'Paga seguro',      sub: 'Cifrado de extremo a extremo. Paga con tu tarjeta de crédito o débito, sin vueltas ni letras chiquitas.' },
-            { n: '03', bg: '#f9100c', fg: '#fff',    fgSub: 'rgba(255,255,255,.82)', title: 'Recibe tu QR',    sub: 'Llega a tu correo. Escanéalo, activa tu eSIM y listo. Conectado antes de aterrizar.' },
-            // TODO: paso 04 — programa social masGlobal (descomentar cuando esté definido)
-            // { n: '04', bg: '#1B1F3B', fg: '#FFB100', fgSub: 'rgba(255,255,255,.8)', title: 'Conectado al mundo', sub: '...' },
-          ].map(({ n, bg, fg, fgSub, title, sub }) => (
-            <div
-              key={n}
-              style={{
-                background: bg,
-                borderRadius: 20,
-                padding: 'clamp(18px,2vw,26px)',
-                minHeight: 150,
-                display: 'flex',
-                flexDirection: 'column',
-              }}
-            >
-              <div style={{ fontFamily: 'var(--font-bricolage)', fontWeight: 800, fontSize: 28, color: fg }}>
-                {n}
+      <div id="como" style={{ background: '#F4F4F4', scrollMarginTop: 74 }}>
+        <div style={{ ...SECTION, paddingBottom: 0 }}>
+          <h2
+            style={{
+              fontFamily: 'var(--font-bricolage)',
+              fontWeight: 700,
+              fontSize: 'clamp(24px,3.4vw,40px)',
+              letterSpacing: '-.02em',
+              color: '#1B1F3B',
+              margin: '0 0 4px',
+            }}
+          >
+            4 pasos y ya. ✦
+          </h2>
+          <p style={{ fontSize: 'clamp(13.5px,1.4vw,16px)', color: '#6F7271', margin: '0 0 24px', fontWeight: 400 }}>
+            Del clic al avión, sin complicarte.
+          </p>
+          <div
+            style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14 }}
+          >
+            {[
+              { n: '01', bg: '#FFB100', fg: '#1B1F3B', fgSub: 'rgba(27,31,59,.72)', title: 'Elige tu plan',  sub: 'Por país o región. Filtra por duración y datos hasta encontrar el plan que se ajuste a tu viaje.' },
+              { n: '02', bg: '#1B1F3B', fg: '#FFB100', fgSub: 'rgba(255,255,255,.65)', title: 'Paga seguro', sub: 'Cifrado de extremo a extremo. Paga con tu tarjeta de crédito o débito, sin vueltas ni letras chiquitas.' },
+              { n: '03', bg: '#E9004C', fg: '#fff', fgSub: 'rgba(255,255,255,.82)', title: 'Recibe tu QR',  sub: 'Llega a tu correo. Escanéalo, activa tu eSIM y listo. Conectado antes de aterrizar.' },
+            ].map(({ n, bg, fg, fgSub, title, sub }) => (
+              <div
+                key={n}
+                style={{
+                  background: bg,
+                  borderRadius: 20,
+                  padding: 'clamp(18px,2vw,26px)',
+                  minHeight: 150,
+                  display: 'flex',
+                  flexDirection: 'column',
+                }}
+              >
+                <div style={{ fontFamily: 'var(--font-bricolage)', fontWeight: 800, fontSize: 28, color: fg }}>
+                  {n}
+                </div>
+                <div style={{ fontSize: 'clamp(15px,1.4vw,18px)', fontWeight: 700, color: fg, marginTop: 10 }}>
+                  {title}
+                </div>
+                <div style={{ fontSize: 12.5, color: fgSub, marginTop: 4, lineHeight: 1.35 }}>{sub}</div>
               </div>
-              <div style={{ fontSize: 'clamp(15px,1.4vw,18px)', fontWeight: 700, color: fg, marginTop: 10 }}>
-                {title}
-              </div>
-              <div style={{ fontSize: 12.5, color: fgSub, marginTop: 4, lineHeight: 1.35 }}>{sub}</div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* ── PLANES ────────────────────────────────────────────────────── */}
-      <div
-        id="planes"
-        style={{ ...SECTION, paddingBottom: 0, scrollMarginTop: 74 }}
-      >
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 18 }}>
-          <div>
+      {/* ── PLANES (populares + regional) ─────────────────────────────── */}
+      <div id="planes" style={{ background: '#fff', scrollMarginTop: 74 }}>
+        <div style={{ ...SECTION, paddingBottom: 'clamp(40px,6vw,80px)' }}>
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 14,
+              alignItems: 'flex-end',
+              justifyContent: 'space-between',
+              marginBottom: 18,
+            }}
+          >
+            <div>
+              <h2
+                style={{
+                  fontFamily: 'var(--font-bricolage)',
+                  fontWeight: 600,
+                  fontSize: 'clamp(22px,3.2vw,30px)',
+                  letterSpacing: '-.015em',
+                  color: '#1B1F3B',
+                  margin: 0,
+                }}
+              >
+                Los más pedidos
+              </h2>
+              <p style={{ fontSize: 'clamp(13.5px,1.4vw,16px)', color: '#6F7271', margin: '6px 0 0', fontWeight: 400 }}>
+                Elige destino. Conectividad garantizada.
+              </p>
+            </div>
+            <Link
+              href="/planes"
+              style={{ fontSize: 14, fontWeight: 700, color: '#E9004C', textDecoration: 'none', whiteSpace: 'nowrap' }}
+            >
+              Ver todos los planes →
+            </Link>
+          </div>
+          <LandingPlanes packages={packages} regionalPackages={regionalPackages} />
+        </div>
+      </div>
+
+      {/* ── B2B ───────────────────────────────────────────────────────── */}
+      <div style={{ background: '#1B1F3B' }}>
+        <div
+          style={{
+            maxWidth: 1120,
+            margin: '0 auto',
+            padding: 'clamp(48px,6.5vw,80px) clamp(20px,5vw,40px)',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 40,
+          }}
+        >
+          {/* Copy block */}
+          <div style={{ flex: '1 1 360px', minWidth: 280 }}>
+            <div
+              style={{
+                fontSize: 11,
+                color: '#FFB100',
+                letterSpacing: '0.1em',
+                fontWeight: 600,
+                fontFamily: 'var(--font-bricolage)',
+                marginBottom: 12,
+                textTransform: 'uppercase',
+              }}
+            >
+              PARA EMPRESAS
+            </div>
             <h2
               style={{
                 fontFamily: 'var(--font-bricolage)',
-                fontWeight: 800,
-                fontSize: 'clamp(28px,4vw,46px)',
-                letterSpacing: '-.025em',
-                color: '#0d3b54',
-                margin: 0,
+                fontWeight: 600,
+                fontSize: 'clamp(22px,2.8vw,32px)',
+                color: '#fff',
+                lineHeight: 1.2,
+                margin: '0 0 12px',
+                maxWidth: 480,
               }}
             >
-              Los más pedidos
+              Conectividad para equipos que viajan.
             </h2>
-            <p style={{ fontSize: 'clamp(13.5px,1.4vw,17px)', color: '#6a7a82', margin: '6px 0 0', fontWeight: 500 }}>
-              Elige destino. El 5% ya viene incluido.
-            </p>
-          </div>
-          <Link href="/planes" style={{ fontSize: 14, fontWeight: 700, color: '#f9100c', textDecoration: 'none', whiteSpace: 'nowrap' }}>
-            Ver todos los planes →
-          </Link>
-        </div>
-        <LandingPlanes packages={packages} regionalPackages={regionalPackages} />
-      </div>
-
-      {/* ── ¿POR QUÉ masGlobal? ──────────────────────────────────────── */}
-      <div style={{ ...SECTION, paddingBottom: 0 }}>
-        <h2
-          style={{
-            fontFamily: 'var(--font-bricolage)',
-            fontWeight: 800,
-            fontSize: 'clamp(28px,4vw,46px)',
-            letterSpacing: '-.025em',
-            color: '#0d3b54',
-            margin: '0 0 22px',
-            maxWidth: 620,
-          }}
-        >
-          Dile adiós al roaming 🙄
-        </h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 16 }}>
-          {/* Roaming card */}
-          <div
-            style={{
-              background: '#fff',
-              border: '1.5px solid #ecdcc2',
-              borderRadius: 20,
-              padding: 'clamp(18px,2vw,26px)',
-              opacity: 0.94,
-            }}
-          >
-            <div
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: 11,
-                letterSpacing: '.06em',
-                textTransform: 'uppercase',
-                color: '#a08a6a',
-                marginBottom: 14,
-              }}
-            >
-              Roaming tradicional
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
-              {['Cobros sorpresa al volver', 'Activar líneas, llamar al operador', 'No deja nada en las comunidades que visitas'].map(t => (
-                <div key={t} style={{ display: 'flex', gap: 10, alignItems: 'center', fontSize: 14, color: '#6a7a82' }}>
-                  <span
-                    style={{
-                      width: 20, height: 20, flex: 'none',
-                      borderRadius: '50%', background: '#f1e3cf', color: '#b89a72',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      fontSize: 12, fontWeight: 800,
-                    }}
-                  >✕</span>
-                  {t}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* masGlobal card */}
-          <div
-            style={{
-              background: '#0d3b54',
-              borderRadius: 20,
-              padding: 'clamp(18px,2vw,26px)',
-              position: 'relative',
-              overflow: 'hidden',
-            }}
-          >
-            <div
-              style={{
-                position: 'absolute', right: -24, top: -24,
-                width: 120, height: 120, borderRadius: '50%',
-                background: 'rgba(211,240,10,.12)',
-              }}
-            />
-            <div
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: 11,
-                letterSpacing: '.06em',
-                textTransform: 'uppercase',
-                color: '#d3f00a',
-                marginBottom: 14,
-              }}
-            >
-              Con masGlobal
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 11, position: 'relative' }}>
-              {['Precio fijo, sin sorpresas', 'Activas con un QR en 60s', '5% siembra vida donde viajas'].map(t => (
-                <div key={t} style={{ display: 'flex', gap: 10, alignItems: 'center', fontSize: 14, color: '#fff', fontWeight: 600 }}>
-                  <span
-                    style={{
-                      width: 20, height: 20, flex: 'none',
-                      borderRadius: '50%', background: '#d3f00a', color: '#0d3b54',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      fontSize: 12, fontWeight: 800,
-                    }}
-                  >✓</span>
-                  {t}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* TODO: programa social masGlobal — restaurar esta sección con el programa real */}
-      {false && <div
-        id="raiz"
-        style={{
-          maxWidth: 1120,
-          margin: 'clamp(40px,6vw,88px) auto 0',
-          padding: '0 clamp(20px,5vw,40px)',
-          scrollMarginTop: 74,
-        }}
-      >
-        <div
-          style={{
-            borderRadius: 30,
-            overflow: 'hidden',
-            background: '#d3f00a',
-            display: 'flex',
-            flexWrap: 'wrap',
-          }}
-        >
-          {/* Left */}
-          <div style={{ flex: '1 1 360px', minWidth: 300, padding: 'clamp(24px,3vw,44px)' }}>
-            <div
-              style={{
-                display: 'inline-block',
-                background: '#0d3b54',
-                color: '#d3f00a',
-                fontFamily: 'var(--font-mono)',
-                fontSize: 11,
-                letterSpacing: '.08em',
-                textTransform: 'uppercase',
-                padding: '6px 12px',
-                borderRadius: 7,
-              }}
-            >
-              Raíz del Lugar
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginTop: 18 }}>
-              <span
-                style={{
-                  fontFamily: 'var(--font-bricolage)',
-                  fontWeight: 800,
-                  fontSize: 'clamp(72px,9vw,108px)',
-                  lineHeight: 0.76,
-                  color: '#0d3b54',
-                }}
-              >
-                5
-              </span>
-              <span
-                style={{
-                  fontFamily: 'var(--font-bricolage)',
-                  fontWeight: 800,
-                  fontSize: 'clamp(32px,4vw,48px)',
-                  color: '#0d3b54',
-                  marginTop: 6,
-                }}
-              >
-                %
-              </span>
-              <span
-                style={{
-                  fontFamily: 'var(--font-bricolage)',
-                  fontWeight: 700,
-                  fontSize: 'clamp(23px,2.6vw,32px)',
-                  lineHeight: 1.04,
-                  letterSpacing: '-.02em',
-                  color: '#0d3b54',
-                  marginTop: 10,
-                }}
-              >
-                de tu compra<br />siembra futuro.
-              </span>
-            </div>
-
             <p
               style={{
-                fontSize: 'clamp(14px,1.4vw,17px)',
-                lineHeight: 1.45,
-                color: '#284233',
-                margin: '18px 0 20px',
-                fontWeight: 600,
-                maxWidth: 460,
+                fontFamily: 'var(--font-sans)',
+                fontSize: 'clamp(13px,1.3vw,15px)',
+                color: '#C8CAD8',
+                margin: '0 0 24px',
+                maxWidth: 440,
+                lineHeight: 1.6,
+                fontWeight: 400,
               }}
             >
-              No es una donación aparte ni un botón al final. Viene incluido en el precio que ya pagas: viajas conectado y nuestra región crece contigo.
+              Un panel, todas las eSIMs de tu empresa, una sola factura, soporte prioritario.
             </p>
-
-            {/* Mini steps */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 22 }}>
-              {[
-                { n: '01', t: 'Compras tu plan' },
-                { n: '02', t: 'El 5% va al fondo' },
-                { n: '03', t: 'Llega a la comunidad' },
-              ].map(({ n, t }) => (
-                <div
-                  key={n}
-                  style={{ flex: '1 1 120px', background: 'rgba(13,59,84,.08)', borderRadius: 14, padding: 13 }}
-                >
-                  <div
-                    style={{ fontSize: 11, fontWeight: 800, color: '#0d3b54', fontFamily: 'var(--font-mono)' }}
-                  >
-                    {n}
-                  </div>
-                  <div style={{ fontSize: 12.5, color: '#284233', fontWeight: 600, marginTop: 7, lineHeight: 1.3 }}>
-                    {t}
-                  </div>
-                </div>
-              ))}
-            </div>
-
             <Link
-              href="/raiz-del-lugar"
+              href="/ayuda"
               style={{
                 display: 'inline-block',
-                background: '#0d3b54',
-                color: '#d3f00a',
-                fontWeight: 700,
-                fontSize: 15,
-                padding: '14px 26px',
-                borderRadius: 13,
+                background: '#fff',
+                color: '#1B1F3B',
+                fontSize: 14,
+                fontWeight: 600,
+                padding: '13px 26px',
+                borderRadius: 24,
                 textDecoration: 'none',
+                fontFamily: 'var(--font-bricolage)',
               }}
             >
-              Conoce el programa →
+              Hablar con ventas
             </Link>
           </div>
 
-          {/* Right — photo */}
-          <div style={{ flex: '1 1 320px', minWidth: 280, position: 'relative', minHeight: 420 }}>
+          {/* Stat cards */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, flexShrink: 0 }}>
+            {[
+              { stat: '1 factura', label: 'para todo el equipo' },
+              { stat: '24/7',      label: 'soporte prioritario'  },
+            ].map(({ stat, label }) => (
+              <div
+                key={stat}
+                style={{
+                  background: '#262b4a',
+                  borderRadius: 16,
+                  padding: 22,
+                  textAlign: 'center',
+                  minWidth: 130,
+                }}
+              >
+                <div
+                  style={{
+                    fontFamily: 'var(--font-bricolage)',
+                    fontSize: 22,
+                    fontWeight: 700,
+                    color: '#fff',
+                  }}
+                >
+                  {stat}
+                </div>
+                <div style={{ fontSize: 12, color: '#9EA1B5', marginTop: 4 }}>{label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* ── ¿POR QUÉ masGlobal? ──────────────────────────────────────── */}
+      <div style={{ background: '#F4F4F4' }}>
+        <div style={{ ...SECTION, paddingBottom: 0 }}>
+          <h2
+            style={{
+              fontFamily: 'var(--font-bricolage)',
+              fontWeight: 700,
+              fontSize: 'clamp(24px,3.4vw,40px)',
+              letterSpacing: '-.02em',
+              color: '#1B1F3B',
+              margin: '0 0 22px',
+              maxWidth: 620,
+            }}
+          >
+            Dile adiós al roaming 🙄
+          </h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 16 }}>
+
+            {/* Roaming card */}
             <div
-              className="absolute inset-0 overflow-hidden"
-              style={{ background: '#2f6f4e' }}
+              style={{
+                background: '#fff',
+                border: '1.5px solid #E0E0E0',
+                borderRadius: 20,
+                padding: 'clamp(18px,2vw,26px)',
+              }}
             >
               <div
-                className="absolute inset-0"
-                style={{ backgroundImage: 'repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 2px, transparent 2px 11px)' }}
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: 11,
+                  letterSpacing: '.06em',
+                  textTransform: 'uppercase',
+                  color: '#6F7271',
+                  marginBottom: 14,
+                }}
+              >
+                Roaming tradicional
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
+                {['Cobros sorpresa al volver', 'Activar líneas, llamar al operador', 'Sin control ni transparencia'].map(t => (
+                  <div key={t} style={{ display: 'flex', gap: 10, alignItems: 'center', fontSize: 14, color: '#6F7271' }}>
+                    <span
+                      style={{
+                        width: 20, height: 20, flex: 'none',
+                        borderRadius: '50%', background: '#F0F0F0', color: '#9AA0A3',
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        fontSize: 12, fontWeight: 800,
+                      }}
+                    >✕</span>
+                    {t}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* masGlobal card */}
+            <div
+              style={{
+                background: '#1B1F3B',
+                borderRadius: 20,
+                padding: 'clamp(18px,2vw,26px)',
+                position: 'relative',
+                overflow: 'hidden',
+              }}
+            >
+              <div
+                style={{
+                  position: 'absolute', right: -24, top: -24,
+                  width: 120, height: 120, borderRadius: '50%',
+                  background: 'rgba(255,177,0,.12)',
+                }}
               />
-              <Image
-                src="/images/artesana-raiz.jpg"
-                alt="Artesana tejiendo en telar tradicional"
-                fill
-                style={{ objectFit: 'cover', objectPosition: 'center 15%' }}
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
+              <div
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: 11,
+                  letterSpacing: '.06em',
+                  textTransform: 'uppercase',
+                  color: '#FFB100',
+                  marginBottom: 14,
+                }}
+              >
+                Con masGlobal
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 11, position: 'relative' }}>
+                {['Precio fijo, sin sorpresas', 'Activas con un QR en 60s', 'Conectividad garantizada al instante'].map(t => (
+                  <div key={t} style={{ display: 'flex', gap: 10, alignItems: 'center', fontSize: 14, color: '#fff', fontWeight: 600 }}>
+                    <span
+                      style={{
+                        width: 20, height: 20, flex: 'none',
+                        borderRadius: '50%', background: '#FFB100', color: '#1B1F3B',
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        fontSize: 12, fontWeight: 800,
+                      }}
+                    >✓</span>
+                    {t}
+                  </div>
+                ))}
+              </div>
             </div>
 
           </div>
         </div>
-      </div>}
+      </div>
 
       {/* ── TESTIMONIAL ───────────────────────────────────────────────── */}
-      <div
-        style={{
-          maxWidth: 760,
-          margin: '0 auto',
-          padding: 'clamp(40px,6vw,88px) clamp(20px,5vw,40px) 0',
-        }}
-      >
+      <div style={{ background: '#F4F4F4' }}>
         <div
           style={{
-            background: '#fff',
-            border: '1.5px solid #ecdcc2',
-            borderRadius: 24,
-            padding: 'clamp(22px,3vw,40px)',
+            maxWidth: 760,
+            margin: '0 auto',
+            padding: '0 clamp(20px,5vw,40px) clamp(40px,6vw,80px)',
           }}
         >
           <div
             style={{
-              fontFamily: 'var(--font-bricolage)',
-              fontSize: 54,
-              lineHeight: 0.5,
-              color: '#f9100c',
-              height: 26,
+              background: '#fff',
+              border: '1.5px solid #E0E0E0',
+              borderRadius: 24,
+              padding: 'clamp(22px,3vw,40px)',
             }}
           >
-            "
-          </div>
-          <p
-            style={{
-              fontSize: 'clamp(17px,2.2vw,26px)',
-              lineHeight: 1.4,
-              color: '#0d3b54',
-              fontWeight: 600,
-              margin: '10px 0 20px',
-              letterSpacing: '-.01em',
-            }}
-          >
-            Aterricé en Lisboa con internet antes de salir del avión. Y saber que un pedacito se queda en el destino… le cambia el sentido al viaje.
-          </p>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            {/* Avatar placeholder */}
             <div
-              className="relative overflow-hidden"
-              style={{ width: 46, height: 46, borderRadius: '50%', flex: 'none', background: '#1a6e7e' }}
+              style={{
+                fontFamily: 'var(--font-bricolage)',
+                fontSize: 54,
+                lineHeight: 0.5,
+                color: '#E9004C',
+                height: 26,
+              }}
             >
+              "
+            </div>
+            <p
+              style={{
+                fontSize: 'clamp(17px,2.2vw,24px)',
+                lineHeight: 1.4,
+                color: '#1B1F3B',
+                fontWeight: 600,
+                margin: '10px 0 20px',
+                letterSpacing: '-.01em',
+              }}
+            >
+              Aterricé en Lisboa con internet antes de salir del avión. La activación fue tan rápida que ni lo sentí.
+            </p>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              {/* Avatar placeholder */}
               <div
-                className="absolute inset-0"
-                style={{ backgroundImage: 'repeating-linear-gradient(135deg, rgba(255,255,255,.10) 0 2px, transparent 2px 11px)' }}
-              />
+                style={{
+                  width: 46,
+                  height: 46,
+                  borderRadius: '50%',
+                  flex: 'none',
+                  background: '#1B1F3B',
+                  overflow: 'hidden',
+                  position: 'relative',
+                }}
+              >
+                <div
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    backgroundImage: 'repeating-linear-gradient(135deg, rgba(255,255,255,.10) 0 2px, transparent 2px 11px)',
+                  }}
+                />
+              </div>
+              <div>
+                <div style={{ fontSize: 14.5, fontWeight: 700, color: '#1B1F3B' }}>Valeria M.</div>
+                <div style={{ fontSize: 12, color: '#6F7271' }}>CDMX → Portugal 🇵🇹</div>
+              </div>
+              <span style={{ marginLeft: 'auto', fontSize: 14, color: '#E9004C', letterSpacing: 1 }}>★★★★★</span>
             </div>
-            <div>
-              <div style={{ fontSize: 14.5, fontWeight: 700, color: '#0d3b54' }}>Valeria M.</div>
-              <div style={{ fontSize: 12, color: '#7a8890' }}>CDMX → Portugal 🇵🇹</div>
-            </div>
-            <span style={{ marginLeft: 'auto', fontSize: 14, color: '#f9100c', letterSpacing: 1 }}>★★★★★</span>
           </div>
         </div>
       </div>
 
       {/* ── FAQ ───────────────────────────────────────────────────────── */}
-      <div
-        style={{
-          maxWidth: 900,
-          margin: '0 auto',
-          padding: 'clamp(40px,6vw,88px) clamp(20px,5vw,40px) 0',
-        }}
-      >
-        <h2
+      <div style={{ background: '#F4F4F4' }}>
+        <div
           style={{
-            fontFamily: 'var(--font-bricolage)',
-            fontWeight: 800,
-            fontSize: 'clamp(28px,4vw,46px)',
-            letterSpacing: '-.025em',
-            color: '#0d3b54',
-            margin: '0 0 22px',
+            maxWidth: 900,
+            margin: '0 auto',
+            padding: '0 clamp(20px,5vw,40px) clamp(40px,6vw,80px)',
           }}
         >
-          Dudas rápidas
-        </h2>
-        <LandingFaq />
+          <h2
+            style={{
+              fontFamily: 'var(--font-bricolage)',
+              fontWeight: 700,
+              fontSize: 'clamp(24px,3.4vw,40px)',
+              letterSpacing: '-.02em',
+              color: '#1B1F3B',
+              margin: '0 0 22px',
+            }}
+          >
+            Dudas rápidas
+          </h2>
+          <LandingFaq />
+        </div>
       </div>
 
       {/* ── FINAL CTA ─────────────────────────────────────────────────── */}
-      <div style={{ background: '#0d3b54', marginTop: 'clamp(40px,6vw,88px)' }}>
+      <div style={{ background: '#1B1F3B' }}>
         <div
           style={{
             maxWidth: 1000,
@@ -728,8 +718,8 @@ export default async function HomePage() {
             <h2
               style={{
                 fontFamily: 'var(--font-bricolage)',
-                fontWeight: 800,
-                fontSize: 'clamp(32px,4.6vw,56px)',
+                fontWeight: 700,
+                fontSize: 'clamp(30px,4.2vw,52px)',
                 lineHeight: 0.98,
                 letterSpacing: '-.03em',
                 color: '#fff',
@@ -737,10 +727,10 @@ export default async function HomePage() {
               }}
             >
               Empaca. Nosotros te{' '}
-              <span style={{ color: '#d3f00a' }}>conectamos.</span>
+              <span style={{ color: '#FFB100' }}>conectamos.</span>
             </h2>
-            <p style={{ fontSize: 'clamp(14px,1.5vw,17px)', color: 'rgba(255,255,255,.72)', margin: '16px 0 0' }}>
-              Activa tu eSIM antes de despegar y aterriza en línea, ayudando.
+            <p style={{ fontSize: 'clamp(14px,1.5vw,16px)', color: 'rgba(255,255,255,.72)', margin: '16px 0 0', fontWeight: 400 }}>
+              Activa tu eSIM antes de despegar y aterriza en línea.
             </p>
           </div>
           <div style={{ flex: '0 1 300px', minWidth: 240 }}>
@@ -749,14 +739,15 @@ export default async function HomePage() {
               style={{
                 display: 'block',
                 textAlign: 'center',
-                background: '#f9100c',
+                background: '#E9004C',
                 color: '#fff',
                 fontWeight: 700,
-                fontSize: 17,
+                fontSize: 16,
                 padding: 17,
-                borderRadius: 14,
+                borderRadius: 24,
                 textDecoration: 'none',
-                boxShadow: '0 8px 18px -6px rgba(249,16,12,.5)',
+                boxShadow: '0 8px 18px -6px rgba(233,0,76,.5)',
+                fontFamily: 'var(--font-bricolage)',
               }}
               className="hover:brightness-105 hover:-translate-y-px transition-all"
             >

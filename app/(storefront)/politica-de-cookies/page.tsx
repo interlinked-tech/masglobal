@@ -28,7 +28,7 @@ export default function PoliticaCookiesPage() {
     >
       <P>Una <strong>cookie</strong> es un pequeño archivo de texto que tu navegador guarda cuando visitas un sitio web. Le permite al sitio recordar información entre visitas, por ejemplo, que ya iniciaste sesión.</P>
 
-      <CalloutBox color="#2f6f4e">
+      <CalloutBox color="#E9004C">
         <strong>Resumen directo:</strong> masGlobal solo usa dos cookies, ambas funcionales. No usamos cookies de analítica, publicidad ni rastreo de comportamiento. No necesitas aceptar nada: las cookies que usamos son estrictamente necesarias para que el servicio funcione.
       </CalloutBox>
 
@@ -56,7 +56,7 @@ export default function PoliticaCookiesPage() {
       <P>Si en el futuro incorporamos nuevas cookies, por ejemplo, de analítica para entender cómo mejorar el servicio, actualizaremos esta política y, si aplica bajo la regulación vigente, solicitaremos tu consentimiento antes de activarlas.</P>
 
       <H2>Contacto</H2>
-      <P>Preguntas sobre cookies o privacidad: <a href="mailto:hola@masg.global" style={{ color: '#2f6f4e', fontWeight: 700 }}>hola@masg.global</a> · Ver también: <Link href="/politica-de-privacidad" style={{ color: '#2f6f4e', fontWeight: 700 }}>Política de Privacidad</Link></P>
+      <P>Preguntas sobre cookies o privacidad: <a href="mailto:hola@masg.global" style={{ color: '#E9004C', fontWeight: 700 }}>hola@masg.global</a> · Ver también: <Link href="/politica-de-privacidad" style={{ color: '#E9004C', fontWeight: 700 }}>Política de Privacidad</Link></P>
     </LegalPage>
   )
 }

@@ -136,26 +136,26 @@ export default async function PlanesPage({
 
   return (
     <div style={{
-      background: '#fbf3e4', minHeight: '100vh',
-      fontFamily: 'var(--font-sans)', color: '#0d3b54',
+      background: '#F4F4F4', minHeight: '100vh',
+      fontFamily: 'var(--font-sans)', color: '#1B1F3B',
     }}>
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: 'clamp(32px,4vw,56px) clamp(20px,5vw,40px) 60px' }}>
         <div style={{ marginBottom: 'clamp(24px,3vw,36px)' }}>
           <div style={{
             fontFamily: 'var(--font-mono)', fontSize: 11,
             letterSpacing: '.14em', textTransform: 'uppercase',
-            color: '#a08a6a', marginBottom: 8,
+            color: '#6F7271', marginBottom: 8,
           }}>
             Catálogo
           </div>
           <h1 style={{
             fontFamily: 'var(--font-bricolage)', fontWeight: 800,
             fontSize: 'clamp(28px,4vw,42px)', letterSpacing: '-.03em',
-            color: '#0d3b54', margin: 0,
+            color: '#1B1F3B', margin: 0,
           }}>
             Planes eSIM
           </h1>
-          <p style={{ fontSize: 15, color: '#6a7a82', marginTop: 6 }}>
+          <p style={{ fontSize: 15, color: '#6F7271', marginTop: 6 }}>
             {initialTotal.toLocaleString()} destinos disponibles en todo el mundo
           </p>
         </div>

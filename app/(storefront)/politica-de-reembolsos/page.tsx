@@ -13,7 +13,7 @@ export default function PoliticaReembolsosPage() {
       title="Política de Reembolsos"
       lastUpdated="22 de junio de 2026"
     >
-      <CalloutBox color="#2f6f4e">
+      <CalloutBox color="#E9004C">
         <strong>Resumen:</strong> Aceptamos reembolso completo si tu eSIM nunca fue activado y la solicitud la haces dentro de los 14 días naturales desde la compra. Si el eSIM ya fue activado y consumió datos, no aplica reembolso.
       </CalloutBox>
 
@@ -29,7 +29,7 @@ export default function PoliticaReembolsosPage() {
         <LI><strong>El eSIM ya fue activado</strong> y se han consumido datos, aunque sea una cantidad mínima.</LI>
         <LI><strong>Han pasado más de 14 días</strong> desde la fecha de compra, independientemente del estado del eSIM.</LI>
         <LI><strong>El plan ya expiró</strong> por alcanzar su fecha de vencimiento.</LI>
-        <LI><strong>Incompatibilidad del dispositivo.</strong> Es responsabilidad del usuario verificar que su teléfono es compatible con eSIM y está desbloqueado de red antes de comprar. Consulta nuestra guía en <Link href="/que-es-esim" style={{ color: '#2f6f4e', fontWeight: 700 }}>/que-es-esim</Link>.</LI>
+        <LI><strong>Incompatibilidad del dispositivo.</strong> Es responsabilidad del usuario verificar que su teléfono es compatible con eSIM y está desbloqueado de red antes de comprar. Consulta nuestra guía en <Link href="/que-es-esim" style={{ color: '#E9004C', fontWeight: 700 }}>/que-es-esim</Link>.</LI>
         <LI><strong>Calidad o cobertura de red en destino.</strong> La velocidad y disponibilidad de la red dependen del operador local en cada país, factores fuera de nuestro control. No ofrecemos reembolso por insatisfacción con la velocidad de conexión.</LI>
       </UL>
 
@@ -38,10 +38,10 @@ export default function PoliticaReembolsosPage() {
       <P>Revisa también la carpeta de spam. El email de entrega llega desde <code style={{ fontFamily: 'var(--font-mono)', fontSize: 13, background: '#f0e8da', padding: '2px 5px', borderRadius: 4 }}>no-reply@masg.global</code>.</P>
 
       <H2>4. Cómo solicitar un reembolso</H2>
-      <P>Escribe a <a href="mailto:hola@masg.global" style={{ color: '#2f6f4e', fontWeight: 700 }}>hola@masg.global</a> con el asunto <strong>"Solicitud de reembolso"</strong> e incluye:</P>
+      <P>Escribe a <a href="mailto:hola@masg.global" style={{ color: '#E9004C', fontWeight: 700 }}>hola@masg.global</a> con el asunto <strong>"Solicitud de reembolso"</strong> e incluye:</P>
       <UL>
         <LI>El email de tu cuenta masGlobal.</LI>
-        <LI>El ID de tu pedido (lo encuentras en <Link href="/cuenta" style={{ color: '#2f6f4e', fontWeight: 700 }}>Mis eSIMs</Link> o en el email de confirmación).</LI>
+        <LI>El ID de tu pedido (lo encuentras en <Link href="/cuenta" style={{ color: '#E9004C', fontWeight: 700 }}>Mis eSIMs</Link> o en el email de confirmación).</LI>
         <LI>Una descripción breve del motivo.</LI>
       </UL>
       <P>Respondemos en un plazo máximo de <strong>3 días hábiles</strong>.</P>
@@ -50,7 +50,7 @@ export default function PoliticaReembolsosPage() {
       <P>Los reembolsos aprobados se acreditan en el mismo método de pago que usaste (tarjeta de crédito o débito vía Stripe). El tiempo de acreditación lo determina tu banco, habitualmente entre 3 y 7 días hábiles tras la aprobación de nuestra parte.</P>
 
       <H2>6. Contacto</H2>
-      <P>¿Tienes dudas sobre esta política? Escríbenos a <a href="mailto:hola@masg.global" style={{ color: '#2f6f4e', fontWeight: 700 }}>hola@masg.global</a> o visita nuestro <Link href="/ayuda" style={{ color: '#2f6f4e', fontWeight: 700 }}>Centro de Ayuda</Link>.</P>
+      <P>¿Tienes dudas sobre esta política? Escríbenos a <a href="mailto:hola@masg.global" style={{ color: '#E9004C', fontWeight: 700 }}>hola@masg.global</a> o visita nuestro <Link href="/ayuda" style={{ color: '#E9004C', fontWeight: 700 }}>Centro de Ayuda</Link>.</P>
     </LegalPage>
   )
 }

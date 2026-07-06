@@ -207,7 +207,7 @@ const SECTIONS: Section[] = [
         a: () => (
           <p style={{ margin: 0 }}>
             Revisa tu consumo en{' '}
-            <Link href="/cuenta" style={{ color: '#2f6f4e', fontWeight: 700 }}>Mis eSIMs</Link>.
+            <Link href="/cuenta" style={{ color: '#E9004C', fontWeight: 700 }}>Mis eSIMs</Link>.
             {' '}Si necesitas más datos, compra un nuevo plan para el mismo destino: los datos se acumularán. Activa el modo Wi-Fi siempre que puedas para alargar el plan.
           </p>
         ),
@@ -232,7 +232,7 @@ const SECTIONS: Section[] = [
         a: () => (
           <p style={{ margin: 0 }}>
             Entra a{' '}
-            <Link href="/cuenta" style={{ color: '#2f6f4e', fontWeight: 700 }}>Mis eSIMs</Link>
+            <Link href="/cuenta" style={{ color: '#E9004C', fontWeight: 700 }}>Mis eSIMs</Link>
             {': '}ahí verás una barra de progreso con los GB usados y restantes de cada plan activo. También puedes verlo directamente en Ajustes → Datos móviles de tu teléfono.
           </p>
         ),
@@ -242,7 +242,7 @@ const SECTIONS: Section[] = [
         a: () => (
           <p style={{ margin: 0 }}>
             La validez empieza a contar <strong>desde que activas la eSIM</strong>, no desde que la instalas. Los días restantes aparecen en{' '}
-            <Link href="/cuenta" style={{ color: '#2f6f4e', fontWeight: 700 }}>Mis eSIMs</Link>
+            <Link href="/cuenta" style={{ color: '#E9004C', fontWeight: 700 }}>Mis eSIMs</Link>
             {' '}junto al consumo. Planifica la instalación para justo antes de viajar.
           </p>
         ),
@@ -271,7 +271,7 @@ const SECTIONS: Section[] = [
         a: () => (
           <p style={{ margin: 0 }}>
             <em>Integrated Circuit Card Identifier</em>: número de 19-20 dígitos que identifica de forma única tu eSIM. Lo verás en tu perfil de{' '}
-            <Link href="/cuenta" style={{ color: '#2f6f4e', fontWeight: 700 }}>Mis eSIMs</Link>.
+            <Link href="/cuenta" style={{ color: '#E9004C', fontWeight: 700 }}>Mis eSIMs</Link>.
           </p>
         ),
       },
@@ -314,18 +314,18 @@ export default function AyudaPage() {
   }
 
   return (
-    <div style={{ background: '#fbf3e4', color: '#0d3b54', fontFamily: 'var(--font-sans)', minHeight: '100vh' }}>
+    <div style={{ background: '#F4F4F4', color: '#1B1F3B', fontFamily: 'var(--font-sans)', minHeight: '100vh' }}>
 
       {/* Hero */}
       <div style={{
-        background: 'linear-gradient(160deg,#0d3b54,#134b66)',
+        background: 'linear-gradient(160deg,#1B1F3B,#252a4d)',
         color: '#fff',
         padding: 'clamp(44px,6vw,72px) clamp(20px,5vw,40px)',
       }}>
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
           <div style={{
             fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.16em',
-            textTransform: 'uppercase', color: 'rgba(211,240,10,.9)', marginBottom: 16,
+            textTransform: 'uppercase', color: 'rgba(255,177,0,.9)', marginBottom: 16,
           }}>
             Soporte
           </div>
@@ -357,11 +357,11 @@ export default function AyudaPage() {
                       display: 'flex', alignItems: 'center', gap: 7,
                       transition: 'all .15s',
                       ...(isActive
-                        ? { background: '#d3f00a', color: '#0d3b54', border: '1px solid #d3f00a' }
+                        ? { background: '#FFB100', color: '#1B1F3B', border: '1px solid #FFB100' }
                         : { background: 'rgba(255,255,255,.12)', color: 'rgba(255,255,255,.9)', border: '1px solid rgba(255,255,255,.25)' }),
                     }}
                   >
-                    <s.Icon size={14} strokeWidth={2} color={isActive ? '#0d3b54' : 'rgba(255,255,255,.85)'} />
+                    <s.Icon size={14} strokeWidth={2} color={isActive ? '#1B1F3B' : 'rgba(255,255,255,.85)'} />
                     {s.label}
                   </button>
                 )
@@ -382,11 +382,11 @@ export default function AyudaPage() {
                       display: 'inline-flex', alignItems: 'center', gap: 7,
                       transition: 'all .15s',
                       ...(isActive
-                        ? { background: '#d3f00a', color: '#0d3b54', border: '1px solid #d3f00a' }
+                        ? { background: '#FFB100', color: '#1B1F3B', border: '1px solid #FFB100' }
                         : { background: 'rgba(255,255,255,.12)', color: 'rgba(255,255,255,.9)', border: '1px solid rgba(255,255,255,.25)' }),
                     }}
                   >
-                    <s.Icon size={14} strokeWidth={2} color={isActive ? '#0d3b54' : 'rgba(255,255,255,.85)'} />
+                    <s.Icon size={14} strokeWidth={2} color={isActive ? '#1B1F3B' : 'rgba(255,255,255,.85)'} />
                     {s.label}
                   </button>
                 </div>
@@ -403,27 +403,27 @@ export default function AyudaPage() {
           <div>
             <div style={{
               fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.14em',
-              textTransform: 'uppercase', color: '#a08a6a',
+              textTransform: 'uppercase', color: '#6F7271',
               display: 'flex', alignItems: 'center', gap: 8, marginBottom: 18,
             }}>
-              <section.Icon size={14} color="#a08a6a" strokeWidth={1.8} />
+              <section.Icon size={14} color="#6F7271" strokeWidth={1.8} />
               {section.label}
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
               {section.items.map(item => (
                 <div key={item.q} style={{
                   flex: '1 1 260px',
-                  background: '#fff', border: '1.5px solid #ecdcc2', borderRadius: 16,
+                  background: '#fff', border: '1.5px solid #E0E0E0', borderRadius: 16,
                   padding: '18px 18px',
                 }}>
                   <div style={{
                     fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700,
-                    color: '#0d3b54', letterSpacing: '.04em',
+                    color: '#1B1F3B', letterSpacing: '.04em',
                     marginBottom: 9, paddingBottom: 9, borderBottom: '1px solid #f1e8d8',
                   }}>
                     {item.q}
                   </div>
-                  <div style={{ fontSize: 13.5, color: '#3f5560', lineHeight: 1.55 }}>
+                  <div style={{ fontSize: 13.5, color: '#6F7271', lineHeight: 1.55 }}>
                     {item.a()}
                   </div>
                 </div>
@@ -434,10 +434,10 @@ export default function AyudaPage() {
           <div>
             <div style={{
               fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.14em',
-              textTransform: 'uppercase', color: '#a08a6a',
+              textTransform: 'uppercase', color: '#6F7271',
               display: 'flex', alignItems: 'center', gap: 8, marginBottom: 18,
             }}>
-              <section.Icon size={14} color="#a08a6a" strokeWidth={1.8} />
+              <section.Icon size={14} color="#6F7271" strokeWidth={1.8} />
               {section.label}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -448,7 +448,7 @@ export default function AyudaPage() {
                   <div
                     key={key}
                     style={{
-                      background: '#fff', border: `1.5px solid ${isOpen ? '#d3f00a' : '#ecdcc2'}`,
+                      background: '#fff', border: `1.5px solid ${isOpen ? '#FFB100' : '#E0E0E0'}`,
                       borderRadius: 16, overflow: 'hidden',
                       transition: 'border-color .15s',
                     }}
@@ -459,14 +459,14 @@ export default function AyudaPage() {
                         width: '100%', cursor: 'pointer', background: 'none', border: 'none',
                         display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12,
                         padding: '16px 18px', textAlign: 'left',
-                        fontFamily: 'var(--font-sans)', fontSize: 14.5, fontWeight: 700, color: '#0d3b54',
+                        fontFamily: 'var(--font-sans)', fontSize: 14.5, fontWeight: 700, color: '#1B1F3B',
                       }}
                     >
                       <span>{item.q}</span>
                       <ChevronDown
                         size={18}
                         strokeWidth={1.8}
-                        color="#6a7a82"
+                        color="#6F7271"
                         style={{ flexShrink: 0, transition: 'transform .2s', transform: isOpen ? 'rotate(180deg)' : 'none' }}
                       />
                     </button>
@@ -478,7 +478,7 @@ export default function AyudaPage() {
                       <div style={{
                         padding: '14px 18px 18px',
                         borderTop: '1px solid #f1e8d8',
-                        fontSize: 14, color: '#3f5560', lineHeight: 1.65,
+                        fontSize: 14, color: '#6F7271', lineHeight: 1.65,
                       }}>
                         {item.a()}
                       </div>
@@ -493,7 +493,7 @@ export default function AyudaPage() {
         {/* Help block */}
         <div style={{
           marginTop: 36,
-          background: 'linear-gradient(135deg,#2f6f4e,#24563d)',
+          background: 'linear-gradient(135deg,#E9004C,#24563d)',
           borderRadius: 20, padding: 'clamp(20px,2.5vw,30px)',
           display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 18,
           justifyContent: 'space-between',
@@ -514,7 +514,7 @@ export default function AyudaPage() {
               </div>
               <div style={{ fontSize: 13.5, color: 'rgba(255,255,255,.78)' }}>
                 Escríbenos a{' '}
-                <a href="mailto:hola@masg.global" style={{ color: '#d3f00a', fontWeight: 700 }}>
+                <a href="mailto:hola@masg.global" style={{ color: '#FFB100', fontWeight: 700 }}>
                   hola@masg.global
                 </a>
                 {'; '}
@@ -537,7 +537,7 @@ export default function AyudaPage() {
             <Link
               href="/planes"
               style={{
-                background: '#d3f00a', color: '#0d3b54',
+                background: '#FFB100', color: '#1B1F3B',
                 fontWeight: 700, fontSize: 13.5, padding: '12px 18px',
                 borderRadius: 100, textDecoration: 'none', whiteSpace: 'nowrap',
               }}

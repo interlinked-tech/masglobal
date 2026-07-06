@@ -26,15 +26,15 @@ export function ForgotPasswordForm() {
   if (sent) {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12, textAlign: 'center' }}>
-        <p style={{ fontSize: 14, color: '#6a7a82', margin: 0, lineHeight: 1.55 }}>
+        <p style={{ fontSize: 14, color: '#6F7271', margin: 0, lineHeight: 1.55 }}>
           Si existe una cuenta con ese email, recibirás un enlace para restablecer tu contraseña.
         </p>
-        <p style={{ fontSize: 14, color: '#6a7a82', margin: 0 }}>
+        <p style={{ fontSize: 14, color: '#6F7271', margin: 0 }}>
           Revisa también tu carpeta de spam.
         </p>
         <Link
           href="/login"
-          style={{ fontSize: 13.5, color: '#0d3b54', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3 }}
+          style={{ fontSize: 13.5, color: '#1B1F3B', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3 }}
         >
           Volver al inicio de sesión
         </Link>
@@ -44,10 +44,10 @@ export function ForgotPasswordForm() {
 
   return (
     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <style>{`.auth-input:focus { outline: none; border-color: #0d3b54; }`}</style>
+      <style>{`.auth-input:focus { outline: none; border-color: #1B1F3B; }`}</style>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-        <label htmlFor="email" style={{ fontSize: 13, fontWeight: 600, color: '#3f5560' }}>Email</label>
+        <label htmlFor="email" style={{ fontSize: 13, fontWeight: 600, color: '#6F7271' }}>Email</label>
         <input
           id="email"
           type="email"
@@ -59,11 +59,11 @@ export function ForgotPasswordForm() {
           style={{
             width: '100%',
             boxSizing: 'border-box',
-            border: '1.5px solid #ecdcc2',
+            border: '1.5px solid #E0E0E0',
             borderRadius: 10,
             padding: '10px 12px',
             fontSize: 14,
-            color: '#0d3b54',
+            color: '#1B1F3B',
             fontFamily: 'var(--font-sans)',
             background: '#fff',
           }}
@@ -75,7 +75,7 @@ export function ForgotPasswordForm() {
         disabled={loading}
         style={{
           width: '100%',
-          background: '#f9100c',
+          background: '#E9004C',
           color: '#fff',
           fontFamily: 'var(--font-sans)',
           fontWeight: 700,
@@ -84,7 +84,7 @@ export function ForgotPasswordForm() {
           borderRadius: 100,
           border: 'none',
           cursor: loading ? 'not-allowed' : 'pointer',
-          boxShadow: '0 6px 14px -4px rgba(249,16,12,.45)',
+          boxShadow: '0 6px 14px -4px rgba(233,0,76,.45)',
           opacity: loading ? 0.75 : 1,
           transition: 'opacity 0.15s',
         }}
@@ -92,8 +92,8 @@ export function ForgotPasswordForm() {
         {loading ? 'Enviando…' : 'Enviar enlace'}
       </button>
 
-      <p style={{ textAlign: 'center', fontSize: 13.5, color: '#6a7a82', margin: 0 }}>
-        <Link href="/login" style={{ color: '#0d3b54', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3 }}>
+      <p style={{ textAlign: 'center', fontSize: 13.5, color: '#6F7271', margin: 0 }}>
+        <Link href="/login" style={{ color: '#1B1F3B', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3 }}>
           Volver al inicio de sesión
         </Link>
       </p>

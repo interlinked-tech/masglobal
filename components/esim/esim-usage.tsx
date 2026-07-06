@@ -81,7 +81,7 @@ export function EsimUsage({ iccid, expiresAt }: Props) {
     <div>
       {/* Amount row */}
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 9 }}>
-        <span style={{ fontSize: 12.5, fontWeight: 700, color: '#3f5560' }}>Datos restantes</span>
+        <span style={{ fontSize: 12.5, fontWeight: 700, color: '#6F7271' }}>Datos restantes</span>
         <span>
           <span style={{ fontFamily: 'var(--font-bricolage)', fontWeight: 800, fontSize: 20, color }}>
             {usage!.isUnlimited ? '∞' : remainingGb}

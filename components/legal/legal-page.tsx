@@ -9,11 +9,11 @@ interface Props {
 
 export function LegalPage({ eyebrow, title, lastUpdated, children }: Props) {
   return (
-    <div style={{ background: '#fbf3e4', color: '#0d3b54', fontFamily: 'var(--font-sans)' }}>
+    <div style={{ background: '#F4F4F4', color: '#1B1F3B', fontFamily: 'var(--font-sans)' }}>
 
       {/* Hero */}
       <div style={{
-        background: 'linear-gradient(160deg,#0d3b54,#134b66)',
+        background: 'linear-gradient(160deg,#1B1F3B,#252a4d)',
         color: '#fff',
         padding: 'clamp(40px,5vw,64px) clamp(20px,5vw,40px)',
       }}>
@@ -43,16 +43,16 @@ export function LegalPage({ eyebrow, title, lastUpdated, children }: Props) {
 
       {/* Bottom nav */}
       <div style={{
-        borderTop: '1px solid #ecdcc2',
+        borderTop: '1px solid #E0E0E0',
         padding: '22px clamp(20px,5vw,40px)',
         maxWidth: 720, margin: '0 auto',
         display: 'flex', flexWrap: 'wrap', gap: 14,
       }}>
-        <Link href="/" style={{ fontSize: 13, color: '#6a7a82', textDecoration: 'none', fontWeight: 600 }}>← Inicio</Link>
-        <Link href="/politica-de-reembolsos"  style={{ fontSize: 13, color: '#6a7a82', textDecoration: 'none' }}>Política de Reembolsos</Link>
-        <Link href="/politica-de-privacidad"  style={{ fontSize: 13, color: '#6a7a82', textDecoration: 'none' }}>Privacidad</Link>
-        <Link href="/terminos-y-condiciones"  style={{ fontSize: 13, color: '#6a7a82', textDecoration: 'none' }}>Términos</Link>
-        <Link href="/politica-de-cookies"     style={{ fontSize: 13, color: '#6a7a82', textDecoration: 'none' }}>Cookies</Link>
+        <Link href="/" style={{ fontSize: 13, color: '#6F7271', textDecoration: 'none', fontWeight: 600 }}>← Inicio</Link>
+        <Link href="/politica-de-reembolsos"  style={{ fontSize: 13, color: '#6F7271', textDecoration: 'none' }}>Política de Reembolsos</Link>
+        <Link href="/politica-de-privacidad"  style={{ fontSize: 13, color: '#6F7271', textDecoration: 'none' }}>Privacidad</Link>
+        <Link href="/terminos-y-condiciones"  style={{ fontSize: 13, color: '#6F7271', textDecoration: 'none' }}>Términos</Link>
+        <Link href="/politica-de-cookies"     style={{ fontSize: 13, color: '#6F7271', textDecoration: 'none' }}>Cookies</Link>
       </div>
 
     </div>
@@ -66,7 +66,7 @@ export function H2({ children }: { children: React.ReactNode }) {
     <h2 style={{
       fontFamily: 'var(--font-bricolage)', fontWeight: 800,
       fontSize: 'clamp(18px,2.2vw,22px)', letterSpacing: '-.02em',
-      color: '#0d3b54', margin: '36px 0 12px',
+      color: '#1B1F3B', margin: '36px 0 12px',
     }}>
       {children}
     </h2>
@@ -75,7 +75,7 @@ export function H2({ children }: { children: React.ReactNode }) {
 
 export function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ fontSize: 15, color: '#3f5560', lineHeight: 1.7, margin: '0 0 14px' }}>
+    <p style={{ fontSize: 15, color: '#6F7271', lineHeight: 1.7, margin: '0 0 14px' }}>
       {children}
     </p>
   )
@@ -83,7 +83,7 @@ export function P({ children }: { children: React.ReactNode }) {
 
 export function UL({ children }: { children: React.ReactNode }) {
   return (
-    <ul style={{ paddingLeft: 22, margin: '0 0 14px', fontSize: 15, color: '#3f5560', lineHeight: 1.7 }}>
+    <ul style={{ paddingLeft: 22, margin: '0 0 14px', fontSize: 15, color: '#6F7271', lineHeight: 1.7 }}>
       {children}
     </ul>
   )
@@ -93,13 +93,13 @@ export function LI({ children }: { children: React.ReactNode }) {
   return <li style={{ marginBottom: 6 }}>{children}</li>
 }
 
-export function CalloutBox({ children, color = '#0d3b54' }: { children: React.ReactNode; color?: string }) {
+export function CalloutBox({ children, color = '#1B1F3B' }: { children: React.ReactNode; color?: string }) {
   return (
     <div style={{
-      background: '#fff', border: `1.5px solid #ecdcc2`,
+      background: '#fff', border: `1.5px solid #E0E0E0`,
       borderLeft: `4px solid ${color}`,
       borderRadius: 14, padding: '14px 18px',
-      fontSize: 14, color: '#3f5560', lineHeight: 1.65,
+      fontSize: 14, color: '#6F7271', lineHeight: 1.65,
       margin: '16px 0',
     }}>
       {children}
@@ -114,16 +114,16 @@ export function DataTable({ rows }: { rows: [string, string, string][] }) {
         <thead>
           <tr style={{ background: '#f5ede0' }}>
             {(['Tercero', 'Dato compartido', 'Finalidad'] as const).map(h => (
-              <th key={h} style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 700, color: '#6a7a82', fontSize: 12 }}>{h}</th>
+              <th key={h} style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 700, color: '#6F7271', fontSize: 12 }}>{h}</th>
             ))}
           </tr>
         </thead>
         <tbody>
           {rows.map(([a, b, c], i) => (
             <tr key={i} style={{ borderTop: '1px solid #f1e8d8', background: i % 2 === 0 ? '#fff' : '#fdf8f0' }}>
-              <td style={{ padding: '10px 14px', fontWeight: 700, color: '#0d3b54' }}>{a}</td>
-              <td style={{ padding: '10px 14px', color: '#3f5560' }}>{b}</td>
-              <td style={{ padding: '10px 14px', color: '#6a7a82' }}>{c}</td>
+              <td style={{ padding: '10px 14px', fontWeight: 700, color: '#1B1F3B' }}>{a}</td>
+              <td style={{ padding: '10px 14px', color: '#6F7271' }}>{b}</td>
+              <td style={{ padding: '10px 14px', color: '#6F7271' }}>{c}</td>
             </tr>
           ))}
         </tbody>
@@ -139,16 +139,16 @@ export function CookieTable({ rows }: { rows: [string, string, string][] }) {
         <thead>
           <tr style={{ background: '#f5ede0' }}>
             {(['Cookie', 'Qué hace', 'Duración'] as const).map(h => (
-              <th key={h} style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 700, color: '#6a7a82', fontSize: 12 }}>{h}</th>
+              <th key={h} style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 700, color: '#6F7271', fontSize: 12 }}>{h}</th>
             ))}
           </tr>
         </thead>
         <tbody>
           {rows.map(([a, b, c], i) => (
             <tr key={i} style={{ borderTop: '1px solid #f1e8d8', background: i % 2 === 0 ? '#fff' : '#fdf8f0' }}>
-              <td style={{ padding: '10px 14px', fontFamily: 'var(--font-mono)', fontSize: 12, color: '#0d3b54' }}>{a}</td>
-              <td style={{ padding: '10px 14px', color: '#3f5560' }}>{b}</td>
-              <td style={{ padding: '10px 14px', color: '#6a7a82', whiteSpace: 'nowrap' }}>{c}</td>
+              <td style={{ padding: '10px 14px', fontFamily: 'var(--font-mono)', fontSize: 12, color: '#1B1F3B' }}>{a}</td>
+              <td style={{ padding: '10px 14px', color: '#6F7271' }}>{b}</td>
+              <td style={{ padding: '10px 14px', color: '#6F7271', whiteSpace: 'nowrap' }}>{c}</td>
             </tr>
           ))}
         </tbody>

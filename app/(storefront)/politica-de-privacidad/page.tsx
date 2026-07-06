@@ -45,7 +45,7 @@ export default function PoliticaPrivacidadPage() {
         <LI>Cookie de referido (<code style={{ fontFamily: 'var(--font-mono)', fontSize: 12.5, background: '#f0e8da', padding: '1px 4px', borderRadius: 3 }}>ref_slug</code>): si llegaste al sitio a través del link de un afiliado, guardamos su identificador durante 30 días para acreditar la comisión correspondiente.</LI>
       </UL>
 
-      <CalloutBox color="#0d3b54">
+      <CalloutBox color="#1B1F3B">
         <strong>Sin analítica ni publicidad.</strong> No usamos Google Analytics, Meta Pixel, ni ningún servicio de rastreo de comportamiento. No vendemos datos a terceros.
       </CalloutBox>
 
@@ -78,7 +78,7 @@ export default function PoliticaPrivacidadPage() {
       </UL>
 
       <H2>6. Tus derechos</H2>
-      <P>Puedes ejercer los siguientes derechos en cualquier momento escribiendo a <a href="mailto:hola@masg.global" style={{ color: '#2f6f4e', fontWeight: 700 }}>hola@masg.global</a>:</P>
+      <P>Puedes ejercer los siguientes derechos en cualquier momento escribiendo a <a href="mailto:hola@masg.global" style={{ color: '#E9004C', fontWeight: 700 }}>hola@masg.global</a>:</P>
       <UL>
         <LI><strong>Acceso:</strong> solicitar una copia de los datos personales que tenemos sobre ti.</LI>
         <LI><strong>Rectificación:</strong> corregir datos incorrectos o incompletos.</LI>
@@ -91,7 +91,7 @@ export default function PoliticaPrivacidadPage() {
       <P>Si realizamos cambios materiales a esta política, lo notificaremos por email con al menos 15 días de anticipación. El uso continuado del servicio tras esa fecha implica aceptación de la nueva versión.</P>
 
       <H2>8. Contacto</H2>
-      <P>Para cualquier consulta sobre privacidad: <a href="mailto:hola@masg.global" style={{ color: '#2f6f4e', fontWeight: 700 }}>hola@masg.global</a></P>
+      <P>Para cualquier consulta sobre privacidad: <a href="mailto:hola@masg.global" style={{ color: '#E9004C', fontWeight: 700 }}>hola@masg.global</a></P>
     </LegalPage>
   )
 }

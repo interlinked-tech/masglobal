@@ -8,11 +8,11 @@ import { createClient } from '@/lib/supabase/client'
 const inputStyle: React.CSSProperties = {
   width: '100%',
   boxSizing: 'border-box',
-  border: '1.5px solid #ecdcc2',
+  border: '1.5px solid #E0E0E0',
   borderRadius: 10,
   padding: '10px 12px',
   fontSize: 14,
-  color: '#0d3b54',
+  color: '#1B1F3B',
   fontFamily: 'var(--font-sans)',
   background: '#fff',
 }
@@ -41,10 +41,10 @@ export function LoginForm() {
 
   return (
     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <style>{`.auth-input:focus { outline: none; border-color: #0d3b54; }`}</style>
+      <style>{`.auth-input:focus { outline: none; border-color: #1B1F3B; }`}</style>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-        <label htmlFor="email" style={{ fontSize: 13, fontWeight: 600, color: '#3f5560' }}>Email</label>
+        <label htmlFor="email" style={{ fontSize: 13, fontWeight: 600, color: '#6F7271' }}>Email</label>
         <input
           id="email"
           type="email"
@@ -58,7 +58,7 @@ export function LoginForm() {
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-        <label htmlFor="password" style={{ fontSize: 13, fontWeight: 600, color: '#3f5560' }}>Contraseña</label>
+        <label htmlFor="password" style={{ fontSize: 13, fontWeight: 600, color: '#6F7271' }}>Contraseña</label>
         <input
           id="password"
           type="password"
@@ -76,7 +76,7 @@ export function LoginForm() {
         disabled={loading}
         style={{
           width: '100%',
-          background: '#f9100c',
+          background: '#E9004C',
           color: '#fff',
           fontFamily: 'var(--font-sans)',
           fontWeight: 700,
@@ -85,7 +85,7 @@ export function LoginForm() {
           borderRadius: 100,
           border: 'none',
           cursor: loading ? 'not-allowed' : 'pointer',
-          boxShadow: '0 6px 14px -4px rgba(249,16,12,.45)',
+          boxShadow: '0 6px 14px -4px rgba(233,0,76,.45)',
           opacity: loading ? 0.75 : 1,
           transition: 'opacity 0.15s',
         }}
@@ -93,17 +93,17 @@ export function LoginForm() {
         {loading ? 'Iniciando sesión…' : 'Iniciar sesión'}
       </button>
 
-      <p style={{ textAlign: 'center', fontSize: 13.5, color: '#6a7a82', margin: 0 }}>
-        <Link href="/forgot-password" style={{ color: '#0d3b54', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3 }}>
+      <p style={{ textAlign: 'center', fontSize: 13.5, color: '#6F7271', margin: 0 }}>
+        <Link href="/forgot-password" style={{ color: '#1B1F3B', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3 }}>
           ¿Olvidaste tu contraseña?
         </Link>
       </p>
 
-      <p style={{ textAlign: 'center', fontSize: 13.5, color: '#6a7a82', margin: 0 }}>
+      <p style={{ textAlign: 'center', fontSize: 13.5, color: '#6F7271', margin: 0 }}>
         ¿No tienes cuenta?{' '}
         <Link
           href={`/signup${next !== '/' ? `?next=${encodeURIComponent(next)}` : ''}`}
-          style={{ color: '#0d3b54', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3 }}
+          style={{ color: '#1B1F3B', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3 }}
         >
           Regístrate
         </Link>

@@ -7,11 +7,11 @@ import { createClient } from '@/lib/supabase/client'
 const inputStyle: React.CSSProperties = {
   width: '100%',
   boxSizing: 'border-box',
-  border: '1.5px solid #ecdcc2',
+  border: '1.5px solid #E0E0E0',
   borderRadius: 10,
   padding: '10px 12px',
   fontSize: 14,
-  color: '#0d3b54',
+  color: '#1B1F3B',
   fontFamily: 'var(--font-sans)',
   background: '#fff',
 }
@@ -43,10 +43,10 @@ export function ResetPasswordForm() {
 
   return (
     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <style>{`.auth-input:focus { outline: none; border-color: #0d3b54; }`}</style>
+      <style>{`.auth-input:focus { outline: none; border-color: #1B1F3B; }`}</style>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-        <label htmlFor="password" style={{ fontSize: 13, fontWeight: 600, color: '#3f5560' }}>Nueva contraseña</label>
+        <label htmlFor="password" style={{ fontSize: 13, fontWeight: 600, color: '#6F7271' }}>Nueva contraseña</label>
         <input
           id="password"
           type="password"
@@ -61,7 +61,7 @@ export function ResetPasswordForm() {
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-        <label htmlFor="confirm" style={{ fontSize: 13, fontWeight: 600, color: '#3f5560' }}>Confirmar contraseña</label>
+        <label htmlFor="confirm" style={{ fontSize: 13, fontWeight: 600, color: '#6F7271' }}>Confirmar contraseña</label>
         <input
           id="confirm"
           type="password"
@@ -80,7 +80,7 @@ export function ResetPasswordForm() {
         disabled={loading}
         style={{
           width: '100%',
-          background: '#f9100c',
+          background: '#E9004C',
           color: '#fff',
           fontFamily: 'var(--font-sans)',
           fontWeight: 700,
@@ -89,7 +89,7 @@ export function ResetPasswordForm() {
           borderRadius: 100,
           border: 'none',
           cursor: loading ? 'not-allowed' : 'pointer',
-          boxShadow: '0 6px 14px -4px rgba(249,16,12,.45)',
+          boxShadow: '0 6px 14px -4px rgba(233,0,76,.45)',
           opacity: loading ? 0.75 : 1,
           transition: 'opacity 0.15s',
         }}

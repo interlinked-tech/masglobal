@@ -104,8 +104,8 @@ function CalorSelect({
         onChange={e => onChange(e.target.value)}
         style={{
           appearance: 'none', WebkitAppearance: 'none',
-          background: '#fff', border: '1.5px solid #ecdcc2', borderRadius: 10,
-          padding: '9px 36px 9px 12px', color: '#0d3b54',
+          background: '#fff', border: '1.5px solid #E0E0E0', borderRadius: 10,
+          padding: '9px 36px 9px 12px', color: '#1B1F3B',
           fontFamily: 'var(--font-sans)', fontSize: 14, cursor: 'pointer',
           width: '100%', outline: 'none',
         }}
@@ -116,7 +116,7 @@ function CalorSelect({
       </select>
       <span style={{
         position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)',
-        color: '#6a7a82', pointerEvents: 'none', fontSize: 12, lineHeight: 1,
+        color: '#6F7271', pointerEvents: 'none', fontSize: 12, lineHeight: 1,
       }}>▾</span>
     </div>
   )
@@ -280,8 +280,8 @@ export function PackageFilter({
         onClick={() => setGeoTab(value)}
         style={{
           padding: '7px 16px', borderRadius: 100, border: 'none',
-          background: active ? '#0d3b54' : 'transparent',
-          color: active ? '#fff' : '#6a7a82',
+          background: active ? '#1B1F3B' : 'transparent',
+          color: active ? '#fff' : '#6F7271',
           fontFamily: 'var(--font-sans)', fontSize: 13.5, fontWeight: 700,
           cursor: 'pointer', transition: 'background 0.15s, color 0.15s',
           whiteSpace: 'nowrap',
@@ -297,9 +297,9 @@ export function PackageFilter({
       display: 'flex', alignItems: 'center', gap: 8,
       padding: '9px 18px', borderRadius: 100, cursor: 'pointer',
       fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700,
-      border: `1.5px solid ${active ? '#0d3b54' : '#ecdcc2'}`,
-      background: active ? '#0d3b54' : '#fff',
-      color: active ? '#fff' : '#0d3b54',
+      border: `1.5px solid ${active ? '#1B1F3B' : '#E0E0E0'}`,
+      background: active ? '#1B1F3B' : '#fff',
+      color: active ? '#fff' : '#1B1F3B',
       transition: 'all 0.15s',
     }
   }
@@ -309,8 +309,8 @@ export function PackageFilter({
       <span style={{
         fontSize: 12, fontWeight: 600, lineHeight: 1,
         padding: '2px 7px', borderRadius: 20,
-        background: active ? 'rgba(255,255,255,.18)' : '#f0e8da',
-        color: active ? 'rgba(255,255,255,.85)' : '#6a7a82',
+        background: active ? 'rgba(255,255,255,.18)' : '#F4F4F4',
+        color: active ? 'rgba(255,255,255,.85)' : '#6F7271',
       }}>
         {loading ? '…' : n.toLocaleString()}
       </span>
@@ -325,7 +325,7 @@ export function PackageFilter({
       {/* ── Geography tabs ── */}
       <div style={{
         display: 'flex', gap: 2, overflowX: 'auto',
-        background: '#f0e8da', borderRadius: 100,
+        background: '#F4F4F4', borderRadius: 100,
         padding: 3, width: 'fit-content',
       }}>
         {GEO_TABS.map(t => tabBtn(t.value, t.label))}
@@ -336,7 +336,7 @@ export function PackageFilter({
         <div style={{ position: 'relative', flex: '1 1 200px', minWidth: 0 }}>
           <span style={{
             position: 'absolute', left: 12, top: '50%',
-            transform: 'translateY(-50%)', color: '#a08a6a',
+            transform: 'translateY(-50%)', color: '#6F7271',
             pointerEvents: 'none', display: 'flex',
           }}>
             <SearchIcon />
@@ -351,8 +351,8 @@ export function PackageFilter({
             style={{
               width: '100%', boxSizing: 'border-box',
               paddingLeft: 36, paddingRight: 12, paddingTop: 9, paddingBottom: 9,
-              border: `1.5px solid ${searchFocused ? '#0d3b54' : '#ecdcc2'}`, borderRadius: 10,
-              background: '#fff', color: '#0d3b54',
+              border: `1.5px solid ${searchFocused ? '#1B1F3B' : '#E0E0E0'}`, borderRadius: 10,
+              background: '#fff', color: '#1B1F3B',
               fontFamily: 'var(--font-sans)', fontSize: 14, outline: 'none',
             }}
           />
@@ -378,7 +378,7 @@ export function PackageFilter({
       </div>
 
       {/* ── Results count ── */}
-      <p style={{ fontSize: 13.5, color: '#6a7a82', margin: 0, fontFamily: 'var(--font-sans)' }}>
+      <p style={{ fontSize: 13.5, color: '#6F7271', margin: 0, fontFamily: 'var(--font-sans)' }}>
         {loading
           ? 'Buscando…'
           : error
@@ -411,13 +411,13 @@ export function PackageFilter({
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 16, alignItems: 'start' }}>
           {Array.from({ length: 12 }).map((_, i) => (
             <div key={i} style={{
-              height: 180, background: '#fff', border: '1.5px solid #ecdcc2',
+              height: 180, background: '#fff', border: '1.5px solid #E0E0E0',
               borderRadius: 20, opacity: 0.5,
             }} />
           ))}
         </div>
       ) : !error && destinations.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '64px 24px', color: '#6a7a82', fontFamily: 'var(--font-sans)' }}>
+        <div style={{ textAlign: 'center', padding: '64px 24px', color: '#6F7271', fontFamily: 'var(--font-sans)' }}>
           {search.trim() ? (
             <span>
               {`Sin resultados para "${search}" en esta pestaña.`}
@@ -425,7 +425,7 @@ export function PackageFilter({
                 <> {' '}
                   <button
                     onClick={() => setPlanType('data')}
-                    style={{ color: '#f9100c', fontWeight: 700, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', fontFamily: 'var(--font-sans)', fontSize: 'inherit' }}
+                    style={{ color: '#E9004C', fontWeight: 700, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', fontFamily: 'var(--font-sans)', fontSize: 'inherit' }}
                   >
                     Buscar en Planes por Datos
                   </button>
@@ -435,7 +435,7 @@ export function PackageFilter({
                 <> {' '}
                   <button
                     onClick={() => setPlanType('unlimited')}
-                    style={{ color: '#f9100c', fontWeight: 700, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', fontFamily: 'var(--font-sans)', fontSize: 'inherit' }}
+                    style={{ color: '#E9004C', fontWeight: 700, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', fontFamily: 'var(--font-sans)', fontSize: 'inherit' }}
                   >
                     Buscar en Planes Ilimitados
                   </button>
@@ -463,8 +463,8 @@ export function PackageFilter({
                 onClick={() => setVisibleCount(v => v + PAGE_SIZE)}
                 style={{
                   padding: '11px 32px', borderRadius: 100,
-                  border: '1.5px solid #ecdcc2', background: '#fff',
-                  color: '#0d3b54', fontFamily: 'var(--font-sans)',
+                  border: '1.5px solid #E0E0E0', background: '#fff',
+                  color: '#1B1F3B', fontFamily: 'var(--font-sans)',
                   fontSize: 14, fontWeight: 600, cursor: 'pointer',
                 }}
               >

@@ -13,7 +13,7 @@ export default function CheckoutCancelPage() {
         {/* Icon */}
         <div style={{
           width: 72, height: 72, margin: '0 auto 22px',
-          borderRadius: '50%', border: '2px solid #ecdcc2',
+          borderRadius: '50%', border: '2px solid #E0E0E0',
           background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center',
         }}>
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
@@ -28,34 +28,34 @@ export default function CheckoutCancelPage() {
         }}>
           Pago no completado
         </h1>
-        <p style={{ fontSize: 16, color: '#6a7a82', margin: '0 0 30px', lineHeight: 1.5 }}>
+        <p style={{ fontSize: 16, color: '#6F7271', margin: '0 0 30px', lineHeight: 1.5 }}>
           No se realizó ningún cargo. Puedes volver a elegir tu plan cuando quieras.
         </p>
 
         {/* Info cards */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12, textAlign: 'left' }}>
           <div style={{
-            background: '#fff', border: '1.5px solid #ecdcc2', borderRadius: 16,
+            background: '#fff', border: '1.5px solid #E0E0E0', borderRadius: 16,
             padding: '14px 16px', display: 'flex', gap: 14, alignItems: 'flex-start',
           }}>
             <span style={{ fontSize: 22 }}>🔒</span>
             <div>
               <div style={{ fontWeight: 700, fontSize: 14 }}>Tu información está segura</div>
-              <div style={{ fontSize: 13, color: '#6a7a82', marginTop: 3 }}>
+              <div style={{ fontSize: 13, color: '#6F7271', marginTop: 3 }}>
                 No guardamos datos de pago ni realizamos cargos hasta que confirmas.
               </div>
             </div>
           </div>
           <div style={{
-            background: '#fff', border: '1.5px solid #ecdcc2', borderRadius: 16,
+            background: '#fff', border: '1.5px solid #E0E0E0', borderRadius: 16,
             padding: '14px 16px', display: 'flex', gap: 14, alignItems: 'flex-start',
           }}>
             <span style={{ fontSize: 22 }}>💬</span>
             <div>
               <div style={{ fontWeight: 700, fontSize: 14 }}>¿Tuviste algún problema?</div>
-              <div style={{ fontSize: 13, color: '#6a7a82', marginTop: 3 }}>
+              <div style={{ fontSize: 13, color: '#6F7271', marginTop: 3 }}>
                 Escríbenos a{' '}
-                <a href="mailto:hola@masg.global" style={{ color: '#0d3b54', fontWeight: 700 }}>
+                <a href="mailto:hola@masg.global" style={{ color: '#1B1F3B', fontWeight: 700 }}>
                   hola@masg.global
                 </a>{' '}
                 y te ayudamos de inmediato.

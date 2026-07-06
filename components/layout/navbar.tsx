@@ -201,7 +201,7 @@ export function Navbar() {
                 {/* Mobile: ícono siempre visible */}
                 <Link
                   href="/login"
-                  className="sm:hidden flex h-9 w-9 items-center justify-center rounded-md text-[#0d3b54] hover:bg-[#ecdcc2]/60 transition-colors"
+                  className="sm:hidden flex h-9 w-9 items-center justify-center rounded-md text-[#1B1F3B] hover:bg-[#E0E0E0]/60 transition-colors"
                   aria-label="Iniciar sesion"
                 >
                   <User className="h-5 w-5" />

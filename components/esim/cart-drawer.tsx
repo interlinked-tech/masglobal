@@ -11,9 +11,9 @@ const qtyBtnStyle: React.CSSProperties = {
   width: 28,
   height: 28,
   borderRadius: '50%',
-  border: '1.5px solid #ecdcc2',
+  border: '1.5px solid #E0E0E0',
   background: '#fff',
-  color: '#3f5560',
+  color: '#6F7271',
   cursor: 'pointer',
   flexShrink: 0,
 }
@@ -116,7 +116,7 @@ export function CartDrawer() {
         style={{
           position: 'fixed',
           inset: 0,
-          background: 'rgba(13,59,84,0.4)',
+          background: 'rgba(27,31,59,0.4)',
           zIndex: 49,
           opacity: isOpen ? 1 : 0,
           pointerEvents: isOpen ? 'auto' : 'none',
@@ -141,7 +141,7 @@ export function CartDrawer() {
           flexDirection: 'column',
           transform: isOpen ? 'translateX(0)' : 'translateX(100%)',
           transition: 'transform 0.25s ease',
-          boxShadow: '-4px 0 32px rgba(13,59,84,.13)',
+          boxShadow: '-4px 0 32px rgba(27,31,59,.13)',
           fontFamily: 'var(--font-sans)',
         }}
       >
@@ -151,14 +151,14 @@ export function CartDrawer() {
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '16px 20px',
-          borderBottom: '1px solid #ecdcc2',
+          borderBottom: '1px solid #E0E0E0',
           flexShrink: 0,
         }}>
           <div style={{
             fontFamily: 'var(--font-bricolage)',
             fontWeight: 800,
             fontSize: 18,
-            color: '#0d3b54',
+            color: '#1B1F3B',
           }}>
             Carrito{items.length > 0 ? ` (${items.length})` : ''}
           </div>
@@ -172,9 +172,9 @@ export function CartDrawer() {
               width: 34,
               height: 34,
               borderRadius: '50%',
-              border: '1.5px solid #ecdcc2',
+              border: '1.5px solid #E0E0E0',
               background: 'transparent',
-              color: '#3f5560',
+              color: '#6F7271',
               cursor: 'pointer',
             }}
           >
@@ -193,18 +193,18 @@ export function CartDrawer() {
             gap: 12,
             padding: '0 24px',
           }}>
-            <div style={{ color: '#0d3b54', opacity: 0.18 }}>
+            <div style={{ color: '#1B1F3B', opacity: 0.18 }}>
               <BagIcon />
             </div>
-            <p style={{ fontSize: 14.5, color: '#6a7a82', margin: 0 }}>Tu carrito está vacío</p>
+            <p style={{ fontSize: 14.5, color: '#6F7271', margin: 0 }}>Tu carrito está vacío</p>
             <button
               onClick={close}
               style={{
                 padding: '8px 18px',
                 borderRadius: 100,
-                border: '1.5px solid #ecdcc2',
+                border: '1.5px solid #E0E0E0',
                 background: '#fff',
-                color: '#0d3b54',
+                color: '#1B1F3B',
                 fontFamily: 'var(--font-sans)',
                 fontWeight: 600,
                 fontSize: 13.5,
@@ -232,7 +232,7 @@ export function CartDrawer() {
                     <p style={{
                       fontWeight: 600,
                       fontSize: 13.5,
-                      color: '#0d3b54',
+                      color: '#1B1F3B',
                       margin: 0,
                       whiteSpace: 'nowrap',
                       overflow: 'hidden',
@@ -242,7 +242,7 @@ export function CartDrawer() {
                     </p>
                     <p style={{
                       fontSize: 11.5,
-                      color: '#6a7a82',
+                      color: '#6F7271',
                       margin: '3px 0 0',
                       fontFamily: 'var(--font-mono)',
                       letterSpacing: '.04em',
@@ -253,7 +253,7 @@ export function CartDrawer() {
                       fontFamily: 'var(--font-bricolage)',
                       fontWeight: 800,
                       fontSize: 17,
-                      color: '#0d3b54',
+                      color: '#1B1F3B',
                       margin: '5px 0 0',
                       letterSpacing: '-.02em',
                     }}>
@@ -280,7 +280,7 @@ export function CartDrawer() {
                       textAlign: 'center',
                       fontSize: 13.5,
                       fontWeight: 700,
-                      color: '#0d3b54',
+                      color: '#1B1F3B',
                       lineHeight: '28px',
                     }}>
                       {quantity}
@@ -295,7 +295,7 @@ export function CartDrawer() {
                     <button
                       onClick={() => removeItem(pkg.id)}
                       aria-label="Eliminar del carrito"
-                      style={{ ...qtyBtnStyle, color: '#f9100c', borderColor: '#fddad9', marginLeft: 2 }}
+                      style={{ ...qtyBtnStyle, color: '#E9004C', borderColor: '#fddad9', marginLeft: 2 }}
                     >
                       <TrashIcon />
                     </button>
@@ -306,8 +306,8 @@ export function CartDrawer() {
 
             {/* Footer */}
             <div style={{
-              borderTop: '1.5px solid #ecdcc2',
-              background: '#fbf3e4',
+              borderTop: '1.5px solid #E0E0E0',
+              background: '#F4F4F4',
               padding: '16px 20px 22px',
               flexShrink: 0,
             }}>
@@ -317,12 +317,12 @@ export function CartDrawer() {
                 alignItems: 'center',
                 marginBottom: 14,
               }}>
-                <span style={{ fontSize: 13.5, color: '#6a7a82', fontWeight: 600 }}>Total</span>
+                <span style={{ fontSize: 13.5, color: '#6F7271', fontWeight: 600 }}>Total</span>
                 <span style={{
                   fontFamily: 'var(--font-bricolage)',
                   fontWeight: 800,
                   fontSize: 26,
-                  color: '#0d3b54',
+                  color: '#1B1F3B',
                   letterSpacing: '-.03em',
                 }}>
                   ${total.toFixed(2)}
@@ -357,7 +357,7 @@ export function CartDrawer() {
                     cursor: 'pointer',
                   }}
                 />
-                <span style={{ fontSize: 12, color: '#6a7a82', lineHeight: 1.45, fontFamily: 'var(--font-sans)' }}>
+                <span style={{ fontSize: 12, color: '#6F7271', lineHeight: 1.45, fontFamily: 'var(--font-sans)' }}>
                   Quiero recibir mi eSIM y actualizaciones por{' '}
                   <span style={{ color: '#25D366', fontWeight: 600 }}>WhatsApp</span>
                 </span>
@@ -371,7 +371,7 @@ export function CartDrawer() {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  background: '#f9100c',
+                  background: '#E9004C',
                   color: '#fff',
                   fontFamily: 'var(--font-sans)',
                   fontWeight: 700,
@@ -380,7 +380,7 @@ export function CartDrawer() {
                   borderRadius: 100,
                   border: 'none',
                   cursor: loading ? 'not-allowed' : 'pointer',
-                  boxShadow: '0 6px 14px -4px rgba(249,16,12,.45)',
+                  boxShadow: '0 6px 14px -4px rgba(233,0,76,.45)',
                   opacity: loading ? 0.75 : 1,
                   transition: 'opacity 0.15s',
                   marginBottom: 12,
