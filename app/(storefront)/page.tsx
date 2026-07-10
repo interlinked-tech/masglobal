@@ -11,7 +11,7 @@ import type { EsimPackage } from '@/types'
 
 const SECTION = {
   padding: 'clamp(40px,6vw,88px) clamp(20px,5vw,40px)',
-  maxWidth: 1120,
+  maxWidth: 1280,
   margin: '0 auto',
 } as const
 
@@ -70,20 +70,22 @@ export default async function HomePage() {
     <div style={{ color: '#1B1F3B', overflowX: 'hidden', fontFamily: 'var(--font-sans)' }}>
 
       {/* ── HERO ──────────────────────────────────────────────────────── */}
-      <div style={{ background: '#F4F4F4', padding: 'clamp(36px,5vw,72px) clamp(20px,5vw,64px) 0' }}>
+      <div style={{ background: '#F4F4F4', padding: '56px clamp(20px,5vw,64px) 0' }}>
+        <style>{`@media(max-width:768px){[data-hero-layout]{grid-template-columns:1fr!important;gap:28px!important}}`}</style>
         <div
+          data-hero-layout
           style={{
-            maxWidth: 1120,
+            maxWidth: 1280,
             margin: '0 auto',
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 'clamp(32px,4vw,48px)',
+            display: 'grid',
+            gridTemplateColumns: '1fr 0.85fr',
+            gap: 48,
             alignItems: 'center',
           }}
         >
 
           {/* Left col */}
-          <div style={{ flex: '1 1 360px', minWidth: 300 }}>
+          <div>
 
             {/* Kicker */}
             <div
@@ -190,14 +192,14 @@ export default async function HomePage() {
                 paddingBottom: 'clamp(32px,4vw,52px)',
               }}
             >
-              <span style={{ fontSize: 13, color: '#6F7271' }}>🌍 +200 destinos</span>
+              <span style={{ fontSize: 13, color: '#6F7271' }}>⭐ 4.8/5 valoración</span>
               <span style={{ fontSize: 13, color: '#6F7271' }}>🔒 Pago seguro</span>
-              <span style={{ fontSize: 13, color: '#6F7271' }}>⚡ Activa en 60s</span>
+              <span style={{ fontSize: 13, color: '#6F7271' }}>⚡ Activación instantánea</span>
             </div>
           </div>
 
           {/* Right col — hero photo + price badge */}
-          <div style={{ flex: '1 1 340px', minWidth: 280, position: 'relative' }}>
+          <div style={{ position: 'relative' }}>
             <div
               style={{
                 position: 'relative',
@@ -393,10 +395,10 @@ export default async function HomePage() {
       </div>
 
       {/* ── B2B ───────────────────────────────────────────────────────── */}
-      <div style={{ background: '#1B1F3B' }}>
+      <div id="negocios" style={{ background: '#1B1F3B' }}>
         <div
           style={{
-            maxWidth: 1120,
+            maxWidth: 1280,
             margin: '0 auto',
             padding: 'clamp(48px,6.5vw,80px) clamp(20px,5vw,40px)',
             display: 'flex',

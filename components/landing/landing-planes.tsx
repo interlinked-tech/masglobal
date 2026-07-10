@@ -1,48 +1,18 @@
 'use client'
 import { useState } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import type { EsimPackage } from '@/types'
 
-// ── Image maps ─────────────────────────────────────────────────────────────
+// ── Color palette cycling through cards ───────────────────────────────────────
+// [primary stripe, secondary stripe] — matches design reference exactly
+const CARD_COLORS: [string, string][] = [
+  ['#1B1F3B', '#262b4a'],  // navy
+  ['#E9004C', '#d10047'],  // magenta
+  ['#6F7271', '#7d807f'],  // gray
+  ['#FFB100', '#f0a500'],  // gold
+]
 
-const FLAG_IMAGES: Record<string, { src: string; alt: string }> = {
-  MX: { src: '/images/flags/mexico.jpg',        alt: 'Bandera de México' },
-  US: { src: '/images/flags/estados-unidos.jpg', alt: 'Bandera de Estados Unidos' },
-  ES: { src: '/images/flags/espana.webp',        alt: 'Bandera de España' },
-  BR: { src: '/images/flags/brasil.jpg',         alt: 'Bandera de Brasil' },
-  FR: { src: '/images/flags/francia.jpg',        alt: 'Bandera de Francia' },
-  JP: { src: '/images/flags/japon.jpg',          alt: 'Bandera de Japón' },
-  CO: { src: '/images/flags/colombia.jpg',       alt: 'Bandera de Colombia' },
-  IT: { src: '/images/flags/italia.webp',        alt: 'Bandera de Italia' },
-}
-
-const REGION_IMAGES: Record<string, string> = {
-  'Africa':            '/images/AFRICA.png',
-  'North America':     '/images/AMERICA DEL NORTE.png',
-  'South America':     '/images/AMERICA DEL SUR.png',
-  'Asia':              '/images/ASIA.png',
-  'Europe':            '/images/EUROPA.png',
-  'Caribbean Islands': '/images/ISLAS DEL CARIBE.png',
-  'Australasia':       '/images/OCEANIA.png',
-  'Oceania':           '/images/OCEANIA.png',
-}
-
-const REGION_TINTS: Record<string, string> = {
-  'Latin America':     '#1B1F3B',
-  'North America':     '#1a3d6e',
-  'South America':     '#1f5c3a',
-  'Europe':            '#1B1F3B',
-  'Asia':              '#2a1f3b',
-  'Middle East':       '#2a3b4a',
-  'Caribbean':         '#1a4a5c',
-  'Caribbean Islands': '#1a4a5c',
-  'Africa':            '#4a2a10',
-  'Oceania':           '#1a4a5c',
-  'Global':            '#1B1F3B',
-}
-
-// ── Helpers ────────────────────────────────────────────────────────────────
+// ── Helpers ───────────────────────────────────────────────────────────────────
 
 const NAME_ES: Record<string, string> = {
   'Mexico': 'México', 'Brazil': 'Brasil', 'Colombia': 'Colombia',
@@ -82,16 +52,6 @@ function pkgFlag(pkg: EsimPackage): string {
   return '🌍'
 }
 
-function pkgTint(pkg: EsimPackage): string {
-  const r = pkg.regions?.[0] ?? (pkg.metadata?.region as string | undefined) ?? pkg.countries?.[0]
-  return (r && REGION_TINTS[r]) ?? '#1B1F3B'
-}
-
-function pkgRegionImg(pkg: EsimPackage): string | null {
-  const r = pkg.regions?.[0] ?? (pkg.metadata?.region as string | undefined) ?? pkg.countries?.[0]
-  return (r && REGION_IMAGES[r]) ?? null
-}
-
 function pkgDisplayName(pkg: EsimPackage): string {
   const c = pkg.countries?.[0]
   if (!c) return pkg.name
@@ -103,32 +63,135 @@ function pkgDisplayName(pkg: EsimPackage): string {
   return c
 }
 
-// ── Badge logic ────────────────────────────────────────────────────────────
-
 function assignTopBadge(pkgs: EsimPackage[]): Set<string> {
   if (pkgs.length === 0) return new Set()
   const cheapest = pkgs.reduce((b, p) => p.price_usd < b.price_usd ? p : b, pkgs[0])
   return new Set([cheapest.id])
 }
 
-// ── Tabs ───────────────────────────────────────────────────────────────────
+// ── StripedDestinationCard ────────────────────────────────────────────────────
+
+interface CardProps {
+  name: string
+  flag: string
+  price?: number
+  isPopular?: boolean
+  colorIndex: number
+  height: number
+  href: string
+}
+
+function StripedDestinationCard({ name, flag, price, isPopular, colorIndex, height, href }: CardProps) {
+  const [c1, c2] = CARD_COLORS[colorIndex % CARD_COLORS.length]
+  const isGold = colorIndex % CARD_COLORS.length === 3
+  // On popular cards text is always white; on regional, gold background gets navy text
+  const nameColor = (price !== undefined || !isGold) ? '#fff' : '#1B1F3B'
+
+  return (
+    <Link href={href} className="block no-underline group">
+      <div
+        className="relative overflow-hidden transition-transform duration-150 group-hover:-translate-y-0.5"
+        style={{
+          borderRadius: 16,
+          height,
+          background: `repeating-linear-gradient(115deg,${c1},${c1} 12px,${c2} 12px,${c2} 24px)`,
+        }}
+      >
+        {/* Dark overlay for text legibility */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.70))',
+          }}
+        />
+
+        {/* POPULAR badge */}
+        {isPopular && (
+          <span
+            style={{
+              position: 'absolute',
+              top: 12,
+              right: 12,
+              background: '#FFB100',
+              color: '#1B1F3B',
+              fontSize: 10,
+              fontWeight: 700,
+              padding: '4px 10px',
+              borderRadius: 10,
+              fontFamily: 'var(--font-bricolage)',
+              letterSpacing: '.04em',
+              zIndex: 2,
+            }}
+          >
+            POPULAR
+          </span>
+        )}
+
+        {/* Bottom text */}
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            right: 0,
+            padding: '10px 13px',
+            zIndex: 1,
+          }}
+        >
+          <div
+            style={{
+              color: nameColor,
+              fontSize: 15,
+              fontWeight: 600,
+              fontFamily: 'var(--font-bricolage)',
+              marginBottom: price !== undefined ? 4 : 0,
+              textShadow: '0 1px 4px rgba(0,0,0,.35)',
+            }}
+          >
+            {flag} {name}
+          </div>
+          {price !== undefined && (
+            <div
+              style={{
+                color: '#FFB100',
+                fontSize: 13,
+                fontWeight: 700,
+                fontFamily: 'var(--font-bricolage)',
+              }}
+            >
+              desde ${price.toFixed(2)} USD
+            </div>
+          )}
+        </div>
+      </div>
+    </Link>
+  )
+}
+
+// ── Tabs ──────────────────────────────────────────────────────────────────────
 
 const TABS = ['Populares', 'Regional'] as const
 type Tab = typeof TABS[number]
 
 interface Props { packages: EsimPackage[]; regionalPackages: EsimPackage[] }
 
-// ── Component ──────────────────────────────────────────────────────────────
+// ── Component ─────────────────────────────────────────────────────────────────
 
 export function LandingPlanes({ packages, regionalPackages }: Props) {
   const [tab, setTab] = useState<Tab>('Populares')
 
-  const isPopular  = tab === 'Populares'
-  const filtered   = isPopular ? packages : regionalPackages
-  const topBadges  = assignTopBadge(filtered)
+  const isPopular = tab === 'Populares'
+  const filtered  = isPopular ? packages : regionalPackages
+  const topBadges = assignTopBadge(filtered)
 
   return (
     <div>
+      <style>{`
+        [data-dest-grid]{grid-template-columns:repeat(4,1fr)}
+        @media(max-width:768px){[data-dest-grid]{grid-template-columns:repeat(2,1fr)}}
+      `}</style>
+
       {/* Tab chips */}
       <div className="flex gap-2 pb-1.5 mb-5 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
         {TABS.map(t => (
@@ -147,134 +210,24 @@ export function LandingPlanes({ packages, regionalPackages }: Props) {
         ))}
       </div>
 
-      {/* Plan grid */}
+      {/* Grid */}
       <div
-        className="grid gap-3"
-        style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}
+        data-dest-grid
+        className="grid"
+        style={{ gap: isPopular ? 18 : 16 }}
       >
-        {filtered.map(pkg => {
-          const tint      = pkgTint(pkg)
-          const name      = pkgDisplayName(pkg)
-          const flagImg   = pkg.countries[0] ? FLAG_IMAGES[pkg.countries[0]] : undefined
-          const regionImg = pkgRegionImg(pkg)
-          const isTop     = topBadges.has(pkg.id)
-          const destParam = encodeURIComponent(pkg.countries[0] ?? '')
-          const cardH     = isPopular
-            ? 'clamp(150px,18vw,196px)'
-            : 'clamp(90px,11vw,128px)'
-
-          return (
-            <Link
-              key={pkg.id}
-              href={`/planes?destino=${destParam}`}
-              className="block no-underline group"
-            >
-              <div
-                className="relative overflow-hidden transition-transform duration-150 group-hover:-translate-y-0.5"
-                style={{
-                  borderRadius: 14,
-                  height: cardH,
-                  background: tint,
-                }}
-              >
-                {/* Real photo if available */}
-                {flagImg ? (
-                  <Image
-                    src={flagImg.src}
-                    alt={flagImg.alt}
-                    fill
-                    style={{ objectFit: 'cover', objectPosition: 'center' }}
-                    sizes="(max-width:640px) 50vw, 25vw"
-                  />
-                ) : regionImg ? (
-                  <Image
-                    src={regionImg}
-                    alt={name}
-                    fill
-                    style={{ objectFit: 'cover', objectPosition: 'center' }}
-                    sizes="(max-width:640px) 50vw, 25vw"
-                  />
-                ) : (
-                  /* Diagonal texture for placeholders */
-                  <div
-                    style={{
-                      position: 'absolute',
-                      inset: 0,
-                      backgroundImage: 'repeating-linear-gradient(115deg, rgba(255,255,255,.07) 0 2px, transparent 2px 11px)',
-                    }}
-                  />
-                )}
-
-                {/* Gradient overlay for text legibility */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    background: 'linear-gradient(180deg, transparent 35%, rgba(0,0,0,0.72))',
-                  }}
-                />
-
-                {/* POPULAR badge — top card only */}
-                {isTop && isPopular && (
-                  <span
-                    style={{
-                      position: 'absolute',
-                      top: 10,
-                      right: 10,
-                      background: '#FFB100',
-                      color: '#1B1F3B',
-                      fontSize: 10,
-                      fontWeight: 800,
-                      padding: '4px 10px',
-                      borderRadius: 10,
-                      fontFamily: 'var(--font-bricolage)',
-                      letterSpacing: '.04em',
-                      zIndex: 2,
-                    }}
-                  >
-                    POPULAR
-                  </span>
-                )}
-
-                {/* Text at bottom */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
-                    padding: '10px 13px',
-                    zIndex: 1,
-                  }}
-                >
-                  <div
-                    style={{
-                      color: '#fff',
-                      fontSize: isPopular ? 15 : 13.5,
-                      fontWeight: 600,
-                      fontFamily: 'var(--font-bricolage)',
-                      marginBottom: isPopular ? 4 : 0,
-                      textShadow: '0 1px 4px rgba(0,0,0,.35)',
-                    }}
-                  >
-                    {pkgFlag(pkg)} {name}
-                  </div>
-                  {isPopular && (
-                    <div
-                      style={{
-                        color: '#FFB100',
-                        fontSize: 12.5,
-                        fontWeight: 700,
-                      }}
-                    >
-                      desde ${pkg.price_usd.toFixed(2)} USD
-                    </div>
-                  )}
-                </div>
-              </div>
-            </Link>
-          )
-        })}
+        {filtered.map((pkg, i) => (
+          <StripedDestinationCard
+            key={pkg.id}
+            name={pkgDisplayName(pkg)}
+            flag={pkgFlag(pkg)}
+            price={isPopular ? pkg.price_usd : undefined}
+            isPopular={isPopular && topBadges.has(pkg.id)}
+            colorIndex={i}
+            height={isPopular ? 180 : 130}
+            href={`/planes?destino=${encodeURIComponent(pkg.countries[0] ?? '')}`}
+          />
+        ))}
       </div>
 
       {filtered.length === 0 && (
