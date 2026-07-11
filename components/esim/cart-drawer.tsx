@@ -225,7 +225,7 @@ export function CartDrawer() {
                     display: 'flex',
                     gap: 12,
                     padding: '14px 0',
-                    borderBottom: i < items.length - 1 ? '1px solid #f1e8d8' : 'none',
+                    borderBottom: i < items.length - 1 ? '1px solid #E0E0E0' : 'none',
                   }}
                 >
                   <div style={{ flex: 1, minWidth: 0 }}>
@@ -260,7 +260,7 @@ export function CartDrawer() {
                       ${(pkg.price_usd * quantity).toFixed(2)}
                       <span style={{
                         fontFamily: 'var(--font-mono)', fontWeight: 500,
-                        fontSize: 10, color: '#a08a6a',
+                        fontSize: 10, color: '#6F7271',
                         letterSpacing: '.08em', marginLeft: 4, verticalAlign: 'middle',
                       }}>USD</span>
                     </p>
@@ -328,7 +328,7 @@ export function CartDrawer() {
                   ${total.toFixed(2)}
                   <span style={{
                     fontFamily: 'var(--font-mono)', fontWeight: 500,
-                    fontSize: '0.42em', color: '#a08a6a',
+                    fontSize: '0.42em', color: '#6F7271',
                     letterSpacing: '.08em', marginLeft: 4, verticalAlign: 'middle',
                   }}>USD</span>
                 </span>
@@ -394,7 +394,7 @@ export function CartDrawer() {
               <p style={{
                 textAlign: 'center',
                 fontSize: 11,
-                color: '#a08a6a',
+                color: '#6F7271',
                 margin: 0,
                 fontFamily: 'var(--font-mono)',
                 letterSpacing: '.06em',

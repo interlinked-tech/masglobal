@@ -1,16 +1,77 @@
 'use client'
 import { useState } from 'react'
 import Link from 'next/link'
-import {
-  Smartphone, Download, Zap, Wrench, BarChart2, BookOpen,
-  ChevronDown, MessageSquare,
-} from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+
+type IconProps = { size?: number; color?: string; strokeWidth?: number; style?: React.CSSProperties }
+type IconFn = (props: IconProps) => React.ReactElement
+
+function Smartphone({ size = 16, color = 'currentColor', strokeWidth = 1.8 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="5" y="2" width="14" height="20" rx="2" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+      <line x1="12" y1="18" x2="12.01" y2="18" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+    </svg>
+  )
+}
+function Download({ size = 16, color = 'currentColor', strokeWidth = 1.8 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+      <polyline points="7 10 12 15 17 10" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+      <line x1="12" y1="15" x2="12" y2="3" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+    </svg>
+  )
+}
+function Zap({ size = 16, color = 'currentColor', strokeWidth = 1.8 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+function Wrench({ size = 16, color = 'currentColor', strokeWidth = 1.8 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+function BarChart2({ size = 16, color = 'currentColor', strokeWidth = 1.8 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <line x1="18" y1="20" x2="18" y2="10" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+      <line x1="12" y1="20" x2="12" y2="4" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+      <line x1="6" y1="20" x2="6" y2="14" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+    </svg>
+  )
+}
+function BookOpen({ size = 16, color = 'currentColor', strokeWidth = 1.8 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+function ChevronDown({ size = 16, color = 'currentColor', strokeWidth = 1.8, style }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true" style={style}>
+      <path d="M6 9l6 6 6-6" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+function MessageSquare({ size = 16, color = 'currentColor', strokeWidth = 1.8 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
 
 type Section = {
   id:    string
   label: string
-  Icon:  LucideIcon
+  Icon:  IconFn
   items: { q: string; a: () => React.ReactNode }[]
 }
 
@@ -107,7 +168,7 @@ const SECTIONS: Section[] = [
           <>
             <p style={{ margin: '0 0 8px' }}>
               Sí. En el email también encontrarás un <strong>código de activación manual</strong> (formato{' '}
-              <code style={{ background: '#f0e8da', padding: '2px 5px', borderRadius: 4, fontSize: 12 }}>
+              <code style={{ background: '#F0F0F0', padding: '2px 5px', borderRadius: 4, fontSize: 12 }}>
                 LPA:1$servidor$código
               </code>).
             </p>
@@ -280,7 +341,7 @@ const SECTIONS: Section[] = [
         a: () => (
           <p style={{ margin: 0 }}>
             <em>Local Profile Assistant</em>: el protocolo y código (formato{' '}
-            <code style={{ background: '#f0e8da', padding: '2px 5px', borderRadius: 4, fontSize: 12 }}>
+            <code style={{ background: '#F0F0F0', padding: '2px 5px', borderRadius: 4, fontSize: 12 }}>
               LPA:1$servidor$token
             </code>
             ) que tu teléfono usa para descargar el perfil eSIM. Es la alternativa al QR.
@@ -419,7 +480,7 @@ export default function AyudaPage() {
                   <div style={{
                     fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700,
                     color: '#1B1F3B', letterSpacing: '.04em',
-                    marginBottom: 9, paddingBottom: 9, borderBottom: '1px solid #f1e8d8',
+                    marginBottom: 9, paddingBottom: 9, borderBottom: '1px solid #E0E0E0',
                   }}>
                     {item.q}
                   </div>
@@ -477,7 +538,7 @@ export default function AyudaPage() {
                     }}>
                       <div style={{
                         padding: '14px 18px 18px',
-                        borderTop: '1px solid #f1e8d8',
+                        borderTop: '1px solid #E0E0E0',
                         fontSize: 14, color: '#6F7271', lineHeight: 1.65,
                       }}>
                         {item.a()}
@@ -493,7 +554,7 @@ export default function AyudaPage() {
         {/* Help block */}
         <div style={{
           marginTop: 36,
-          background: 'linear-gradient(135deg,#E9004C,#24563d)',
+          background: 'linear-gradient(135deg,#E9004C,#1B1F3B)',
           borderRadius: 20, padding: 'clamp(20px,2.5vw,30px)',
           display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 18,
           justifyContent: 'space-between',

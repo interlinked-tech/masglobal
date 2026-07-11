@@ -295,7 +295,7 @@ export function DestinationCard({
                 <div key={v.id} style={{
                   display: 'flex', alignItems: 'center',
                   justifyContent: 'space-between', gap: 12,
-                  padding: '10px 0', borderBottom: '1px solid #f5ede0',
+                  padding: '10px 0', borderBottom: '1px solid #E0E0E0',
                 }}>
                   <div>
                     <div style={{
