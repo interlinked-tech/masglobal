@@ -194,7 +194,9 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
       console.log('[stripe/webhook] WhatsApp welcome sent OK')
     } catch (err) {
       // Non-fatal: email already delivered; WhatsApp is an additional channel
-      console.error('[stripe/webhook] WhatsApp welcome error (non-fatal):', err)
+      const msg = err instanceof Error ? err.message : String(err)
+      console.error('[stripe/webhook] WhatsApp welcome error (non-fatal):', msg)
+      await supabase.from('orders').update({ metadata: { whatsapp_error: msg } }).eq('id', orderId)
     }
   } else {
     console.log('[stripe/webhook] WhatsApp skipped — gate conditions not met')
