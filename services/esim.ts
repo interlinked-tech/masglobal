@@ -9,7 +9,7 @@ export async function fulfillOrderItem(orderItem: OrderItem): Promise<Esim[]> {
   const providerOrders = await provider.placeOrder(
     orderItem.provider_order_id ?? orderItem.package_id,
     orderItem.quantity,
-    orderItem.order_id,
+    orderItem.id,
   )
 
   const esims: Esim[] = []
