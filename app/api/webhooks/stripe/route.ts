@@ -5,6 +5,7 @@ import esLocale from 'i18n-iso-countries/langs/es.json'
 import { getStripe } from '@/lib/stripe'
 import { createServiceClient } from '@/lib/supabase'
 import { fulfillOrderItem } from '@/services/esim'
+import type { Esim } from '@/types'
 import { sendOrderConfirmation, sendEsimDelivery } from '@/services/notification'
 import { recordConversion, resolveCommissionRate } from '@/services/referral'
 import { sendWhatsAppWelcome } from '@/services/whatsapp-welcome'
@@ -78,14 +79,45 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
 
   if (!orderItems?.length) return
 
-  // Provision eSIMs
-  const allEsims = []
+  // Provision eSIMs — resolve package info per item so each WhatsApp message
+  // carries the correct planName/destination/validityDays for that specific eSIM
+  type ItemResult = { planName: string; destination: string; validityDays: number | null; esims: Esim[] }
+  const itemResults: ItemResult[] = []
+  const allEsims: Esim[] = []   // flat list kept for the consolidated delivery email
   let failedItems = 0
   const fulfillmentErrors: Array<{ item_id: string; error: string }> = []
+
   for (const item of orderItems) {
+    const { data: pkg } = await supabase
+      .from('esim_packages')
+      .select('name, countries, regions, metadata, validity_days')
+      .eq('id', item.package_id)
+      .single()
+
+    const rawName = (pkg?.name ?? 'tu destino').replace(
+      /\(Reduced to -1 kbps after -1gb used\)/gi,
+      '(Datos ilimitados)',
+    )
+    const colonIdx = rawName.indexOf(': ')
+    const meta = pkg?.metadata as Record<string, unknown> | null
+    let dest: string
+    if (colonIdx > 0) {
+      dest = rawName.slice(0, colonIdx)
+    } else {
+      const regions   = pkg?.regions   as string[] | null
+      const countries = pkg?.countries as string[] | null
+      dest =
+        regions?.[0] ??
+        (typeof meta?.geography === 'string' ? meta.geography : undefined) ??
+        (typeof meta?.region    === 'string' ? meta.region    : undefined) ??
+        (countries?.[0] ? countryCodeToName(countries[0]) : undefined) ??
+        'tu destino'
+    }
+
     try {
       const esims = await fulfillOrderItem(item)
       allEsims.push(...esims)
+      itemResults.push({ planName: rawName, destination: dest, validityDays: pkg?.validity_days ?? null, esims })
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err)
       console.error(`Failed to fulfill order item ${item.id}:`, msg)
@@ -104,46 +136,10 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
     })
     .eq('id', orderId)
 
-  // Resolve shared values used by both email and WhatsApp
-  const firstName = session.customer_details?.name?.split(' ')[0] ?? 'viajero'
-  const firstItemPackageId = orderItems[0]?.package_id
-  let planName = 'tu destino'
-  let destination = 'tu destino'
-  if (firstItemPackageId) {
-    const { data: pkg } = await supabase
-      .from('esim_packages')
-      .select('name, countries, regions, metadata')
-      .eq('id', firstItemPackageId)
-      .single()
-
-    // [DEBUG] — eliminar tras confirmar qué campos tiene el paquete
-    console.log('[stripe/webhook] package fields:', JSON.stringify({
-      name:     pkg?.name,
-      countries: pkg?.countries,
-      regions:  pkg?.regions,
-      metadata: pkg?.metadata,
-    }))
-
-    if (pkg?.name) {
-      planName = pkg.name.replace(/\(Reduced to -1 kbps after -1gb used\)/gi, '(Datos ilimitados)')
-      // Priority: "CountryName: specs" prefix → regions[0] → metadata.geography
-      // → metadata.region → countries[0] (raw code) → 'tu destino'
-      const colonIdx = planName.indexOf(': ')
-      const meta = pkg.metadata as Record<string, unknown> | null
-      if (colonIdx > 0) {
-        destination = planName.slice(0, colonIdx)
-      } else {
-        const regions  = pkg.regions as string[] | null
-        const countries = pkg.countries as string[] | null
-        destination =
-          regions?.[0] ??
-          (typeof meta?.geography === 'string' ? meta.geography : undefined) ??
-          (typeof meta?.region    === 'string' ? meta.region    : undefined) ??
-          (countries?.[0] ? countryCodeToName(countries[0]) : undefined) ??
-          'tu destino'
-      }
-    }
-  }
+  // Use first item for order-level email (single consolidated email regardless of item count)
+  const firstName  = session.customer_details?.name?.split(' ')[0] ?? 'viajero'
+  const planName   = itemResults[0]?.planName   ?? 'tu destino'
+  const destination = itemResults[0]?.destination ?? 'tu destino'
 
   // Fetch order + user for notifications
   const { data: order } = await supabase
@@ -172,31 +168,32 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
     }
   }
 
-  // WhatsApp bienvenida — solo si hay teléfono y el cliente dio opt-in
+  // WhatsApp bienvenida — un mensaje por cada eSIM provisionado, con los datos correctos de ese item
   const whatsappOptin = session.metadata?.whatsapp_optin === 'true'
+  console.log('[stripe/webhook] whatsapp gate:', { stripePhone, whatsappOptin, itemCount: itemResults.length })
 
-  // [DEBUG] — eliminar tras confirmar valores
-  console.log('[stripe/webhook] whatsapp gate:', { stripePhone, whatsappOptin, esimsCount: allEsims.length })
-
-  if (stripePhone && whatsappOptin && allEsims.length > 0) {
-    console.log('[stripe/webhook] entering WhatsApp welcome block')
-    try {
-      const firstEsim = allEsims[0]
-
-      // [DEBUG] log real link values for QA — remove after confirming Roamify delivers them
-      console.log('[stripe/webhook] esim install links:', {
-        iccid:                 firstEsim.iccid,
-        ios_quick_install:     firstEsim.ios_quick_install,
-        android_quick_install: firstEsim.android_quick_install,
-        qr_url:                firstEsim.qr_url,
-      })
-      await sendWhatsAppWelcome(stripePhone, firstName, planName, firstEsim.qr_url, destination, firstEsim.ios_quick_install, firstEsim.android_quick_install)
-      console.log('[stripe/webhook] WhatsApp welcome sent OK')
-    } catch (err) {
-      // Non-fatal: email already delivered; WhatsApp is an additional channel
-      const msg = err instanceof Error ? err.message : String(err)
-      console.error('[stripe/webhook] WhatsApp welcome error (non-fatal):', msg)
-      await supabase.from('orders').update({ metadata: { whatsapp_error: msg } }).eq('id', orderId)
+  if (stripePhone && whatsappOptin && itemResults.length > 0) {
+    for (const { planName: itemPlan, destination: itemDest, validityDays, esims: itemEsims } of itemResults) {
+      for (const esim of itemEsims) {
+        try {
+          console.log('[stripe/webhook] sending WhatsApp for eSIM:', esim.iccid, '| dest:', itemDest)
+          await sendWhatsAppWelcome(
+            stripePhone,
+            firstName,
+            itemPlan,
+            esim.qr_url,
+            itemDest,
+            esim.ios_quick_install,
+            esim.android_quick_install,
+            validityDays,
+          )
+          console.log('[stripe/webhook] WhatsApp sent OK — eSIM:', esim.iccid)
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : String(err)
+          console.error('[stripe/webhook] WhatsApp error for eSIM', esim.iccid, '(non-fatal):', msg)
+          await supabase.from('orders').update({ metadata: { whatsapp_error: msg } }).eq('id', orderId)
+        }
+      }
     }
   } else {
     console.log('[stripe/webhook] WhatsApp skipped — gate conditions not met')

@@ -55,6 +55,7 @@ export async function sendWhatsAppWelcome(
   destination?: string,
   iosQuickInstall?: string | null,
   androidQuickInstall?: string | null,
+  validityDays?: number | null,
 ): Promise<void> {
   const { sid, auth, from } = twilioAuth()
   const rawPhone = phone.startsWith('whatsapp:') ? phone.slice(9) : phone
@@ -72,9 +73,10 @@ export async function sendWhatsAppWelcome(
     params.ContentVariables = JSON.stringify({
       '1': firstName,
       '2': planName,
-      '3': destination ?? planName,
-      '4': iosQuickInstall  ?? '',
-      '5': androidQuickInstall ?? '',
+      '3': iosQuickInstall       ?? '',
+      '4': androidQuickInstall   ?? '',
+      '5': validityDays != null   ? `${validityDays} días` : '',
+      '6': destination            ?? planName,
     })
   } else {
     // Free-text fallback — uses install links instead of QR image attachment.
