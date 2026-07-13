@@ -81,12 +81,15 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
   // Provision eSIMs
   const allEsims = []
   let failedItems = 0
+  const fulfillmentErrors: Array<{ item_id: string; error: string }> = []
   for (const item of orderItems) {
     try {
       const esims = await fulfillOrderItem(item)
       allEsims.push(...esims)
     } catch (err) {
-      console.error(`Failed to fulfill order item ${item.id}:`, err)
+      const msg = err instanceof Error ? err.message : String(err)
+      console.error(`Failed to fulfill order item ${item.id}:`, msg)
+      fulfillmentErrors.push({ item_id: item.id, error: msg })
       failedItems++
     }
   }
@@ -95,7 +98,10 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
   const finalStatus = failedItems === orderItems.length ? 'failed' : 'fulfilled'
   await supabase
     .from('orders')
-    .update({ status: finalStatus })
+    .update({
+      status: finalStatus,
+      ...(fulfillmentErrors.length > 0 ? { metadata: { fulfillment_errors: fulfillmentErrors } } : {}),
+    })
     .eq('id', orderId)
 
   // Resolve shared values used by both email and WhatsApp
