@@ -128,7 +128,7 @@ function groupToProviderPackages(group: RoamifyCountryGroup): ProviderPackage[] 
     provider_package_id: p.packageId,
     name:                `${group.countryName}: ${p.package}`,
     description:         null,
-    countries:           [group.countryCode],
+    countries:           group.geography === 'local' ? [group.countryCode] : [group.countryName],
     data_gb:             p.isUnlimited ? 0 : toGb(p.dataAmount, p.dataUnit),
     validity_days:       p.day,
     price_usd:           p.price,

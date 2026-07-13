@@ -18,7 +18,7 @@ const SECTION = {
 // ── Page ──────────────────────────────────────────────────────────────────
 
 const CURATED_CODES  = ['MX', 'US', 'ES', 'BR', 'FR', 'JP', 'CO', 'IT']
-const REGIONAL_CODES = ['Europe', 'Asia', 'Africa', 'Australasia', 'Caribbean Islands', 'North America', 'South America']
+const REGIONAL_CODES = ['Europe', 'Asia', 'Africa', 'Oceania', 'Caribbean Islands', 'North America', 'South America']
 
 function flagEmoji(code: string): string {
   return [...code.toUpperCase()].map(c =>
