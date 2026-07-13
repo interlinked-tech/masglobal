@@ -102,39 +102,45 @@ export async function POST(req: NextRequest) {
   // For guest users, omit customer_email so Stripe shows its own email collection field.
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? `https://${req.headers.get('host')}`
 
-  const session = await getStripe().checkout.sessions.create({
-    payment_method_types: ['card'],
-    mode: 'payment',
-    client_reference_id: order.id,
-    phone_number_collection: { enabled: true },
-    ...(user?.email ? { customer_email: user.email } : {}),
-    line_items: lineItems.map(({ pkg, quantity }) => ({
-      price_data: {
-        currency: 'usd',
-        product_data: {
-          name: pkg.name,
-          description: `${pkg.data_gb}GB · ${pkg.validity_days} days · ${
-            pkg.countries.slice(0, 3).join(', ')
-          }${pkg.countries.length > 3 ? ` +${pkg.countries.length - 3} more` : ''}`,
+  try {
+    const session = await getStripe().checkout.sessions.create({
+      payment_method_types: ['card'],
+      mode: 'payment',
+      client_reference_id: order.id,
+      phone_number_collection: { enabled: true },
+      ...(user?.email ? { customer_email: user.email } : {}),
+      line_items: lineItems.map(({ pkg, quantity }) => ({
+        price_data: {
+          currency: 'usd',
+          product_data: {
+            name: pkg.name,
+            description: `${pkg.data_gb}GB · ${pkg.validity_days} days · ${
+              pkg.countries.slice(0, 3).join(', ')
+            }${pkg.countries.length > 3 ? ` +${pkg.countries.length - 3} more` : ''}`,
+          },
+          unit_amount: Math.round(pkg.price_usd * 100),
         },
-        unit_amount: Math.round(pkg.price_usd * 100),
+        quantity,
+      })),
+      success_url: `${appUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${appUrl}/checkout/cancel`,
+      metadata: {
+        order_id:         order.id,
+        referral_link_id: referralLinkId ?? '',
+        whatsapp_optin:   whatsappOptin ? 'true' : 'false',
       },
-      quantity,
-    })),
-    success_url: `${appUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${appUrl}/checkout/cancel`,
-    metadata: {
-      order_id:         order.id,
-      referral_link_id: referralLinkId ?? '',
-      whatsapp_optin:   whatsappOptin ? 'true' : 'false',
-    },
-  })
+    })
 
-  // Store session ID on order
-  await service
-    .from('orders')
-    .update({ stripe_session_id: session.id })
-    .eq('id', order.id)
+    // Store session ID on order
+    await service
+      .from('orders')
+      .update({ stripe_session_id: session.id })
+      .eq('id', order.id)
 
-  return NextResponse.json({ url: session.url })
+    return NextResponse.json({ url: session.url })
+  } catch (err) {
+    console.error('[checkout] stripe error:', err)
+    const msg = err instanceof Error ? err.message : 'Stripe error'
+    return NextResponse.json({ error: `Payment setup failed: ${msg}` }, { status: 500 })
+  }
 }
