@@ -55,8 +55,8 @@ export default function CheckoutCancelPage() {
               <div style={{ fontWeight: 700, fontSize: 14 }}>¿Tuviste algún problema?</div>
               <div style={{ fontSize: 13, color: '#6F7271', marginTop: 3 }}>
                 Escríbenos a{' '}
-                <a href="mailto:hola@masg.global" style={{ color: '#1B1F3B', fontWeight: 700 }}>
-                  hola@masg.global
+                <a href="mailto:hola@masglobal.mx" style={{ color: '#1B1F3B', fontWeight: 700 }}>
+                  hola@masglobal.mx
                 </a>{' '}
                 y te ayudamos de inmediato.
               </div>

@@ -56,7 +56,7 @@ export default function PoliticaCookiesPage() {
       <P>Si en el futuro incorporamos nuevas cookies, por ejemplo, de analítica para entender cómo mejorar el servicio, actualizaremos esta política y, si aplica bajo la regulación vigente, solicitaremos tu consentimiento antes de activarlas.</P>
 
       <H2>Contacto</H2>
-      <P>Preguntas sobre cookies o privacidad: <a href="mailto:hola@masg.global" style={{ color: '#E9004C', fontWeight: 700 }}>hola@masg.global</a> · Ver también: <Link href="/politica-de-privacidad" style={{ color: '#E9004C', fontWeight: 700 }}>Política de Privacidad</Link></P>
+      <P>Preguntas sobre cookies o privacidad: <a href="mailto:hola@masglobal.mx" style={{ color: '#E9004C', fontWeight: 700 }}>hola@masglobal.mx</a> · Ver también: <Link href="/politica-de-privacidad" style={{ color: '#E9004C', fontWeight: 700 }}>Política de Privacidad</Link></P>
     </LegalPage>
   )
 }

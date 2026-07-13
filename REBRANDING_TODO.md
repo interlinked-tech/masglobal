@@ -14,7 +14,7 @@ Referencias de UAIRA que requieren accion manual o aun no se pudieron resolver a
 ### 2. Favicon / OG image
 - [ ] Reemplazar `/public/` con favicon real de masGlobal (actualmente usa el default de Next.js).
 - [ ] Agregar imagen `og:image` real en `app/layout.tsx` (metadata.openGraph.images).
-  - El dominio provisional es `masg.global` — configurar cuando el dominio este activo.
+  - El dominio provisional es `masglobal.mx` — configurar cuando el dominio este activo.
 
 ### 3. Supabase
 - [ ] Crear proyecto Supabase nuevo para masGlobal (no comparte DB con UAIRA).
@@ -32,10 +32,10 @@ Referencias de UAIRA que requieren accion manual o aun no se pudieron resolver a
 - [ ] Variables: `ROAMIFY_API_KEY`, `ROAMIFY_WEBHOOK_SECRET`.
 
 ### 6. Email transaccional (Resend)
-- [ ] Crear cuenta Resend con el dominio `masg.global`.
-- [ ] Verificar el dominio para poder enviar desde `no-reply@masg.global` y `hola@masg.global`.
+- [ ] Crear cuenta Resend con el dominio `masglobal.mx`.
+- [ ] Verificar el dominio para poder enviar desde `no-reply@masglobal.mx` y `hola@masglobal.mx`.
 - [ ] Variable: `RESEND_API_KEY`.
-- [ ] En los emails HTML de `services/notification.ts`, las imagenes referenciadas como `https://masg.global/images/...` no existiran hasta que el dominio este activo y las imagenes subidas. Actualizar las URLs o usar un CDN.
+- [ ] En los emails HTML de `services/notification.ts`, las imagenes referenciadas como `https://masglobal.mx/images/...` no existiran hasta que el dominio este activo y las imagenes subidas. Actualizar las URLs o usar un CDN.
 
 ### 7. WhatsApp / Twilio
 - [ ] Crear numero WhatsApp Business para masGlobal (actualmente usa `+52 1 56 6541 8388` de UAIRA).
@@ -86,7 +86,7 @@ Muchos componentes de storefront usan colores hardcodeados del sistema "Calor" d
 ### 12. Variables de entorno
 - [ ] Crear `.env.local` con todas las variables para el ambiente de desarrollo masGlobal.
 - [ ] Actualizar variables en Vercel para produccion cuando el proyecto este listo.
-- Variables clave: `NEXT_PUBLIC_APP_URL=https://masg.global`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_CLARITY_ID`.
+- Variables clave: `NEXT_PUBLIC_APP_URL=https://masglobal.mx`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_CLARITY_ID`.
 
 ### 13. Sentry
 - [ ] Crear proyecto Sentry para masGlobal.
@@ -98,7 +98,7 @@ Muchos componentes de storefront usan colores hardcodeados del sistema "Calor" d
 - [ ] Variables: `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_CLARITY_ID`.
 
 ### 15. Dominio
-- [ ] Configurar dominio `masg.global` en Vercel.
+- [ ] Configurar dominio `masglobal.mx` en Vercel.
 - [ ] Actualizar `NEXT_PUBLIC_APP_URL` al dominio final.
 
 ---

@@ -575,8 +575,8 @@ export default function AyudaPage() {
               </div>
               <div style={{ fontSize: 13.5, color: 'rgba(255,255,255,.78)' }}>
                 Escríbenos a{' '}
-                <a href="mailto:hola@masg.global" style={{ color: '#FFB100', fontWeight: 700 }}>
-                  hola@masg.global
+                <a href="mailto:hola@masglobal.mx" style={{ color: '#FFB100', fontWeight: 700 }}>
+                  hola@masglobal.mx
                 </a>
                 {'; '}
                 respondemos en menos de 24 h.

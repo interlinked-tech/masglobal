@@ -39,7 +39,7 @@ export async function sendOrderConfirmation(
 
         <tr>
           <td align="center" style="padding:32px 24px 8px 24px;">
-            <img src="https://masg.global/logo-masglobal.png" alt="masGlobal" width="120" style="display:block; height:auto;">
+            <img src="https://masglobal.mx/logo-masglobal.png" alt="masGlobal" width="120" style="display:block; height:auto;">
           </td>
         </tr>
 
@@ -136,7 +136,7 @@ export async function sendOrderConfirmation(
               HECHO EN LATAM
             </p>
             <p style="font-family:'Inter', Arial, sans-serif; font-size:12px; color:#1B1F3B; opacity:0.6; margin:0;">
-              masGlobal · <a href="https://masg.global" style="color:#1B1F3B;">masg.global</a>
+              masGlobal · <a href="https://masglobal.mx" style="color:#1B1F3B;">masglobal.mx</a>
             </p>
           </td>
         </tr>
@@ -150,7 +150,7 @@ export async function sendOrderConfirmation(
 </html>`
 
   await getResend().emails.send({
-    from: 'masGlobal <no-reply@masg.global>',
+    from: 'masGlobal <no-reply@masglobal.mx>',
     to: user.email,
     subject: `Recibimos tu pedido: masGlobal #${numeroPedido}`,
     html,
@@ -204,7 +204,7 @@ export async function sendEsimDelivery(
 
         <tr>
           <td align="center" style="padding:32px 24px 8px 24px;">
-            <img src="https://masg.global/logo-masglobal.png" alt="masGlobal" width="120" style="display:block; height:auto;">
+            <img src="https://masglobal.mx/logo-masglobal.png" alt="masGlobal" width="120" style="display:block; height:auto;">
           </td>
         </tr>
 
@@ -229,7 +229,7 @@ export async function sendEsimDelivery(
 
         <tr>
           <td>
-            <img src="https://masg.global/images/andreea-pop-V32AcJFktGQ-unsplash.jpg" alt="Amigos disfrutando su viaje conectados" width="600" style="display:block; width:100%; height:auto;">
+            <img src="https://masglobal.mx/images/andreea-pop-V32AcJFktGQ-unsplash.jpg" alt="Amigos disfrutando su viaje conectados" width="600" style="display:block; width:100%; height:auto;">
           </td>
         </tr>
 
@@ -308,7 +308,7 @@ export async function sendEsimDelivery(
                   <p style="font-family:'Inter', Arial, sans-serif; font-size:15px; line-height:1.6; color:#1B1F3B; margin:0 0 20px 0;">
                     Únete a nuestro programa de referidos y gana el <strong>10% de cada venta</strong> que generes. Comparte tu link y tú ganas.
                   </p>
-                  <a href="https://masg.global/referidos" style="display:inline-block; font-family:'Inter', Arial, sans-serif; font-size:14px; font-weight:700; color:#fff; background-color:#E9004C; padding:12px 24px; border-radius:8px; text-decoration:none;">
+                  <a href="https://masglobal.mx/referidos" style="display:inline-block; font-family:'Inter', Arial, sans-serif; font-size:14px; font-weight:700; color:#fff; background-color:#E9004C; padding:12px 24px; border-radius:8px; text-decoration:none;">
                     Quiero ser afiliado →
                   </a>
                 </td>
@@ -338,7 +338,7 @@ export async function sendEsimDelivery(
               HECHO EN LATAM
             </p>
             <p style="font-family:'Inter', Arial, sans-serif; font-size:12px; color:#1B1F3B; opacity:0.6; margin:0;">
-              masGlobal · <a href="https://masg.global" style="color:#1B1F3B;">masg.global</a>
+              masGlobal · <a href="https://masglobal.mx" style="color:#1B1F3B;">masglobal.mx</a>
             </p>
           </td>
         </tr>
@@ -352,7 +352,7 @@ export async function sendEsimDelivery(
 </html>`
 
   await getResend().emails.send({
-    from: 'masGlobal <no-reply@masg.global>',
+    from: 'masGlobal <no-reply@masglobal.mx>',
     to: user.email,
     subject: 'Tu eSIM masGlobal ha llegado ✈️',
     html,

@@ -64,7 +64,7 @@ Incluye [ESCALAR] al final de tu respuesta.
 
 Ejemplo de respuesta correcta en este caso:
 "Entiendo, déjame pasarle tu caso al equipo para que lo revisen directamente.
-Te responden aquí mismo lo antes posible. También puedes escribir a hola@masg.global."
+Te responden aquí mismo lo antes posible. También puedes escribir a hola@masglobal.mx."
 
 ---
 
@@ -151,13 +151,13 @@ Ejemplo de escalación en español:
 "Entiendo, eso puede ser frustrante justo antes de un viaje. Ya pasé tu
 caso a nuestro equipo, te van a contactar a la brevedad. ¿Me confirmas
 tu correo para que te puedan responder ahí también? Si prefieres,
-escríbenos directamente a hola@masg.global."
+escríbenos directamente a hola@masglobal.mx."
 
 Ejemplo de escalación en inglés:
 "I understand, that can be frustrating right before a trip. I've already
 passed your case to our team, they'll reach out by email shortly. Could
 you confirm your email so they can follow up there too? You can also
-write to us at hola@masg.global."`
+write to us at hola@masglobal.mx."`
 
 type Message = { role: 'user' | 'assistant'; content: string }
 
@@ -192,7 +192,7 @@ type Conversation = {
   marketing_optin_asked_at: string | null
 }
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://masg.global'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://masglobal.mx'
 
 export async function processWhatsAppMessage(
   phoneNumber: string,
@@ -276,7 +276,7 @@ export async function processWhatsAppMessage(
       .eq('phone_number', phoneNumber)
     await sendWhatsAppText(
       phoneNumber,
-      'Ya pasé tu caso a nuestro equipo, te van a contactar a la brevedad. ¿Me confirmas tu correo para que te puedan responder ahí también? Si prefieres, escríbenos directamente a hola@masg.global. 🙏',
+      'Ya pasé tu caso a nuestro equipo, te van a contactar a la brevedad. ¿Me confirmas tu correo para que te puedan responder ahí también? Si prefieres, escríbenos directamente a hola@masglobal.mx. 🙏',
     )
     return
   }
@@ -447,11 +447,11 @@ async function escalateToEmail(phoneNumber: string, profileName: string, message
     .map(m => `[${m.role === 'user' ? 'Usuario' : 'Bot'}]: ${m.content}`)
     .join('\n\n')
 
-  console.log('[escalate] enviando correo a hola@masg.global — cliente:', cleanPhone, '| email detectado:', clientEmail ?? 'ninguno')
+  console.log('[escalate] enviando correo a hola@masglobal.mx — cliente:', cleanPhone, '| email detectado:', clientEmail ?? 'ninguno')
   const result = await resend.emails.send({
-    from: 'masGlobal Bot <no-reply@masg.global>',
-    to: 'hola@masg.global',
-    replyTo: clientEmail ?? 'hola@masg.global',
+    from: 'masGlobal Bot <no-reply@masglobal.mx>',
+    to: 'hola@masglobal.mx',
+    replyTo: clientEmail ?? 'hola@masglobal.mx',
     subject: `Escalación WhatsApp: ${cleanPhone}`,
     html: `
 <h2 style="font-family:sans-serif;color:#0d3b54">Conversación de WhatsApp escalada a soporte</h2>
@@ -473,8 +473,8 @@ async function notifyClientEmail(phoneNumber: string, profileName: string, clien
   const resend = new Resend(resendKey)
 
   await resend.emails.send({
-    from: 'masGlobal Bot <no-reply@masg.global>',
-    to: 'hola@masg.global',
+    from: 'masGlobal Bot <no-reply@masglobal.mx>',
+    to: 'hola@masglobal.mx',
     replyTo: clientEmail,
     subject: `Correo confirmado: ${cleanPhone}`,
     html: `

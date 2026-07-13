@@ -32,7 +32,7 @@ export default function TerminosCondicionesPage() {
         <LI>El precio mostrado en el sitio es el precio final en USD, sin cargos adicionales.</LI>
         <LI>El pago se procesa a través de Stripe. masGlobal nunca recibe ni almacena datos de tu tarjeta.</LI>
         <LI>Una vez confirmado el pago, recibes el código QR de instalación por email en cuestión de segundos. El eSIM también queda disponible en tu cuenta, en <Link href="/cuenta" style={{ color: '#E9004C', fontWeight: 700 }}>Mis eSIMs</Link>.</LI>
-        <LI>Si no recibes el email en 10 minutos, revisa tu carpeta de spam o escríbenos a <a href="mailto:hola@masg.global" style={{ color: '#E9004C', fontWeight: 700 }}>hola@masg.global</a>.</LI>
+        <LI>Si no recibes el email en 10 minutos, revisa tu carpeta de spam o escríbenos a <a href="mailto:hola@masglobal.mx" style={{ color: '#E9004C', fontWeight: 700 }}>hola@masglobal.mx</a>.</LI>
       </UL>
 
       <H2>4. Activación y uso</H2>
@@ -83,7 +83,7 @@ export default function TerminosCondicionesPage() {
       <P>Estos términos se rigen por las leyes de México. Para cualquier controversia, las partes se someten a los tribunales competentes de Ciudad de México, salvo disposición legal en contrario.</P>
 
       <H2>14. Contacto</H2>
-      <P>Dudas sobre estos términos: <a href="mailto:hola@masg.global" style={{ color: '#E9004C', fontWeight: 700 }}>hola@masg.global</a></P>
+      <P>Dudas sobre estos términos: <a href="mailto:hola@masglobal.mx" style={{ color: '#E9004C', fontWeight: 700 }}>hola@masglobal.mx</a></P>
     </LegalPage>
   )
 }

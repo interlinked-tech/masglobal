@@ -57,7 +57,7 @@ export default async function PartnerPage() {
       ? ((referrals.length / link.click_count) * 100).toFixed(1)
       : '0.0'
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://masg.global'
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://masglobal.mx'
 
   const STATS = [
     { label: 'Clics',       value: link?.click_count ?? 0 },
@@ -306,8 +306,8 @@ export default async function PartnerPage() {
             <div style={{ fontSize: 14, fontWeight: 700 }}>¿Dudas sobre tu saldo o comisiones?</div>
             <div style={{ fontSize: 12.5, color: '#6F7271', marginTop: 2 }}>
               Escríbenos a{' '}
-              <a href="mailto:hola@masg.global" style={{ color: '#1B1F3B', fontWeight: 700 }}>
-                hola@masg.global
+              <a href="mailto:hola@masglobal.mx" style={{ color: '#1B1F3B', fontWeight: 700 }}>
+                hola@masglobal.mx
               </a>
             </div>
           </div>
