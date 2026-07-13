@@ -2,6 +2,23 @@
 -- WhatsApp conversation lifecycle: status, survey, opt-in
 -- ============================================================
 
+-- Create base table if this is a fresh install (not in initial_schema.sql)
+CREATE TABLE IF NOT EXISTS public.whatsapp_conversations (
+  id             uuid        PRIMARY KEY DEFAULT gen_random_uuid(),
+  phone_number   text        NOT NULL UNIQUE,
+  messages       jsonb       NOT NULL DEFAULT '[]',
+  attempt_count  int         NOT NULL DEFAULT 0,
+  escalated      boolean     NOT NULL DEFAULT false,
+  last_wamid     text,
+  created_at     timestamptz NOT NULL DEFAULT now(),
+  updated_at     timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.whatsapp_conversations ENABLE ROW LEVEL SECURITY;
+
+CREATE INDEX IF NOT EXISTS whatsapp_conversations_phone_idx
+  ON public.whatsapp_conversations (phone_number);
+
 ALTER TABLE public.whatsapp_conversations
   ADD COLUMN IF NOT EXISTS status                  text        NOT NULL DEFAULT 'open'
     CHECK (status IN ('open', 'closing', 'closed')),

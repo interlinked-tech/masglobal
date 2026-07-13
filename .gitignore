@@ -43,3 +43,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Supabase CLI runtime state (machine-local)
+supabase/.temp/
+
+# Scripts — generated reports
+scripts/catalogo_dry_run_report.csv
