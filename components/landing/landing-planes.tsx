@@ -1,15 +1,48 @@
 'use client'
 import { useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import type { EsimPackage } from '@/types'
 
-// ── Color palette cycling through cards ───────────────────────────────────────
-// [primary stripe, secondary stripe] — matches design reference exactly
+// ── Image maps ────────────────────────────────────────────────────────────────
+
+const COUNTRY_IMAGES: Record<string, string> = {
+  MX: '/images/countries/mx.jpg',
+  US: '/images/countries/us.jpg',
+  ES: '/images/countries/es.webp',
+  BR: '/images/countries/br.jpg',
+  FR: '/images/countries/fr.jpg',
+  JP: '/images/countries/jp.jpeg',
+  CO: '/images/countries/co.jpg',
+  IT: '/images/countries/it.webp',
+  AR: '/images/countries/ar.jpg',
+  CA: '/images/countries/ca.webp',
+  PE: '/images/countries/pe.webp',
+}
+
+const REGION_IMAGES: Record<string, string> = {
+  'Africa':            '/images/AFRICA.png',
+  'Asia':              '/images/ASIA.png',
+  'Australasia':       '/images/OCEANIA.png',
+  'Caribbean Islands': '/images/ISLAS DEL CARIBE.png',
+  'Europe':            '/images/EUROPA.png',
+  'North America':     '/images/AMERICA DEL NORTE.png',
+  'Oceania':           '/images/OCEANIA.png',
+  'South America':     '/images/AMERICA DEL SUR.png',
+}
+
+function pkgImage(pkg: EsimPackage): string | null {
+  const c = pkg.countries?.[0]
+  if (!c) return null
+  return COUNTRY_IMAGES[c] ?? REGION_IMAGES[c] ?? null
+}
+
+// ── Color palette (fallback for cards without a photo) ────────────────────────
 const CARD_COLORS: [string, string][] = [
-  ['#1B1F3B', '#262b4a'],  // navy
-  ['#E9004C', '#d10047'],  // magenta
-  ['#6F7271', '#7d807f'],  // gray
-  ['#FFB100', '#f0a500'],  // gold
+  ['#1B1F3B', '#262b4a'],
+  ['#E9004C', '#d10047'],
+  ['#6F7271', '#7d807f'],
+  ['#FFB100', '#f0a500'],
 ]
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -69,7 +102,7 @@ function assignTopBadge(pkgs: EsimPackage[]): Set<string> {
   return new Set([cheapest.id])
 }
 
-// ── StripedDestinationCard ────────────────────────────────────────────────────
+// ── DestinationCard ───────────────────────────────────────────────────────────
 
 interface CardProps {
   name: string
@@ -79,13 +112,11 @@ interface CardProps {
   colorIndex: number
   height: number
   href: string
+  imageSrc: string | null
 }
 
-function StripedDestinationCard({ name, flag, price, isPopular, colorIndex, height, href }: CardProps) {
+function DestinationCard({ name, flag, price, isPopular, colorIndex, height, href, imageSrc }: CardProps) {
   const [c1, c2] = CARD_COLORS[colorIndex % CARD_COLORS.length]
-  const isGold = colorIndex % CARD_COLORS.length === 3
-  // On popular cards text is always white; on regional, gold background gets navy text
-  const nameColor = (price !== undefined || !isGold) ? '#fff' : '#1B1F3B'
 
   return (
     <Link href={href} className="block no-underline group">
@@ -94,15 +125,30 @@ function StripedDestinationCard({ name, flag, price, isPopular, colorIndex, heig
         style={{
           borderRadius: 16,
           height,
-          background: `repeating-linear-gradient(115deg,${c1},${c1} 12px,${c2} 12px,${c2} 24px)`,
+          background: imageSrc
+            ? '#1B1F3B'
+            : `repeating-linear-gradient(115deg,${c1},${c1} 12px,${c2} 12px,${c2} 24px)`,
         }}
       >
+        {/* Photo */}
+        {imageSrc && (
+          <Image
+            src={imageSrc}
+            alt={name}
+            fill
+            style={{ objectFit: 'cover', objectPosition: 'center' }}
+            sizes="(max-width:768px) 50vw, 25vw"
+          />
+        )}
+
         {/* Dark overlay for text legibility */}
         <div
           style={{
             position: 'absolute',
             inset: 0,
-            background: 'linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.70))',
+            background: imageSrc
+              ? 'linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.62) 100%)'
+              : 'linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.70))',
           }}
         />
 
@@ -141,12 +187,12 @@ function StripedDestinationCard({ name, flag, price, isPopular, colorIndex, heig
         >
           <div
             style={{
-              color: nameColor,
+              color: '#fff',
               fontSize: 15,
               fontWeight: 600,
               fontFamily: 'var(--font-bricolage)',
               marginBottom: price !== undefined ? 4 : 0,
-              textShadow: '0 1px 4px rgba(0,0,0,.35)',
+              textShadow: '0 1px 6px rgba(0,0,0,.5)',
             }}
           >
             {flag} {name}
@@ -217,7 +263,7 @@ export function LandingPlanes({ packages, regionalPackages }: Props) {
         style={{ gap: isPopular ? 18 : 16 }}
       >
         {filtered.map((pkg, i) => (
-          <StripedDestinationCard
+          <DestinationCard
             key={pkg.id}
             name={pkgDisplayName(pkg)}
             flag={pkgFlag(pkg)}
@@ -226,6 +272,7 @@ export function LandingPlanes({ packages, regionalPackages }: Props) {
             colorIndex={i}
             height={isPopular ? 180 : 130}
             href={`/planes?destino=${encodeURIComponent(pkg.countries[0] ?? '')}`}
+            imageSrc={pkgImage(pkg)}
           />
         ))}
       </div>
