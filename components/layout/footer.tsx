@@ -32,7 +32,7 @@ export function Footer() {
             <Logo size={16} />
           </Link>
           <p style={{ fontSize: 12, color: '#6F7271', margin: 0 }}>
-            © 2026 másG · Todos los derechos reservados
+            © 2026 másGlobal · Todos los derechos reservados
           </p>
         </div>
 

@@ -99,7 +99,7 @@ export default async function HomePage() {
                 textTransform: 'uppercase',
               }}
             >
-              MÁS GENIAL, EN CUALQUIER PARTE
+              CONECTIVIDAD SIN FRICCIÓN
             </div>
 
             {/* H1 */}
@@ -115,7 +115,7 @@ export default async function HomePage() {
                 maxWidth: 520,
               }}
             >
-              Tu eSIM lista antes de que abordes.
+              Conectado antes de aterrizar. En cualquier lugar.
             </h1>
 
             {/* Subcopy */}
@@ -130,7 +130,7 @@ export default async function HomePage() {
                 fontWeight: 400,
               }}
             >
-              Conéctate al instante en más de 200 destinos. La eSIM de confianza, ahora sin fronteras.
+              Para quien no se detiene por fronteras. Activa antes de despegar y sigue moviendo tu negocio, tu entrenamiento o tu vida — sin buscar wifi, sin depender de nadie.
             </p>
 
             {/* Destination search */}
@@ -149,7 +149,7 @@ export default async function HomePage() {
             >
               <input
                 name="destino"
-                placeholder="¿A dónde viajas?"
+                placeholder="¿Tu próximo destino?"
                 style={{
                   flex: 1,
                   padding: '12px 16px',
@@ -193,16 +193,15 @@ export default async function HomePage() {
               }}
             >
               <span style={{ fontSize: 13, color: '#6F7271', display: 'flex', alignItems: 'center', gap: 5 }}>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="#FFB100" stroke="#FFB100" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                4.8/5 valoración
-              </span>
-              <span style={{ fontSize: 13, color: '#6F7271', display: 'flex', alignItems: 'center', gap: 5 }}>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6F7271" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                Pago seguro
+                Cifrado de extremo a extremo
               </span>
               <span style={{ fontSize: 13, color: '#6F7271', display: 'flex', alignItems: 'center', gap: 5 }}>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6F7271" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                Activación instantánea
+                Activación en segundos
+              </span>
+              <span style={{ fontSize: 13, color: '#6F7271', display: 'flex', alignItems: 'center', gap: 5 }}>
+                🌱 -106g CO₂ por eSIM
               </span>
             </div>
           </div>
@@ -277,40 +276,6 @@ export default async function HomePage() {
         </div>
       </div>
 
-      {/* ── FRANJA EDITORIAL (CO₂) ────────────────────────────────────── */}
-      <div style={{ background: '#1B1F3B', marginTop: 'clamp(24px,3vw,40px)' }}>
-        <div
-          style={{
-            ...SECTION,
-            padding: 'clamp(32px,4vw,56px) clamp(20px,5vw,40px)',
-            textAlign: 'center',
-          }}
-        >
-          <h2
-            style={{
-              fontFamily: 'var(--font-bricolage)',
-              fontWeight: 700,
-              fontSize: 'clamp(22px,3.4vw,40px)',
-              letterSpacing: '-.025em',
-              color: '#fff',
-              margin: '0 0 10px',
-            }}
-          >
-            Conectarte también cuida el planeta
-          </h2>
-          <p
-            style={{
-              fontFamily: 'var(--font-sans)',
-              fontSize: 'clamp(13px,1.3vw,16px)',
-              color: 'rgba(255,255,255,.72)',
-              margin: 0,
-              fontWeight: 400,
-            }}
-          >
-            106g menos de CO₂ por cada eSIM. Sin plástico, sin envíos, sin residuo.
-          </p>
-        </div>
-      </div>
 
       {/* ── CÓMO FUNCIONA ─────────────────────────────────────────────── */}
       <div id="como" style={{ background: '#F4F4F4', scrollMarginTop: 74 }}>
@@ -325,17 +290,17 @@ export default async function HomePage() {
               margin: '0 0 4px',
             }}
           >
-            3 pasos y ya. ✦
+            Tres pasos. Cero fricción.
           </h2>
           <p style={{ fontSize: 'clamp(13.5px,1.4vw,16px)', color: '#6F7271', margin: '0 0 24px', fontWeight: 400 }}>
-            Del clic al avión, sin complicarte.
+            Diseñado para quien no tiene tiempo que perder.
           </p>
           <div
             style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14 }}
           >
             {[
               { n: '01', bg: '#FFB100', fg: '#1B1F3B', fgSub: 'rgba(27,31,59,.72)', title: 'Elige tu plan',  sub: 'Por país o región. Filtra por duración y datos hasta encontrar el plan que se ajuste a tu viaje.' },
-              { n: '02', bg: '#1B1F3B', fg: '#FFB100', fgSub: 'rgba(255,255,255,.65)', title: 'Paga seguro', sub: 'Cifrado de extremo a extremo. Paga con tu tarjeta de crédito o débito, sin vueltas ni letras chiquitas.' },
+              { n: '02', bg: '#1B1F3B', fg: '#FFB100', fgSub: 'rgba(255,255,255,.65)', title: 'Paga seguro', sub: 'Cifrado de extremo a extremo. Paga con tu tarjeta de crédito o débito.' },
               { n: '03', bg: '#E9004C', fg: '#fff', fgSub: 'rgba(255,255,255,.82)', title: 'Recibe tu QR',  sub: 'Llega a tu correo y llega a tu WhatsApp. Escanéalo, activa tu eSIM y listo. Conectado antes de aterrizar.' },
             ].map(({ n, bg, fg, fgSub, title, sub }) => (
               <div
@@ -386,10 +351,10 @@ export default async function HomePage() {
                   margin: 0,
                 }}
               >
-                Los más pedidos
+                Destinos favoritos
               </h2>
               <p style={{ fontSize: 'clamp(13.5px,1.4vw,16px)', color: '#6F7271', margin: '6px 0 0', fontWeight: 400 }}>
-                Elige destino. Conectividad garantizada.
+                Tu próxima ciudad, ya conectada.
               </p>
             </div>
             <Link
@@ -403,106 +368,42 @@ export default async function HomePage() {
         </div>
       </div>
 
-      {/* ── B2B ───────────────────────────────────────────────────────── */}
+      {/* ── IDENTIDAD ─────────────────────────────────────────────────── */}
       <div id="negocios" style={{ background: '#1B1F3B' }}>
-        <div
-          style={{
-            maxWidth: 1280,
-            margin: '0 auto',
-            padding: 'clamp(48px,6.5vw,80px) clamp(20px,5vw,40px)',
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 40,
-          }}
-        >
-          {/* Copy block */}
-          <div style={{ flex: '1 1 360px', minWidth: 280 }}>
-            <div
-              style={{
-                fontSize: 11,
-                color: '#FFB100',
-                letterSpacing: '0.1em',
-                fontWeight: 600,
-                fontFamily: 'var(--font-bricolage)',
-                marginBottom: 12,
-                textTransform: 'uppercase',
-              }}
-            >
-              PARA EMPRESAS
-            </div>
-            <h2
-              style={{
-                fontFamily: 'var(--font-bricolage)',
-                fontWeight: 600,
-                fontSize: 'clamp(22px,2.8vw,32px)',
-                color: '#fff',
-                lineHeight: 1.2,
-                margin: '0 0 12px',
-                maxWidth: 480,
-              }}
-            >
-              Conectividad para equipos que viajan.
-            </h2>
-            <p
-              style={{
-                fontFamily: 'var(--font-sans)',
-                fontSize: 'clamp(13px,1.3vw,15px)',
-                color: '#C8CAD8',
-                margin: '0 0 24px',
-                maxWidth: 440,
-                lineHeight: 1.6,
-                fontWeight: 400,
-              }}
-            >
-              Un panel, todas las eSIMs de tu empresa, una sola factura, soporte prioritario.
-            </p>
-            <Link
-              href="/ayuda"
-              style={{
-                display: 'inline-block',
-                background: '#fff',
-                color: '#1B1F3B',
-                fontSize: 14,
-                fontWeight: 600,
-                padding: '13px 26px',
-                borderRadius: 24,
-                textDecoration: 'none',
-                fontFamily: 'var(--font-bricolage)',
-              }}
-            >
-              Hablar con ventas
-            </Link>
+        <div style={{ maxWidth: 1280, margin: '0 auto', padding: 'clamp(48px,6.5vw,80px) clamp(20px,5vw,40px)' }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.14em', textTransform: 'uppercase', color: 'rgba(255,177,0,.9)', marginBottom: 12 }}>
+            PARA QUIEN NO SE DETIENE
           </div>
-
-          {/* Stat cards */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, flexShrink: 0 }}>
+          <h2 style={{ fontFamily: 'var(--font-bricolage)', fontWeight: 700, fontSize: 'clamp(24px,3.4vw,40px)', letterSpacing: '-.025em', color: '#fff', margin: '0 0 32px' }}>
+            No importa dónde trabajes hoy.
+          </h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 14 }}>
             {[
-              { stat: '1 factura', label: 'para todo el equipo' },
-              { stat: '24/7',      label: 'soporte prioritario'  },
-            ].map(({ stat, label }) => (
-              <div
-                key={stat}
-                style={{
-                  background: '#262b4a',
-                  borderRadius: 16,
-                  padding: 22,
-                  textAlign: 'center',
-                  minWidth: 130,
-                }}
-              >
-                <div
-                  style={{
-                    fontFamily: 'var(--font-bricolage)',
-                    fontSize: 22,
-                    fontWeight: 700,
-                    color: '#fff',
-                  }}
-                >
-                  {stat}
-                </div>
-                <div style={{ fontSize: 12, color: '#9EA1B5', marginTop: 4 }}>{label}</div>
+              {
+                icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB100" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>,
+                title: 'El nómada',
+                copy: 'Bali hoy, CDMX el mes que viene. Tu oficina siempre está conectada.',
+              },
+              {
+                icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB100" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>,
+                title: 'El ejecutivo',
+                copy: 'Aterrizas, conectas, cierras el deal. Sin depender de wifi de hotel.',
+              },
+              {
+                icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB100" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>,
+                title: 'El deportista',
+                copy: 'Maratón en Berlín, carrera en Tokio. Tu conexión te sigue el paso.',
+              },
+              {
+                icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB100" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>,
+                title: 'El emprendedor',
+                copy: 'Tu negocio no toma vacaciones. Tampoco tu señal.',
+              },
+            ].map(({ icon, title, copy }) => (
+              <div key={title} style={{ background: '#262b4a', borderRadius: 20, padding: 'clamp(18px,2vw,26px)' }}>
+                {icon}
+                <div style={{ fontFamily: 'var(--font-bricolage)', fontSize: 'clamp(15px,1.4vw,17px)', fontWeight: 700, color: '#fff', margin: '12px 0 6px' }}>{title}</div>
+                <div style={{ fontSize: 13, color: '#9EA1B5', lineHeight: 1.5 }}>{copy}</div>
               </div>
             ))}
           </div>
@@ -523,7 +424,7 @@ export default async function HomePage() {
               maxWidth: 620,
             }}
           >
-            Dile adiós al roaming 🙄
+            El roaming, como lo conocías, ya no existe.
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 16 }}>
 
@@ -737,8 +638,8 @@ export default async function HomePage() {
                 margin: 0,
               }}
             >
-              Empaca. Nosotros te{' '}
-              <span style={{ color: '#FFB100' }}>conectamos.</span>
+              Empaca. Nosotros nos encargamos{' '}
+              <span style={{ color: '#FFB100' }}>de la señal.</span>
             </h2>
             <p style={{ fontSize: 'clamp(14px,1.5vw,16px)', color: 'rgba(255,255,255,.72)', margin: '16px 0 0', fontWeight: 400 }}>
               Activa tu eSIM antes de despegar y aterriza en línea.
