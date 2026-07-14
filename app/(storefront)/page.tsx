@@ -192,9 +192,18 @@ export default async function HomePage() {
                 paddingBottom: 'clamp(32px,4vw,52px)',
               }}
             >
-              <span style={{ fontSize: 13, color: '#6F7271' }}>⭐ 4.8/5 valoración</span>
-              <span style={{ fontSize: 13, color: '#6F7271' }}>🔒 Pago seguro</span>
-              <span style={{ fontSize: 13, color: '#6F7271' }}>⚡ Activación instantánea</span>
+              <span style={{ fontSize: 13, color: '#6F7271', display: 'flex', alignItems: 'center', gap: 5 }}>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#FFB100" stroke="#FFB100" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                4.8/5 valoración
+              </span>
+              <span style={{ fontSize: 13, color: '#6F7271', display: 'flex', alignItems: 'center', gap: 5 }}>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6F7271" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                Pago seguro
+              </span>
+              <span style={{ fontSize: 13, color: '#6F7271', display: 'flex', alignItems: 'center', gap: 5 }}>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6F7271" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                Activación instantánea
+              </span>
             </div>
           </div>
 

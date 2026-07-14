@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,11 +14,15 @@ import { useAuth } from '@/hooks/use-auth'
 import { Logo } from '@/components/layout/logo'
 
 const NAV_LINKS = [
-  { href: '/planes',    label: 'Destinos' },
   { href: '/planes',    label: 'Planes' },
   { href: '/#negocios', label: 'Negocios' },
   { href: '/referidos', label: 'Afiliados' },
-  { href: '/ayuda',     label: 'Ayuda' },
+]
+
+const MAS_LINKS = [
+  { href: '/#como',         label: '¿Cómo funciona?' },
+  { href: '/que-es-esim',   label: '¿Qué es una eSIM?' },
+  { href: '/ayuda',         label: 'Ayuda' },
 ]
 
 export function Navbar() {
@@ -26,8 +30,21 @@ export function Navbar() {
   const { items, open } = useCart()
   const { user, signOut } = useAuth()
   const [mounted, setMounted] = useState(false)
+  const [moreOpen, setMoreOpen] = useState(false)
+  const moreRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => setMounted(true), [])
+
+  useEffect(() => {
+    if (!moreOpen) return
+    function onClickOutside(e: MouseEvent) {
+      if (moreRef.current && !moreRef.current.contains(e.target as Node)) {
+        setMoreOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', onClickOutside)
+    return () => document.removeEventListener('mousedown', onClickOutside)
+  }, [moreOpen])
 
   const cartCount = items.reduce((s, i) => s + i.quantity, 0)
 
@@ -53,7 +70,8 @@ export function Navbar() {
         [data-nav-link]:hover{opacity:1!important}
         [data-btn-cart]:hover{background:rgba(27,31,59,.06)!important}
         [data-btn-user]:hover{background:rgba(27,31,59,.06)!important}
-        [data-cta]:hover{filter:brightness(1.08)}
+        [data-more-link]:hover{background:#F4F4F4!important}
+        [data-auth-link]:hover{opacity:1!important}
       `}</style>
 
       <div
@@ -100,31 +118,88 @@ export function Navbar() {
               {label}
             </Link>
           ))}
+
+          {/* "Más" dropdown */}
+          <div ref={moreRef} style={{ position: 'relative' }}>
+            <button
+              onClick={() => setMoreOpen(v => !v)}
+              style={{
+                fontFamily: 'var(--font-sans)',
+                fontSize: 14,
+                fontWeight: 500,
+                color: '#1B1F3B',
+                background: 'none',
+                border: 'none',
+                cursor: 'pointer',
+                opacity: moreOpen ? 1 : 0.75,
+                whiteSpace: 'nowrap',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 4,
+                padding: 0,
+                transition: 'opacity .15s',
+              }}
+            >
+              Más
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                style={{ transition: 'transform .15s', transform: moreOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
+                aria-hidden="true"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+
+            {moreOpen && (
+              <div
+                style={{
+                  position: 'absolute',
+                  top: 'calc(100% + 10px)',
+                  left: '50%',
+                  transform: 'translateX(-50%)',
+                  background: '#fff',
+                  border: '1.5px solid #E0E0E0',
+                  borderRadius: 14,
+                  boxShadow: '0 8px 24px rgba(27,31,59,.10)',
+                  padding: '6px 0',
+                  minWidth: 200,
+                  zIndex: 100,
+                }}
+              >
+                {MAS_LINKS.map(({ href, label }) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    data-more-link
+                    onClick={() => setMoreOpen(false)}
+                    style={{
+                      display: 'block',
+                      padding: '10px 18px',
+                      fontFamily: 'var(--font-sans)',
+                      fontSize: 14,
+                      fontWeight: 500,
+                      color: '#1B1F3B',
+                      textDecoration: 'none',
+                      transition: 'background .1s',
+                    }}
+                  >
+                    {label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
         </nav>
 
         {/* Right side */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginLeft: 'auto' }}>
-
-          {/* CTA */}
-          <Link
-            href="/planes"
-            data-cta
-            style={{
-              background: '#E9004C',
-              color: '#fff',
-              fontFamily: 'var(--font-bricolage)',
-              fontSize: 14,
-              fontWeight: 600,
-              padding: '12px 24px',
-              borderRadius: 24,
-              textDecoration: 'none',
-              whiteSpace: 'nowrap',
-              flexShrink: 0,
-              transition: 'filter .15s',
-            }}
-          >
-            Comprar eSIM
-          </Link>
 
           {/* Cart */}
           <button
@@ -224,28 +299,41 @@ export function Navbar() {
             </DropdownMenu>
           ) : (
             mounted && (
-              <Link
-                href="/login"
-                aria-label="Iniciar sesión"
-                data-btn-user
-                style={{
-                  width: 36,
-                  height: 36,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#1B1F3B',
-                  textDecoration: 'none',
-                  flexShrink: 0,
-                  borderRadius: 8,
-                  transition: 'background .15s',
-                }}
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                  <circle cx="12" cy="7" r="4"/>
-                </svg>
-              </Link>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 2, marginLeft: 4 }}>
+                <Link
+                  href="/signup"
+                  data-auth-link
+                  style={{
+                    fontFamily: 'var(--font-sans)',
+                    fontSize: 13.5,
+                    fontWeight: 600,
+                    color: '#1B1F3B',
+                    textDecoration: 'none',
+                    opacity: 0.75,
+                    whiteSpace: 'nowrap',
+                    transition: 'opacity .15s',
+                  }}
+                >
+                  Regístrate
+                </Link>
+                <span style={{ color: '#D0D0D0', fontSize: 13, margin: '0 4px', userSelect: 'none' }}>|</span>
+                <Link
+                  href="/login"
+                  data-auth-link
+                  style={{
+                    fontFamily: 'var(--font-sans)',
+                    fontSize: 13.5,
+                    fontWeight: 600,
+                    color: '#1B1F3B',
+                    textDecoration: 'none',
+                    opacity: 0.75,
+                    whiteSpace: 'nowrap',
+                    transition: 'opacity .15s',
+                  }}
+                >
+                  Iniciar sesión
+                </Link>
+              </div>
             )
           )}
         </div>
