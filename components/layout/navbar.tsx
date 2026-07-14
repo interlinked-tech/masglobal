@@ -17,6 +17,7 @@ const NAV_LINKS = [
   { href: '/planes',    label: 'Destinos' },
   { href: '/planes',    label: 'Planes' },
   { href: '/#negocios', label: 'Negocios' },
+  { href: '/referidos', label: 'Afiliados' },
   { href: '/ayuda',     label: 'Ayuda' },
 ]
 

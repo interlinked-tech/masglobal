@@ -188,41 +188,6 @@ export default async function PartnerPage() {
               </p>
             </div>
 
-            {/* Raíz impact strip — 5% of sales = 50% of total commission */}
-            <div style={{
-              background: '#FFB100', borderRadius: 18,
-              padding: 'clamp(14px,2vw,20px) clamp(16px,2.5vw,24px)',
-              marginBottom: 28,
-              display: 'flex', flexWrap: 'wrap', alignItems: 'center',
-              justifyContent: 'space-between', gap: 14,
-            }}>
-              <div>
-                <div style={{
-                  fontFamily: 'var(--font-mono)', fontSize: 9.5, letterSpacing: '.1em',
-                  textTransform: 'uppercase', color: '#E9004C', marginBottom: 6,
-                }}>
-                  Tu impacto
-                </div>
-                <p style={{ margin: 0, fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 600, color: '#1B1F3B', lineHeight: 1.5 }}>
-                  Generaste{' '}
-                  <strong style={{ fontFamily: 'var(--font-bricolage)', fontSize: 18, fontWeight: 800 }}>
-                    ${(balance.pending + balance.paid).toFixed(2)}
-                  </strong>
-                  {' '}en comisiones, y{' '}
-                  <strong style={{ fontFamily: 'var(--font-bricolage)', fontSize: 18, fontWeight: 800, color: '#E9004C' }}>
-                    ${((balance.pending + balance.paid) * 0.5).toFixed(2)}
-                  </strong>
-                  {' '}para comunidades reales
-                </p>
-              </div>
-              <div style={{
-                fontFamily: 'var(--font-mono)', fontSize: 9.5, letterSpacing: '.05em',
-                textTransform: 'uppercase', color: '#E9004C', fontWeight: 700,
-                flexShrink: 0,
-              }}>
-                {/* TODO: programa social masGlobal */}
-              </div>
-            </div>
           </>
         )}
 
