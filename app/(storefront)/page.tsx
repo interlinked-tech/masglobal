@@ -22,7 +22,7 @@ const REGIONAL_CODES = ['Europe', 'Asia', 'Africa', 'Oceania', 'Caribbean Island
 
 function flagEmoji(code: string): string {
   return [...code.toUpperCase()].map(c =>
-    String.fromCodePoint(0x1F1E0 + c.charCodeAt(0) - 0x41)
+    String.fromCodePoint(0x1F1E6 + c.charCodeAt(0) - 0x41)
   ).join('')
 }
 
