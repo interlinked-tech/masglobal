@@ -20,7 +20,7 @@ const NAV_LINKS = [
 ]
 
 const MAS_LINKS = [
-  { href: '/#como',         label: '¿Cómo funciona?' },
+  { href: '/como-funciona',  label: '¿Cómo funciona?' },
   { href: '/que-es-esim',   label: '¿Qué es una eSIM?' },
   { href: '/ayuda',         label: 'Ayuda' },
 ]
