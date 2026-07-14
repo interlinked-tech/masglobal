@@ -209,8 +209,8 @@ export default async function HomePage() {
               }}
             >
               <Image
-                src="/images/andreea-pop-V32AcJFktGQ-unsplash.jpg"
-                alt="Viajera sonriendo con teléfono en mano en una ciudad soleada"
+                src="/images/jeshoots-com-mSESwdMZr-A-unsplash.jpg"
+                alt="Viajero revisando su teléfono listo para el siguiente destino"
                 fill
                 style={{ objectFit: 'cover', objectPosition: 'center 20%' }}
                 sizes="(max-width:768px) 100vw, 50vw"
