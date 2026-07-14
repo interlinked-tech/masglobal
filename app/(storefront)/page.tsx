@@ -4,7 +4,6 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { createClient } from '@/lib/supabase/server'
 import { LandingPlanes } from '@/components/landing/landing-planes'
-import { LandingFaq } from '@/components/landing/landing-faq'
 import type { EsimPackage } from '@/types'
 
 // ── Shared layout helpers ──────────────────────────────────────────────────
@@ -537,32 +536,8 @@ export default async function HomePage() {
         </div>
       </div>
 
-      {/* ── FAQ ───────────────────────────────────────────────────────── */}
-      <div style={{ background: '#F4F4F4' }}>
-        <div
-          style={{
-            maxWidth: 900,
-            margin: '0 auto',
-            padding: '0 clamp(20px,5vw,40px) clamp(40px,6vw,80px)',
-          }}
-        >
-          <h2
-            style={{
-              fontFamily: 'var(--font-bricolage)',
-              fontWeight: 700,
-              fontSize: 'clamp(24px,3.4vw,40px)',
-              letterSpacing: '-.02em',
-              color: '#1B1F3B',
-              margin: '0 0 22px',
-            }}
-          >
-            Dudas rápidas
-          </h2>
-          <LandingFaq />
-        </div>
-      </div>
 
-      {/* ── FINAL CTA ─────────────────────────────────────────────────── */}
+{/* ── FINAL CTA ─────────────────────────────────────────────────── */}
       <div style={{ background: '#1B1F3B' }}>
         <div
           style={{
