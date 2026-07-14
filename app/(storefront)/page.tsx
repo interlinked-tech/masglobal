@@ -409,82 +409,83 @@ export default async function HomePage() {
         </div>
       </div>
 
-      {/* ── ¿POR QUÉ masGlobal? ──────────────────────────────────────── */}
+      {/* ── COMPARATIVA ROAMING ───────────────────────────────────────── */}
       <div style={{ background: '#F4F4F4' }}>
         <div style={{ ...SECTION, paddingBottom: 0 }}>
-          <h2
-            style={{
-              fontFamily: 'var(--font-bricolage)',
-              fontWeight: 700,
-              fontSize: 'clamp(24px,3.4vw,40px)',
-              letterSpacing: '-.02em',
-              color: '#1B1F3B',
-              margin: '0 0 22px',
-              maxWidth: 620,
-            }}
-          >
-            El roaming, como lo conocías, ya no existe.
-          </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 16 }}>
 
-            {/* Roaming card */}
+          {/* Stat hero */}
+          <div style={{ marginBottom: 32, display: 'flex', alignItems: 'flex-end', gap: 16, flexWrap: 'wrap' }}>
+            <div
+              style={{
+                fontFamily: 'var(--font-bricolage)',
+                fontWeight: 800,
+                fontSize: 'clamp(56px,8vw,96px)',
+                lineHeight: 1,
+                letterSpacing: '-.04em',
+                color: '#E9004C',
+              }}
+            >
+              60s
+            </div>
+            <div style={{ paddingBottom: 'clamp(6px,1vw,12px)' }}>
+              <div style={{ fontFamily: 'var(--font-bricolage)', fontWeight: 700, fontSize: 'clamp(16px,1.8vw,22px)', color: '#1B1F3B', letterSpacing: '-.01em', lineHeight: 1.2 }}>
+                Lo que tardas en estar conectado.
+              </div>
+              <div style={{ fontSize: 14, color: '#6F7271', marginTop: 4 }}>En cualquier país.</div>
+            </div>
+          </div>
+
+          {/* Two columns */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 14 }}>
+
+            {/* Roaming tradicional */}
             <div
               style={{
                 background: '#fff',
                 border: '1.5px solid #E0E0E0',
                 borderRadius: 20,
-                padding: 'clamp(18px,2vw,26px)',
+                padding: 'clamp(18px,2vw,24px)',
               }}
             >
-              <div
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: 11,
-                  letterSpacing: '.06em',
-                  textTransform: 'uppercase',
-                  color: '#6F7271',
-                  marginBottom: 14,
-                }}
-              >
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.06em', textTransform: 'uppercase', color: '#9AA0A3', marginBottom: 16 }}>
                 Roaming tradicional
               </div>
-              <p style={{ fontSize: 14, color: '#6F7271', lineHeight: 1.65, margin: 0 }}>
-                Aterrizas en Dubái y tu operador te manda una alerta de bienvenida... y una factura sorpresa tres semanas después. Llamas a servicio al cliente, esperas en línea, activas un paquete que no entiendes. Para cuando resolviste todo, ya volviste a casa.
-              </p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                {['Factura sorpresa al volver', 'Llamadas eternas al operador', 'Activación que tarda horas'].map(t => (
+                  <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <span style={{ width: 18, height: 18, flex: 'none', borderRadius: '50%', background: '#F0F0F0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <svg width="8" height="8" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 2l6 6M8 2L2 8" stroke="#9AA0A3" strokeWidth="1.8" strokeLinecap="round"/></svg>
+                    </span>
+                    <span style={{ fontSize: 14, color: '#9AA0A3', textDecoration: 'line-through', textDecorationColor: '#C8CACC' }}>{t}</span>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            {/* masGlobal card */}
+            {/* Con másGlobal */}
             <div
               style={{
                 background: '#1B1F3B',
                 borderRadius: 20,
-                padding: 'clamp(18px,2vw,26px)',
+                padding: 'clamp(18px,2vw,24px)',
                 position: 'relative',
                 overflow: 'hidden',
               }}
             >
-              <div
-                style={{
-                  position: 'absolute', right: -24, top: -24,
-                  width: 120, height: 120, borderRadius: '50%',
-                  background: 'rgba(255,177,0,.12)',
-                }}
-              />
-              <div
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: 11,
-                  letterSpacing: '.06em',
-                  textTransform: 'uppercase',
-                  color: '#FFB100',
-                  marginBottom: 14,
-                }}
-              >
-                Con masGlobal
+              <div style={{ position: 'absolute', right: -20, top: -20, width: 100, height: 100, borderRadius: '50%', background: 'rgba(255,177,0,.12)' }} />
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.06em', textTransform: 'uppercase', color: '#FFB100', marginBottom: 16 }}>
+                Con másGlobal
               </div>
-              <p style={{ fontSize: 14, color: 'rgba(255,255,255,.85)', lineHeight: 1.65, margin: 0, position: 'relative' }}>
-                Aterrizas en Dubái. Tu teléfono ya está conectado, lo activaste desde el aeropuerto de salida. Un precio decidido antes de viajar. Cero llamadas, cero sorpresas.
-              </p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 12, position: 'relative' }}>
+                {['Precio fijo, sin sorpresas', 'QR en 60 segundos', 'Conectado antes de aterrizar'].map(t => (
+                  <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <span style={{ width: 18, height: 18, flex: 'none', borderRadius: '50%', background: '#E9004C', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 5l2.5 2.5L8 2.5" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                    </span>
+                    <span style={{ fontSize: 14, fontWeight: 700, color: '#fff' }}>{t}</span>
+                  </div>
+                ))}
+              </div>
             </div>
 
           </div>
