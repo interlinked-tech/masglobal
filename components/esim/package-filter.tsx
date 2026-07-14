@@ -135,7 +135,9 @@ export function PackageFilter({
   const [planType,      setPlanType     ] = useState<'unlimited' | 'data'>(initialPlanType)
   const [duration,      setDuration     ] = useState('any')
   const [dataSize,      setDataSize     ] = useState('any')
-  const [search,        setSearch       ] = useState('')
+  const [search,        setSearch       ] = useState<string>(() =>
+    initialDestino && !/^[A-Z]{2}$/i.test(initialDestino) ? initialDestino : ''
+  )
   const [searchFocused, setSearchFocused] = useState(false)
 
   // Full dataset from API (no text-search filter — that's done client-side via Fuse)
@@ -240,9 +242,11 @@ export function PackageFilter({
   useEffect(() => {
     if (!initialDestino || autoExpanded.current || allDests.length === 0) return
     const upper = initialDestino.toUpperCase()
+    const norm  = normalize(initialDestino)
     const match = allDests.find(d =>
       (d.countries.length === 1 && d.countries[0].toUpperCase() === upper) ||
-      (d.geography === 'regional' && d.region.toUpperCase() === upper)
+      (d.geography === 'regional' && d.region.toUpperCase() === upper) ||
+      normalize(destLabel(d)) === norm
     )
     if (!match) return
     autoExpanded.current = true

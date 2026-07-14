@@ -107,11 +107,16 @@ export default async function PlanesPage({
   allDests.sort((a, b) => ssrLabel(a).localeCompare(ssrLabel(b), 'es'))
 
   // If deep-linking to a specific destination, guarantee it lands in the first page.
-  // Supports country codes (MX, US…) and region names (Europe, North America…).
+  // Supports country codes (MX, US…), region names (Europe, North America…),
+  // and Spanish country/region names (Venezuela, Francia, Sudeste Asiático…).
+  function normQ(s: string) {
+    return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
+  }
   function matchesDestino(d: typeof allDests[number], q: string) {
     const upper = q.toUpperCase()
-    return d.countries.some(c => c.toUpperCase() === upper) ||
-           (d.geography === 'regional' && d.region.toUpperCase() === upper)
+    if (d.countries.some(c => c.toUpperCase() === upper)) return true
+    if (d.geography === 'regional' && d.region.toUpperCase() === upper) return true
+    return normQ(ssrLabel(d)) === normQ(q)
   }
 
   if (destino) {
