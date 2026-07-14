@@ -411,7 +411,7 @@ export default async function HomePage() {
 
       {/* ── COMPARATIVA ROAMING ───────────────────────────────────────── */}
       <div style={{ background: '#F4F4F4' }}>
-        <div style={{ ...SECTION, paddingBottom: 0 }}>
+        <div style={{ ...SECTION }}>
 
           {/* Stat hero */}
           <div style={{ marginBottom: 32, display: 'flex', alignItems: 'flex-end', gap: 16, flexWrap: 'wrap' }}>
@@ -493,8 +493,11 @@ export default async function HomePage() {
       </div>
 
       {/* ── TESTIMONIALS ──────────────────────────────────────────────── */}
-      <div style={{ background: '#F4F4F4' }}>
-        <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 clamp(20px,5vw,40px) clamp(40px,6vw,80px)' }}>
+      <div style={{ background: '#fff' }}>
+        <div style={{ ...SECTION }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.14em', textTransform: 'uppercase', color: '#6F7271', marginBottom: 20 }}>
+            Lo que dicen nuestros viajeros
+          </div>
           <style>{`@media(max-width:640px){[data-testimonials]{grid-template-columns:1fr!important}}`}</style>
           <div
             data-testimonials
