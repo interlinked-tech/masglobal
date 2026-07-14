@@ -130,7 +130,7 @@ export default async function HomePage() {
                 fontWeight: 400,
               }}
             >
-              Para quien no se detiene por fronteras. Activa antes de despegar y sigue moviendo tu negocio, tu entrenamiento o tu vida — sin buscar wifi, sin depender de nadie.
+              Para quien no se detiene por fronteras. Activa antes de despegar y sigue moviendo tu negocio, tu entrenamiento o tu vida, sin buscar wifi, sin depender de nadie.
             </p>
 
             {/* Destination search */}
@@ -449,21 +449,9 @@ export default async function HomePage() {
               >
                 Roaming tradicional
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
-                {['Cobros sorpresa al volver', 'Activar líneas, llamar al operador', 'Sin control ni transparencia'].map(t => (
-                  <div key={t} style={{ display: 'flex', gap: 10, alignItems: 'center', fontSize: 14, color: '#6F7271' }}>
-                    <span
-                      style={{
-                        width: 20, height: 20, flex: 'none',
-                        borderRadius: '50%', background: '#F0F0F0', color: '#9AA0A3',
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        fontSize: 12, fontWeight: 800,
-                      }}
-                    >✕</span>
-                    {t}
-                  </div>
-                ))}
-              </div>
+              <p style={{ fontSize: 14, color: '#6F7271', lineHeight: 1.65, margin: 0 }}>
+                Aterrizas en Dubái y tu operador te manda una alerta de bienvenida... y una factura sorpresa tres semanas después. Llamas a servicio al cliente, esperas en línea, activas un paquete que no entiendes. Para cuando resolviste todo, ya volviste a casa.
+              </p>
             </div>
 
             {/* masGlobal card */}
@@ -495,94 +483,56 @@ export default async function HomePage() {
               >
                 Con masGlobal
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 11, position: 'relative' }}>
-                {['Precio fijo, sin sorpresas', 'Activas con un QR en 60s', 'Conectividad garantizada al instante'].map(t => (
-                  <div key={t} style={{ display: 'flex', gap: 10, alignItems: 'center', fontSize: 14, color: '#fff', fontWeight: 600 }}>
-                    <span
-                      style={{
-                        width: 20, height: 20, flex: 'none',
-                        borderRadius: '50%', background: '#FFB100', color: '#1B1F3B',
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        fontSize: 12, fontWeight: 800,
-                      }}
-                    >✓</span>
-                    {t}
-                  </div>
-                ))}
-              </div>
+              <p style={{ fontSize: 14, color: 'rgba(255,255,255,.85)', lineHeight: 1.65, margin: 0, position: 'relative' }}>
+                Aterrizas en Dubái. Tu teléfono ya está conectado, lo activaste desde el aeropuerto de salida. Un precio decidido antes de viajar. Cero llamadas, cero sorpresas.
+              </p>
             </div>
 
           </div>
         </div>
       </div>
 
-      {/* ── TESTIMONIAL ───────────────────────────────────────────────── */}
+      {/* ── TESTIMONIALS ──────────────────────────────────────────────── */}
       <div style={{ background: '#F4F4F4' }}>
-        <div
-          style={{
-            maxWidth: 760,
-            margin: '0 auto',
-            padding: '0 clamp(20px,5vw,40px) clamp(40px,6vw,80px)',
-          }}
-        >
+        <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 clamp(20px,5vw,40px) clamp(40px,6vw,80px)' }}>
+          <style>{`@media(max-width:640px){[data-testimonials]{grid-template-columns:1fr!important}}`}</style>
           <div
-            style={{
-              background: '#fff',
-              border: '1.5px solid #E0E0E0',
-              borderRadius: 24,
-              padding: 'clamp(22px,3vw,40px)',
-            }}
+            data-testimonials
+            style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}
           >
-            <div
-              style={{
-                fontFamily: 'var(--font-bricolage)',
-                fontSize: 54,
-                lineHeight: 0.5,
-                color: '#E9004C',
-                height: 26,
-              }}
-            >
-              "
-            </div>
-            <p
-              style={{
-                fontSize: 'clamp(17px,2.2vw,24px)',
-                lineHeight: 1.4,
-                color: '#1B1F3B',
-                fontWeight: 600,
-                margin: '10px 0 20px',
-                letterSpacing: '-.01em',
-              }}
-            >
-              Aterricé en Lisboa con internet antes de salir del avión. La activación fue tan rápida que ni lo sentí.
-            </p>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              {/* Avatar placeholder */}
+            {[
+              { quote: 'En Barcelona firmé contratos y también encontré tiempo para perderme por el Gótico. Nunca me preocupé por la señal.', name: 'Odlanyer Centeno', route: 'CDMX → España, Barcelona', flag: '🇪🇸', avatarBg: '#1B1F3B' },
+              { quote: 'Entre reuniones en Londres no tuve un minuto de wifi público. Con másGlobal ni lo necesité.', name: 'Miguel Gallardo', route: 'CDMX → Inglaterra, Londres', flag: '🇬🇧', avatarBg: '#252a4d' },
+              { quote: 'Lima se mueve rápido y yo también. Llegué conectado desde el aeropuerto y no perdí ninguna llamada importante.', name: 'Miguel Olvera', route: 'CDMX → Perú, Lima', flag: '🇵🇪', avatarBg: '#1B1F3B' },
+              { quote: 'Roma se recorre mejor con datos ilimitados. La activé y me olvidé del tema.', name: 'Rona Demey', route: 'CDMX → Italia, Roma', flag: '🇮🇹', avatarBg: '#252a4d' },
+            ].map(({ quote, name, route, flag, avatarBg }) => (
               <div
+                key={name}
                 style={{
-                  width: 46,
-                  height: 46,
-                  borderRadius: '50%',
-                  flex: 'none',
-                  background: '#1B1F3B',
-                  overflow: 'hidden',
-                  position: 'relative',
+                  background: '#fff',
+                  border: '1.5px solid #E0E0E0',
+                  borderRadius: 22,
+                  padding: 'clamp(20px,2.5vw,28px)',
+                  display: 'flex',
+                  flexDirection: 'column',
                 }}
               >
-                <div
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    backgroundImage: 'repeating-linear-gradient(135deg, rgba(255,255,255,.10) 0 2px, transparent 2px 11px)',
-                  }}
-                />
+                <div style={{ fontFamily: 'var(--font-bricolage)', fontSize: 48, lineHeight: 0.5, color: '#E9004C', height: 24 }}>"</div>
+                <p style={{ fontSize: 'clamp(14px,1.3vw,16px)', lineHeight: 1.5, color: '#1B1F3B', fontWeight: 600, margin: '14px 0 20px', letterSpacing: '-.01em', flex: 1 }}>
+                  {quote}
+                </p>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <div style={{ width: 38, height: 38, borderRadius: '50%', flex: 'none', background: avatarBg, overflow: 'hidden', position: 'relative' }}>
+                    <div style={{ position: 'absolute', inset: 0, backgroundImage: 'repeating-linear-gradient(135deg, rgba(255,255,255,.10) 0 2px, transparent 2px 11px)' }} />
+                  </div>
+                  <div>
+                    <div style={{ fontSize: 13.5, fontWeight: 700, color: '#1B1F3B' }}>{name}</div>
+                    <div style={{ fontSize: 11.5, color: '#6F7271' }}>{route} {flag}</div>
+                  </div>
+                  <span style={{ marginLeft: 'auto', fontSize: 12, color: '#E9004C', letterSpacing: 1, flexShrink: 0 }}>★★★★★</span>
+                </div>
               </div>
-              <div>
-                <div style={{ fontSize: 14.5, fontWeight: 700, color: '#1B1F3B' }}>Valeria M.</div>
-                <div style={{ fontSize: 12, color: '#6F7271' }}>CDMX → Portugal 🇵🇹</div>
-              </div>
-              <span style={{ marginLeft: 'auto', fontSize: 14, color: '#E9004C', letterSpacing: 1 }}>★★★★★</span>
-            </div>
+            ))}
           </div>
         </div>
       </div>

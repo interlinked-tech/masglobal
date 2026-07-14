@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: '¿Cómo funciona? — masGlobal',
+  title: '¿Cómo funciona? | masGlobal',
   description: 'Elige tu plan, paga seguro y recibe tu QR. En 3 pasos estás conectado en cualquier parte del mundo.',
 }
 
