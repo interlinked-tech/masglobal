@@ -60,14 +60,13 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
   console.log('[stripe/webhook] metadata:', JSON.stringify(session.metadata))
   console.log('[stripe/webhook] stripePhone:', stripePhone, '| whatsapp_optin raw:', session.metadata?.whatsapp_optin)
 
-  // Mark paid (and persist guest email + phone if present)
+  // Mark paid and persist guest email if present (guest_phone column does not exist in schema)
   await supabase
     .from('orders')
     .update({
       status: 'paid',
       stripe_payment_intent_id: session.payment_intent as string,
       ...(stripeEmail ? { guest_email: stripeEmail } : {}),
-      ...(stripePhone ? { guest_phone: stripePhone } : {}),
     })
     .eq('id', orderId)
 
@@ -81,9 +80,9 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
 
   // Provision eSIMs — resolve package info per item so each WhatsApp message
   // carries the correct planName/destination/validityDays for that specific eSIM
-  type ItemResult = { planName: string; destination: string; validityDays: number | null; esims: Esim[] }
+  type ItemResult = { planName: string; destination: string; validityDays: number | null; esims: Esim[]; price: number }
   const itemResults: ItemResult[] = []
-  const allEsims: Esim[] = []   // flat list kept for the consolidated delivery email
+  const allEsims: Esim[] = []   // flat list used to guard whether delivery email should fire
   let failedItems = 0
   const fulfillmentErrors: Array<{ item_id: string; error: string }> = []
 
@@ -117,7 +116,7 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
     try {
       const esims = await fulfillOrderItem(item)
       allEsims.push(...esims)
-      itemResults.push({ planName: rawName, destination: dest, validityDays: pkg?.validity_days ?? null, esims })
+      itemResults.push({ planName: rawName, destination: dest, validityDays: pkg?.validity_days ?? null, esims, price: item.unit_price_usd })
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err)
       console.error(`Failed to fulfill order item ${item.id}:`, msg)
@@ -136,10 +135,7 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
     })
     .eq('id', orderId)
 
-  // Use first item for order-level email (single consolidated email regardless of item count)
-  const firstName  = session.customer_details?.name?.split(' ')[0] ?? 'viajero'
-  const planName   = itemResults[0]?.planName   ?? 'tu destino'
-  const destination = itemResults[0]?.destination ?? 'tu destino'
+  const firstName = session.customer_details?.name?.split(' ')[0] ?? 'viajero'
 
   // Fetch order + user for notifications
   const { data: order } = await supabase
@@ -153,13 +149,16 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
   if (recipientEmail) {
     const recipient = (order?.users as { email: string } | null) ?? { email: recipientEmail }
     try {
-      await sendOrderConfirmation(recipient as Parameters<typeof sendOrderConfirmation>[0], order!, firstName, planName, destination)
+      await sendOrderConfirmation(
+        recipient as Parameters<typeof sendOrderConfirmation>[0],
+        order!,
+        firstName,
+        itemResults.map(r => ({ planName: r.planName, destination: r.destination, price: r.price })),
+      )
       if (allEsims.length > 0) {
         await sendEsimDelivery(
           recipient as Parameters<typeof sendEsimDelivery>[0],
-          allEsims,
-          planName,
-          destination,
+          itemResults.filter(r => r.esims.length > 0).map(r => ({ planName: r.planName, destination: r.destination, esims: r.esims })),
           firstName,
         )
       }

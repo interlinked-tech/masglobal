@@ -10,14 +10,31 @@ export async function sendOrderConfirmation(
   user: User,
   order: Order,
   firstName: string,
-  planName: string,
-  destination: string,
+  itemResults: Array<{ planName: string; destination: string; price: number }>,
 ): Promise<void> {
   const numeroPedido = order.id.slice(0, 8).toUpperCase()
   const total = `$${order.total_usd.toFixed(2)} USD`
   const fecha = new Date(order.created_at).toLocaleDateString('es-MX', {
     day: 'numeric', month: 'long', year: 'numeric',
   })
+
+  const itemRows = itemResults.map(item => `
+    <tr>
+      <td style="padding:10px 0; border-bottom:1px solid #e4dac6;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+          <tr>
+            <td style="vertical-align:top;">
+              <p style="font-family:'Inter', Arial, sans-serif; font-size:15px; color:#1B1F3B; font-weight:700; margin:0;">${item.planName}</p>
+              <p style="font-family:'Inter', Arial, sans-serif; font-size:13px; color:#6F7271; margin:3px 0 0 0;">${item.destination}</p>
+            </td>
+            <td style="vertical-align:top; text-align:right; white-space:nowrap; padding-left:16px;">
+              <p style="font-family:'Inter', Arial, sans-serif; font-size:15px; color:#1B1F3B; font-weight:700; margin:0;">$${item.price.toFixed(2)} USD</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  `).join('')
 
   const html = `<!DOCTYPE html>
 <html lang="es">
@@ -57,7 +74,7 @@ export async function sendOrderConfirmation(
               ¡Gracias, ${firstName}!
             </h1>
             <p style="font-family:'Inter', Arial, sans-serif; font-size:16px; line-height:1.5; color:#1B1F3B; margin:16px 0 0 0;">
-              Tu pago se procesó correctamente. En los próximos minutos vas a recibir un segundo correo con tu eSIM lista para instalar.
+              Tu pago se procesó correctamente. En los próximos minutos vas a recibir un segundo correo con tu${itemResults.length > 1 ? 's eSIMs listas' : ' eSIM lista'} para instalar.
             </p>
           </td>
         </tr>
@@ -71,32 +88,29 @@ export async function sendOrderConfirmation(
                     Resumen de tu pedido
                   </p>
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                    ${itemRows}
                     <tr>
-                      <td style="padding:8px 0; border-bottom:1px solid #e4dac6;">
-                        <p style="font-family:'Inter', Arial, sans-serif; font-size:13px; color:#1B1F3B; opacity:0.6; margin:0;">Plan</p>
-                        <p style="font-family:'Inter', Arial, sans-serif; font-size:15px; color:#1B1F3B; font-weight:700; margin:2px 0 0 0;">${planName}</p>
+                      <td style="padding:10px 0; border-bottom:1px solid #e4dac6;">
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                          <tr>
+                            <td style="vertical-align:top;">
+                              <p style="font-family:'Inter', Arial, sans-serif; font-size:13px; color:#1B1F3B; opacity:0.6; margin:0;">Total</p>
+                            </td>
+                            <td style="vertical-align:top; text-align:right; white-space:nowrap; padding-left:16px;">
+                              <p style="font-family:'Inter', Arial, sans-serif; font-size:16px; color:#E9004C; font-weight:700; margin:0;">${total}</p>
+                            </td>
+                          </tr>
+                        </table>
                       </td>
                     </tr>
                     <tr>
-                      <td style="padding:8px 0; border-bottom:1px solid #e4dac6;">
-                        <p style="font-family:'Inter', Arial, sans-serif; font-size:13px; color:#1B1F3B; opacity:0.6; margin:0;">Destino</p>
-                        <p style="font-family:'Inter', Arial, sans-serif; font-size:15px; color:#1B1F3B; font-weight:700; margin:2px 0 0 0;">${destination}</p>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td style="padding:8px 0; border-bottom:1px solid #e4dac6;">
-                        <p style="font-family:'Inter', Arial, sans-serif; font-size:13px; color:#1B1F3B; opacity:0.6; margin:0;">Total</p>
-                        <p style="font-family:'Inter', Arial, sans-serif; font-size:15px; color:#1B1F3B; font-weight:700; margin:2px 0 0 0;">${total}</p>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td style="padding:8px 0; border-bottom:1px solid #e4dac6;">
+                      <td style="padding:10px 0; border-bottom:1px solid #e4dac6;">
                         <p style="font-family:'Inter', Arial, sans-serif; font-size:13px; color:#1B1F3B; opacity:0.6; margin:0;">Número de pedido</p>
                         <p style="font-family:'Inter', Arial, sans-serif; font-size:15px; color:#1B1F3B; font-weight:700; margin:2px 0 0 0;">${numeroPedido}</p>
                       </td>
                     </tr>
                     <tr>
-                      <td style="padding:8px 0;">
+                      <td style="padding:10px 0;">
                         <p style="font-family:'Inter', Arial, sans-serif; font-size:13px; color:#1B1F3B; opacity:0.6; margin:0;">Fecha</p>
                         <p style="font-family:'Inter', Arial, sans-serif; font-size:15px; color:#1B1F3B; font-weight:700; margin:2px 0 0 0;">${fecha}</p>
                       </td>
@@ -159,42 +173,86 @@ export async function sendOrderConfirmation(
 
 export async function sendEsimDelivery(
   user: User,
-  esims: Esim[],
-  planName: string,
-  destination: string,
+  itemResults: Array<{ planName: string; destination: string; esims: Esim[] }>,
   firstName: string,
 ): Promise<void> {
-  const firstEsim = esims[0]
-  const qrUrl = firstEsim?.qr_url
+  const totalEsims = itemResults.reduce((sum, r) => sum + r.esims.length, 0)
+  const isMulti = totalEsims > 1
 
-  const qrBlock = qrUrl
-    ? `<tr>
-        <td align="center" style="padding:32px 24px 8px 24px;">
-          <p style="font-family:'Spline Sans Mono', 'Courier New', monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#1B1F3B; margin:0 0 16px 0;">
-            Tu código QR
-          </p>
-          <img src="${qrUrl}" alt="Código QR de tu eSIM" width="220" height="220" style="display:block; border:8px solid #fbf3e4; border-radius:12px;">
-        </td>
-      </tr>`
-    : `<tr>
-        <td align="center" style="padding:32px 24px 8px 24px;">
-          <p style="font-family:'Inter', Arial, sans-serif; font-size:15px; color:#1B1F3B; margin:0;">
-            Tu código QR llegará en un mensaje separado en los próximos minutos.
-          </p>
-        </td>
-      </tr>`
+  const esimBlocks = itemResults.flatMap(({ planName, destination, esims }) =>
+    esims.map(esim => {
+      const qrUrl = esim.qr_url
+      const iosLink = esim.ios_quick_install
+      const androidLink = esim.android_quick_install
+
+      const qrSection = qrUrl
+        ? `<tr>
+            <td align="center" style="padding:16px 0 8px 0;">
+              <img src="${qrUrl}" alt="QR — ${destination}" width="200" height="200"
+                   style="display:block; border:8px solid #F4F4F4; border-radius:12px;">
+            </td>
+           </tr>`
+        : `<tr>
+            <td style="padding:16px 0 8px 0;">
+              <p style="font-family:'Inter', Arial, sans-serif; font-size:14px; color:#6F7271; margin:0; text-align:center;">
+                Tu código QR llegará en un mensaje separado.
+              </p>
+            </td>
+           </tr>`
+
+      const installSection = (iosLink || androidLink)
+        ? `<tr>
+            <td align="center" style="padding:8px 0 0 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0">
+                <tr>
+                  ${iosLink ? `
+                  <td style="padding-right:8px;">
+                    <a href="${iosLink}" style="display:inline-block; font-family:'Inter', Arial, sans-serif; font-size:13px; font-weight:600; color:#1B1F3B; background:#F4F4F4; padding:8px 16px; border-radius:8px; text-decoration:none;">
+                      📱 iPhone
+                    </a>
+                  </td>` : ''}
+                  ${androidLink ? `
+                  <td>
+                    <a href="${androidLink}" style="display:inline-block; font-family:'Inter', Arial, sans-serif; font-size:13px; font-weight:600; color:#1B1F3B; background:#F4F4F4; padding:8px 16px; border-radius:8px; text-decoration:none;">
+                      🤖 Android
+                    </a>
+                  </td>` : ''}
+                </tr>
+              </table>
+            </td>
+           </tr>`
+        : ''
+
+      return `
+        <tr>
+          <td style="padding:20px 24px 24px 24px; border-top:2px solid #F4F4F4;">
+            <p style="font-family:'Spline Sans Mono', 'Courier New', monospace; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#6F7271; margin:0 0 4px 0;">
+              ${destination}
+            </p>
+            <p style="font-family:'Plus Jakarta Sans', Arial, sans-serif; font-size:16px; color:#1B1F3B; font-weight:700; margin:0;">
+              ${planName}
+            </p>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+              ${qrSection}
+              ${installSection}
+            </table>
+          </td>
+        </tr>
+      `
+    })
+  ).join('')
 
   const html = `<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tu eSIM masGlobal ha llegado</title>
+<title>Tu${isMulti ? 's eSIMs masGlobal han llegado' : ' eSIM masGlobal ha llegado'}</title>
 </head>
 <body style="margin:0; padding:0; background-color:#F4F4F4; font-family:'Inter', Arial, Helvetica, sans-serif;">
 
 <div style="display:none; max-height:0; overflow:hidden; opacity:0;">
-  Tu eSIM ya está lista para instalar. Escanea el QR y actívala al llegar a tu destino.
+  Tu${isMulti ? 's eSIMs ya están listas' : ' eSIM ya está lista'} para instalar. Escanea el QR y actívala al llegar a tu destino.
 </div>
 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F4F4F4; padding:32px 0;">
@@ -219,10 +277,13 @@ export async function sendEsimDelivery(
         <tr>
           <td align="center" style="padding:12px 24px 24px 24px;">
             <h1 style="font-family:'Plus Jakarta Sans', Arial, sans-serif; font-size:28px; line-height:1.2; color:#1B1F3B; margin:0; font-weight:700;">
-              ¡Hola ${firstName}!<br>Tu eSIM masGlobal ha llegado.
+              ¡Hola ${firstName}!<br>Tu${isMulti ? `s ${totalEsims} eSIMs masGlobal han llegado.` : ' eSIM masGlobal ha llegado.'}
             </h1>
             <p style="font-family:'Inter', Arial, sans-serif; font-size:16px; line-height:1.5; color:#1B1F3B; margin:16px 0 0 0;">
-              Tu eSIM para <strong>${planName}</strong> ya está lista. En unos minutos vas a estar conectado en <strong>${destination}</strong>. Sin filas, sin SIM física, sin complicaciones.
+              ${isMulti
+                ? `Tus ${totalEsims} eSIMs ya están listas para instalar. Sin filas, sin SIM física, sin complicaciones.`
+                : `Tu eSIM para <strong>${itemResults[0]?.planName ?? ''}</strong> ya está lista. En unos minutos vas a estar conectado en <strong>${itemResults[0]?.destination ?? ''}</strong>. Sin filas, sin SIM física, sin complicaciones.`
+              }
             </p>
           </td>
         </tr>
@@ -233,7 +294,7 @@ export async function sendEsimDelivery(
           </td>
         </tr>
 
-        ${qrBlock}
+        ${esimBlocks}
 
         <tr>
           <td style="padding:32px 24px 8px 24px;">
@@ -267,7 +328,7 @@ export async function sendEsimDelivery(
                 </td>
                 <td valign="top" style="padding-left:8px;">
                   <p style="font-family:'Inter', Arial, sans-serif; font-size:15px; color:#1B1F3B; margin:0;">
-                    <strong>Actívala al llegar:</strong> No la actives antes de tu vuelo. Se activa sola al detectar la red en ${destination}, así aprovechas cada día de tu plan.
+                    <strong>Actívala al llegar:</strong> No la actives antes de tu vuelo. Se activa sola al detectar la red en destino, así aprovechas cada día de tu plan.
                   </p>
                 </td>
               </tr>
@@ -294,8 +355,6 @@ export async function sendEsimDelivery(
             </table>
           </td>
         </tr>
-
-        <!-- TODO: programa social masGlobal — agregar sección cuando esté definido -->
 
         <tr>
           <td style="padding:0 24px 32px 24px;">
@@ -354,7 +413,7 @@ export async function sendEsimDelivery(
   await getResend().emails.send({
     from: 'masGlobal <no-reply@masglobal.mx>',
     to: user.email,
-    subject: 'Tu eSIM masGlobal ha llegado ✈️',
+    subject: isMulti ? `Tus ${totalEsims} eSIMs masGlobal han llegado ✈️` : 'Tu eSIM masGlobal ha llegado ✈️',
     html,
   })
 }
