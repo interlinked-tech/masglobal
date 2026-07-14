@@ -29,7 +29,7 @@ const STEPS = [
     fg: '#fff',
     fgSub: 'rgba(255,255,255,.82)',
     title: 'Recibe tu QR',
-    sub: 'Llega a tu correo. Escanéalo, activa tu eSIM y listo. Conectado antes de aterrizar.',
+    sub: 'Llega a tu correo y llega a tu WhatsApp. Escanéalo, activa tu eSIM y listo. Conectado antes de aterrizar.',
   },
 ]
 

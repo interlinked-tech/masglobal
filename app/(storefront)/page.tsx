@@ -325,7 +325,7 @@ export default async function HomePage() {
               margin: '0 0 4px',
             }}
           >
-            4 pasos y ya. ✦
+            3 pasos y ya. ✦
           </h2>
           <p style={{ fontSize: 'clamp(13.5px,1.4vw,16px)', color: '#6F7271', margin: '0 0 24px', fontWeight: 400 }}>
             Del clic al avión, sin complicarte.
@@ -336,7 +336,7 @@ export default async function HomePage() {
             {[
               { n: '01', bg: '#FFB100', fg: '#1B1F3B', fgSub: 'rgba(27,31,59,.72)', title: 'Elige tu plan',  sub: 'Por país o región. Filtra por duración y datos hasta encontrar el plan que se ajuste a tu viaje.' },
               { n: '02', bg: '#1B1F3B', fg: '#FFB100', fgSub: 'rgba(255,255,255,.65)', title: 'Paga seguro', sub: 'Cifrado de extremo a extremo. Paga con tu tarjeta de crédito o débito, sin vueltas ni letras chiquitas.' },
-              { n: '03', bg: '#E9004C', fg: '#fff', fgSub: 'rgba(255,255,255,.82)', title: 'Recibe tu QR',  sub: 'Llega a tu correo. Escanéalo, activa tu eSIM y listo. Conectado antes de aterrizar.' },
+              { n: '03', bg: '#E9004C', fg: '#fff', fgSub: 'rgba(255,255,255,.82)', title: 'Recibe tu QR',  sub: 'Llega a tu correo y llega a tu WhatsApp. Escanéalo, activa tu eSIM y listo. Conectado antes de aterrizar.' },
             ].map(({ n, bg, fg, fgSub, title, sub }) => (
               <div
                 key={n}
