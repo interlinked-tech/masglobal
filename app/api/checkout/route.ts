@@ -114,7 +114,7 @@ export async function POST(req: NextRequest) {
           currency: 'usd',
           product_data: {
             name: pkg.name,
-            description: `${pkg.data_gb}GB · ${pkg.validity_days} days · ${
+            description: `${pkg.data_gb === 0 ? 'Unlimited' : `${pkg.data_gb}GB`} · ${pkg.validity_days} days · ${
               pkg.countries.slice(0, 3).join(', ')
             }${pkg.countries.length > 3 ? ` +${pkg.countries.length - 3} more` : ''}`,
           },

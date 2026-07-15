@@ -42,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         {/* WhatsApp flotante */}
         <a
-          href="https://wa.me/5215665418388?text=Hola%2C%20tengo%20una%20duda%20sobre%20mi%20eSIM"
+          href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_SUPPORT_NUMBER ?? '5215665418388'}?text=Hola%2C%20tengo%20una%20duda%20sobre%20mi%20eSIM`}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Contactar por WhatsApp"

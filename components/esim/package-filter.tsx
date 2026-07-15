@@ -1,7 +1,6 @@
 'use client'
 import { useState, useEffect, useRef, useMemo } from 'react'
 import type { CSSProperties } from 'react'
-import Fuse from 'fuse.js'
 import { DestinationCard } from './destination-card'
 import { ALLOWED_DAYS } from '@/lib/catalog'
 import type { DestinationGroup } from '@/types'
@@ -160,24 +159,12 @@ export function PackageFilter({
       .map(d => ({ label: dayLabel(d), value: String(d) })),
   ]
 
-  // Fuse.js index — rebuilt only when allDests changes (not on every keystroke)
-  const fuseIndex = useMemo(() => {
-    if (allDests.length === 0) return null
-    const labeled = allDests.map(d => ({ dest: d, label: normalize(destLabel(d)) }))
-    return new Fuse(labeled, {
-      keys:           ['label'],
-      threshold:      0.35,
-      ignoreLocation: true,
-      minMatchCharLength: 2,
-    })
-  }, [allDests])
-
-  // Filtered set: Fuse.js when search active, full set otherwise
+  // Filtered set: starts-with filter on Spanish label (no fuzzy matching)
   const filteredDests = useMemo(() => {
-    const q = search.trim()
-    if (!q || !fuseIndex) return allDests
-    return fuseIndex.search(normalize(q)).map(r => r.item.dest)
-  }, [fuseIndex, search, allDests])
+    const q = normalize(search.trim())
+    if (!q) return allDests
+    return allDests.filter(d => normalize(destLabel(d)).startsWith(q))
+  }, [search, allDests])
 
   // Reset visible count when the filtered set changes
   useEffect(() => {
@@ -265,7 +252,7 @@ export function PackageFilter({
   useEffect(() => {
     if (!mounted.current) {
       mounted.current = true
-      // Always fetch full dataset on mount (needed for Fuse.js to cover all destinations)
+      // Always fetch full dataset on mount (needed for client-side search to cover all destinations)
       doFetch(initialDestino)
       return
     }
