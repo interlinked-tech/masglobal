@@ -6,15 +6,18 @@ import type { EsimPackage } from '@/types'
 
 // ── Image maps ────────────────────────────────────────────────────────────────
 
-const COUNTRY_IMAGES: Record<string, string> = {
-  MX: '/images/countries/mx.jpg',
-  US: '/images/countries/us.jpg',
-  ES: '/images/countries/es.webp',
-  BR: '/images/countries/br.jpg',
-  FR: '/images/countries/fr.jpg',
-  JP: '/images/countries/jp.jpeg',
-  CO: '/images/countries/co.jpg',
-  IT: '/images/countries/it.webp',
+// Flags directory (already tracked in git, named by country in Spanish)
+const FLAG_IMAGES: Record<string, string> = {
+  MX: '/images/flags/mexico.jpg',
+  US: '/images/flags/estados-unidos.jpg',
+  ES: '/images/flags/espana.webp',
+  BR: '/images/flags/brasil.jpg',
+  FR: '/images/flags/francia.jpg',
+  JP: '/images/flags/japon.jpg',
+  CO: '/images/flags/colombia.jpg',
+  IT: '/images/flags/italia.webp',
+  VE: '/images/flags/venezuela.jpg',
+  // countries/ for codes not in flags/
   AR: '/images/countries/ar.jpg',
   CA: '/images/countries/ca.webp',
   PE: '/images/countries/pe.webp',
@@ -31,17 +34,17 @@ const REGION_IMAGES: Record<string, string> = {
   'South America':     '/images/AMERICA DEL SUR.png',
 }
 
-function pkgImage(pkg: EsimPackage): string | null {
+function pkgFlagSrc(pkg: EsimPackage): string | null {
   for (const c of (pkg.countries ?? [])) {
-    const img = COUNTRY_IMAGES[c] ?? REGION_IMAGES[c]
+    const img = FLAG_IMAGES[c] ?? REGION_IMAGES[c]
     if (img) return img
   }
   return null
 }
 
-// ── Color palette (fallback for cards without a photo) ────────────────────────
+// ── Gradient fallback for cards without a photo ───────────────────────────────
 const CARD_COLORS: [string, string][] = [
-  ['#1B1F3B', '#262b4a'],
+  ['#1B1F3B', '#252a4d'],
   ['#E9004C', '#d10047'],
   ['#6F7271', '#7d807f'],
   ['#FFB100', '#f0a500'],
@@ -52,17 +55,15 @@ const CARD_COLORS: [string, string][] = [
 const NAME_ES: Record<string, string> = {
   'Mexico': 'México', 'Brazil': 'Brasil', 'Colombia': 'Colombia',
   'Venezuela': 'Venezuela', 'Argentina': 'Argentina', 'Chile': 'Chile', 'Peru': 'Perú',
-  'Europe': 'Europa', 'Spain': 'España', 'France': 'Francia',
-  'Germany': 'Alemania', 'Italy': 'Italia', 'Portugal': 'Portugal',
-  'United Kingdom': 'Reino Unido', 'Netherlands': 'Países Bajos',
-  'Japan': 'Japón', 'Thailand': 'Tailandia', 'South Korea': 'Corea del Sur',
-  'United States': 'Estados Unidos', 'Canada': 'Canadá',
-  'Global': 'Global', 'Caribbean': 'Caribe',
-  'Dominican Republic': 'Rep. Dominicana',
+  'Spain': 'España', 'France': 'Francia', 'Germany': 'Alemania',
+  'Italy': 'Italia', 'Portugal': 'Portugal', 'United Kingdom': 'Reino Unido',
+  'Netherlands': 'Países Bajos', 'Japan': 'Japón', 'Thailand': 'Tailandia',
+  'South Korea': 'Corea del Sur', 'United States': 'Estados Unidos', 'Canada': 'Canadá',
+  'Global': 'Global', 'Caribbean': 'Caribe', 'Dominican Republic': 'Rep. Dominicana',
   'Asia': 'Asia', 'Africa': 'África', 'Antilles': 'Antillas', 'Australasia': 'Oceanía',
   'Balkans': 'Balcanes', 'Caribbean Islands': 'Islas del Caribe',
-  'Europe Lite': 'Europa Lite', 'Europe Plus': 'Europa Plus', 'Europe Sprint': 'Europa Sprint',
-  'Europe & United States': 'Europa y EE.UU.',
+  'Europe': 'Europa', 'Europe Lite': 'Europa Lite', 'Europe Plus': 'Europa Plus',
+  'Europe Sprint': 'Europa Sprint', 'Europe & United States': 'Europa y EE.UU.',
   'Mediterranean': 'Mediterráneo', 'Middle East': 'Medio Oriente',
   'North America': 'América del Norte', 'Oceania': 'Oceanía',
   'South America': 'América del Sur', 'Southeast Asia': 'Sudeste Asiático',
@@ -74,19 +75,6 @@ function getDisplayNames(): Intl.DisplayNames | null {
   return _dn
 }
 
-function flagEmoji(code: string): string {
-  return [...code.toUpperCase()].map(c =>
-    String.fromCodePoint(0x1F1E6 + c.charCodeAt(0) - 0x41)
-  ).join('')
-}
-
-function pkgFlag(pkg: EsimPackage): string {
-  const c = pkg.countries
-  if (!c || c.length === 0) return '🌍'
-  if (/^[A-Z]{2}$/.test(c[0])) return flagEmoji(c[0])
-  return '🌍'
-}
-
 function pkgDisplayName(pkg: EsimPackage): string {
   const c = pkg.countries?.[0]
   if (!c) return pkg.name
@@ -95,7 +83,15 @@ function pkgDisplayName(pkg: EsimPackage): string {
     const dn = getDisplayNames()
     try { return dn?.of(c) ?? c } catch { return c }
   }
-  return c
+  return NAME_ES[c] ?? c
+}
+
+function pkgDataLabel(pkg: EsimPackage): string {
+  return pkg.data_gb === 0 ? 'Ilimitado' : `${pkg.data_gb} GB`
+}
+
+function pkgHasHotspot(pkg: EsimPackage): boolean {
+  return pkg.metadata?.['withHotspot'] === true
 }
 
 function findCheapestId(pkgs: EsimPackage[]): string | null {
@@ -103,99 +99,146 @@ function findCheapestId(pkgs: EsimPackage[]): string | null {
   return pkgs.reduce((b, p) => p.price_usd < b.price_usd ? p : b, pkgs[0]).id
 }
 
+// ── WifiIcon ─────────────────────────────────────────────────────────────────
+
+function WifiIcon() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+      <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+      <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+      <line x1="12" y1="20" x2="12.01" y2="20"/>
+    </svg>
+  )
+}
+
 // ── DestinationCard ───────────────────────────────────────────────────────────
 
 interface CardProps {
+  pkg: EsimPackage
   name: string
-  flag: string
-  isPopular?: boolean
   colorIndex: number
-  height: number
   href: string
-  imageSrc: string | null
+  flagSrc: string | null
+  imageHeight: number
 }
 
-function DestinationCard({ name, flag, isPopular, colorIndex, height, href, imageSrc }: CardProps) {
+function DestinationCard({ pkg, name, colorIndex, href, flagSrc, imageHeight }: CardProps) {
   const [c1, c2] = CARD_COLORS[colorIndex % CARD_COLORS.length]
+  const hasHotspot = pkgHasHotspot(pkg)
 
   return (
-    <Link href={href} className="block no-underline group">
+    <Link href={href} style={{ textDecoration: 'none', color: 'inherit', display: 'block', height: '100%' }}>
       <div
-        className="relative overflow-hidden transition-transform duration-150 group-hover:-translate-y-0.5"
+        data-dest-card
         style={{
-          position: 'relative',
-          borderRadius: 16,
-          height,
-          background: imageSrc
-            ? '#1B1F3B'
-            : `repeating-linear-gradient(115deg,${c1},${c1} 12px,${c2} 12px,${c2} 24px)`,
+          background: '#fff',
+          borderRadius: 18,
+          border: '1.5px solid #E0E0E0',
+          overflow: 'hidden',
+          display: 'flex',
+          flexDirection: 'column',
+          height: '100%',
         }}
       >
-        {/* Photo */}
-        {imageSrc && (
-          <Image
-            src={imageSrc}
-            alt={name}
-            fill
-            style={{ objectFit: 'cover', objectPosition: 'center' }}
-            sizes="(max-width:768px) 50vw, 25vw"
-          />
-        )}
-
-        {/* Dark overlay */}
+        {/* ── Image section (top ~60%) ── */}
         <div
           style={{
-            position: 'absolute',
-            inset: 0,
-            background: imageSrc
-              ? 'linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.62) 100%)'
-              : 'linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.70))',
-          }}
-        />
-
-        {/* POPULAR badge */}
-        {isPopular && (
-          <span
-            style={{
-              position: 'absolute',
-              top: 12,
-              right: 12,
-              background: '#FFB100',
-              color: '#1B1F3B',
-              fontSize: 10,
-              fontWeight: 700,
-              padding: '4px 10px',
-              borderRadius: 10,
-              fontFamily: 'var(--font-bricolage)',
-              letterSpacing: '.04em',
-              zIndex: 2,
-            }}
-          >
-            POPULAR
-          </span>
-        )}
-
-        {/* Name */}
-        <div
-          style={{
-            position: 'absolute',
-            bottom: 0,
-            left: 0,
-            right: 0,
-            padding: '10px 13px',
-            zIndex: 1,
+            position: 'relative',
+            height: imageHeight,
+            flexShrink: 0,
+            background: flagSrc
+              ? '#1B1F3B'
+              : `repeating-linear-gradient(115deg,${c1},${c1} 12px,${c2} 12px,${c2} 24px)`,
           }}
         >
+          {flagSrc && (
+            <Image
+              src={flagSrc}
+              alt={name}
+              fill
+              style={{ objectFit: 'cover', objectPosition: 'center' }}
+              sizes="(max-width:768px) 50vw, 25vw"
+            />
+          )}
+        </div>
+
+        {/* ── Info section (bottom ~40%) ── */}
+        <div
+          style={{
+            padding: '12px 14px 14px',
+            flex: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+          }}
+        >
+          <div>
+            {/* Country name */}
+            <div
+              style={{
+                fontFamily: 'var(--font-bricolage)',
+                fontWeight: 700,
+                fontSize: 15,
+                color: '#1B1F3B',
+                lineHeight: 1.2,
+                marginBottom: 4,
+              }}
+            >
+              {name}
+            </div>
+
+            {/* Specs */}
+            <div
+              style={{
+                fontSize: 11.5,
+                color: '#6F7271',
+                fontFamily: 'var(--font-sans)',
+                marginBottom: hasHotspot ? 3 : 0,
+              }}
+            >
+              {pkgDataLabel(pkg)} · {pkg.validity_days} días
+            </div>
+
+            {/* Hotspot */}
+            {hasHotspot && (
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 4,
+                  fontSize: 11,
+                  color: '#6F7271',
+                  fontFamily: 'var(--font-sans)',
+                }}
+              >
+                <WifiIcon />
+                Hotspot incluido
+              </div>
+            )}
+          </div>
+
+          {/* Price */}
           <div
             style={{
-              color: '#fff',
-              fontSize: 15,
-              fontWeight: 600,
-              fontFamily: 'var(--font-bricolage)',
-              textShadow: '0 1px 6px rgba(0,0,0,.5)',
+              marginTop: 8,
+              fontSize: 12,
+              color: '#6F7271',
+              fontFamily: 'var(--font-sans)',
             }}
           >
-            {flag} {name}
+            desde{' '}
+            <span
+              style={{
+                color: '#E9004C',
+                fontWeight: 700,
+                fontFamily: 'var(--font-bricolage)',
+                fontSize: 15,
+              }}
+            >
+              ${pkg.price_usd.toFixed(2)}
+            </span>
+            {' '}USD
           </div>
         </div>
       </div>
@@ -217,13 +260,17 @@ export function LandingPlanes({ packages, regionalPackages }: Props) {
 
   const isPopular  = tab === 'Populares'
   const filtered   = isPopular ? packages : regionalPackages
-  const cheapestId = findCheapestId(filtered)
+  // cheapestId kept for potential future badge; unused in current design
+  void findCheapestId(filtered)
 
   return (
     <div>
       <style>{`
         [data-dest-grid]{grid-template-columns:repeat(4,1fr)}
-        @media(max-width:768px){[data-dest-grid]{grid-template-columns:repeat(2,1fr)}}
+        @media(max-width:900px){[data-dest-grid]{grid-template-columns:repeat(2,1fr)}}
+        @media(max-width:480px){[data-dest-grid]{grid-template-columns:repeat(2,1fr)}}
+        [data-dest-card]{transition:transform .15s,box-shadow .15s}
+        [data-dest-card]:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(27,31,59,.10)}
       `}</style>
 
       {/* Tab chips */}
@@ -236,7 +283,7 @@ export function LandingPlanes({ packages, regionalPackages }: Props) {
             style={
               t === tab
                 ? { background: '#1B1F3B', color: '#fff', border: '1px solid #1B1F3B', fontFamily: 'var(--font-sans)' }
-                : { background: '#fff',    color: '#1B1F3B', border: '1px solid #E0E0E0', fontFamily: 'var(--font-sans)' }
+                : { background: '#fff', color: '#1B1F3B', border: '1px solid #E0E0E0', fontFamily: 'var(--font-sans)' }
             }
           >
             {t}
@@ -248,18 +295,17 @@ export function LandingPlanes({ packages, regionalPackages }: Props) {
       <div
         data-dest-grid
         className="grid"
-        style={{ gap: isPopular ? 18 : 16 }}
+        style={{ gap: 14, alignItems: 'stretch' }}
       >
         {filtered.map((pkg, i) => (
           <DestinationCard
             key={pkg.id}
+            pkg={pkg}
             name={pkgDisplayName(pkg)}
-            flag={pkgFlag(pkg)}
-            isPopular={isPopular && pkg.id === cheapestId}
             colorIndex={i}
-            height={isPopular ? 180 : 130}
             href={`/planes?destino=${encodeURIComponent(pkg.countries[0] ?? '')}`}
-            imageSrc={pkgImage(pkg)}
+            flagSrc={pkgFlagSrc(pkg)}
+            imageHeight={isPopular ? 148 : 120}
           />
         ))}
       </div>
