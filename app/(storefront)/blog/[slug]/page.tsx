@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { ARTICLES, getArticle } from '@/lib/blog'
 import { ShareButtons } from '@/components/blog/share-buttons'
@@ -99,8 +100,24 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </div>
       </div>
 
+      {/* Article cover image */}
+      {article.imageSrc && (
+        <div style={{ maxWidth: 720, margin: '0 auto', padding: 'clamp(24px,4vw,40px) clamp(20px,5vw,40px) 0' }}>
+          <div style={{ position: 'relative', height: 'clamp(200px,30vw,340px)', borderRadius: 18, overflow: 'hidden' }}>
+            <Image
+              src={article.imageSrc}
+              alt={article.title}
+              fill
+              style={{ objectFit: 'cover', objectPosition: 'center' }}
+              sizes="(max-width:768px) 100vw, 720px"
+              priority
+            />
+          </div>
+        </div>
+      )}
+
       {/* Article body */}
-      <div style={{ maxWidth: 720, margin: '0 auto', padding: 'clamp(40px,6vw,72px) clamp(20px,5vw,40px)' }}>
+      <div style={{ maxWidth: 720, margin: '0 auto', padding: 'clamp(24px,4vw,40px) clamp(20px,5vw,40px) clamp(40px,6vw,72px)' }}>
         <div
           style={{
             background: '#fff',

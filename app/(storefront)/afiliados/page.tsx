@@ -104,12 +104,21 @@ export default async function PartnerPage() {
           display: 'flex', flexWrap: 'wrap', gap: 16,
         }}>
           {[
-            { icon: '🔗', text: 'Comparte tu link con amigos o audiencia' },
-            { icon: '🛒', text: 'Ellos compran una eSIM en los 90 días siguientes' },
-            { icon: '💵', text: 'Recibes el 10% del pedido en tu saldo' },
-          ].map(step => (
-            <div key={step.text} style={{ display: 'flex', alignItems: 'center', gap: 10, flex: '1 1 200px' }}>
-              <span style={{ fontSize: 20, flexShrink: 0 }}>{step.icon}</span>
+            {
+              icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E9004C" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>,
+              text: 'Comparte tu link con amigos o audiencia',
+            },
+            {
+              icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E9004C" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>,
+              text: 'Ellos compran una eSIM en los 90 días siguientes',
+            },
+            {
+              icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E9004C" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>,
+              text: 'Recibes el 10% del pedido en tu saldo',
+            },
+          ].map((step, i) => (
+            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, flex: '1 1 200px' }}>
+              <span style={{ flexShrink: 0 }}>{step.icon}</span>
               <span style={{ fontSize: 13, color: '#6F7271', lineHeight: 1.4, fontWeight: 600 }}>{step.text}</span>
             </div>
           ))}
@@ -205,7 +214,11 @@ export default async function PartnerPage() {
               background: '#fff', border: '1.5px dashed #e4d9c5', borderRadius: 18,
               padding: '36px 24px', textAlign: 'center',
             }}>
-              <div style={{ fontSize: 32, marginBottom: 10 }}>🎯</div>
+              <div style={{ marginBottom: 10 }}>
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#9aa6ac" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+              </svg>
+            </div>
               <div style={{ fontSize: 14.5, fontWeight: 700, color: '#9aa6ac', marginBottom: 6 }}>
                 Aún no hay conversiones
               </div>
@@ -266,7 +279,11 @@ export default async function PartnerPage() {
           marginTop: 28, background: '#fff', border: '1.5px solid #E0E0E0', borderRadius: 18,
           padding: '16px 20px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 14,
         }}>
-          <span style={{ fontSize: 22 }}>💬</span>
+          <span style={{ flexShrink: 0 }}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E9004C" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </span>
           <div style={{ flex: '1 1 200px' }}>
             <div style={{ fontSize: 14, fontWeight: 700 }}>¿Dudas sobre tu saldo o comisiones?</div>
             <div style={{ fontSize: 12.5, color: '#6F7271', marginTop: 2 }}>

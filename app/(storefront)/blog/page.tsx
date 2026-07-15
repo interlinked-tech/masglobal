@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import { ARTICLES } from '@/lib/blog'
 
 export const metadata: Metadata = {
@@ -58,31 +59,37 @@ export default function BlogPage() {
                   flexDirection: 'column',
                 }}
               >
-                {/* Color placeholder */}
+                {/* Cover image */}
                 <div
                   style={{
                     height: 160,
-                    background: CARD_BG[i % CARD_BG.length],
-                    backgroundImage: 'repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 2px, transparent 2px 11px)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
+                    position: 'relative',
                     flexShrink: 0,
+                    background: CARD_BG[i % CARD_BG.length],
+                    backgroundImage: article.imageSrc ? 'none' : 'repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 2px, transparent 2px 11px)',
                   }}
                 >
-                  <span
-                    style={{
-                      fontFamily: 'var(--font-bricolage)',
-                      fontWeight: 800,
-                      fontSize: 'clamp(32px,5vw,52px)',
-                      color: CARD_FG[i % CARD_FG.length],
-                      opacity: 0.18,
-                      letterSpacing: '-.04em',
-                      userSelect: 'none',
-                    }}
-                  >
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
+                  {article.imageSrc ? (
+                    <Image
+                      src={article.imageSrc}
+                      alt={article.title}
+                      fill
+                      style={{ objectFit: 'cover', objectPosition: 'center' }}
+                      sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 33vw"
+                    />
+                  ) : (
+                    <span
+                      style={{
+                        position: 'absolute', inset: 0,
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        fontFamily: 'var(--font-bricolage)', fontWeight: 800,
+                        fontSize: 'clamp(32px,5vw,52px)', color: CARD_FG[i % CARD_FG.length],
+                        opacity: 0.18, letterSpacing: '-.04em', userSelect: 'none',
+                      }}
+                    >
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                  )}
                 </div>
 
                 {/* Content */}

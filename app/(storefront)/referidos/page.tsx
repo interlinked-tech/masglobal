@@ -4,7 +4,7 @@ import { createClient } from '@/lib/supabase/server'
 
 export const metadata = {
   title: 'Programa de afiliados | masGlobal',
-  description: '10% de comisión por cada venta. 90 días para que se acredite. Y el 5% de cada compra que generes también llega a comunidades reales en el destino.',
+  description: '10% de comisión por cada venta. 90 días para que se acredite. Sin topes, sin mínimos, sin letra chica.',
 }
 
 
@@ -45,15 +45,14 @@ export default async function ReferidosPage() {
               margin: '0 0 20px', lineHeight: .94,
             }}>
               Comparte masGlobal.<br />
-              Gana con cada viaje.<br />
-              <span style={{ color: '#FFB100' }}>Cambia algo en el camino.</span>
+              <span style={{ color: '#FFB100' }}>Gana con cada viaje.</span>
             </h1>
 
             <p style={{
               fontSize: 'clamp(14px,1.4vw,17px)', color: 'rgba(255,255,255,.8)',
               lineHeight: 1.65, margin: '0 0 32px', maxWidth: 500,
             }}>
-              10% de comisión por cada venta. 90 días para que se acredite. Y el 5% de cada compra que generes también llega a comunidades reales en el destino.
+              10% de comisión por cada venta. 90 días para que se acredite. Sin topes, sin mínimos, sin letra chica.
             </p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
@@ -96,10 +95,10 @@ export default async function ReferidosPage() {
             position: 'relative', minHeight: 'clamp(320px,40vw,480px)',
           }}>
             <Image
-              src="/images/afiliados/viajera-calle-europea.jpg"
-              alt="Persona viajando y compartiendo su experiencia en una calle europea"
+              src="/images/afiliados/afiliado.jpg"
+              alt="Persona compartiendo masGlobal y generando comisiones como afiliado"
               fill
-              style={{ objectFit: 'cover', objectPosition: 'center 20%' }}
+              style={{ objectFit: 'cover', objectPosition: 'center' }}
               sizes="(max-width: 768px) 100vw, 50vw"
               priority
             />
@@ -150,74 +149,7 @@ export default async function ReferidosPage() {
 
       <div style={{ maxWidth: 1160, margin: '0 auto', padding: '0 clamp(20px,5vw,40px) 80px' }}>
 
-        {/* ── 3. Por qué es distinto ── */}
-        <section style={{ margin: 'clamp(52px,6vw,80px) 0' }}>
-          <div style={{
-            display: 'flex', flexWrap: 'wrap',
-            gap: 'clamp(28px,4vw,60px)', alignItems: 'center',
-          }}>
-
-            {/* Artisan / community image */}
-            <div style={{
-              flex: '1 1 300px', minWidth: 260,
-              borderRadius: 22, overflow: 'hidden',
-              position: 'relative', minHeight: 'clamp(300px,38vw,460px)',
-            }}>
-              <Image
-                src="/images/afiliados/mercado-artesano.jpg"
-                alt="Joven explorando artesanías junto a un vendedor local en un mercado"
-                fill
-                style={{ objectFit: 'cover', objectPosition: 'center 20%' }}
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-            </div>
-
-            {/* Text */}
-            <div style={{ flex: '1 1 340px', minWidth: 0 }}>
-              <div style={{
-                fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.14em',
-                textTransform: 'uppercase', color: '#6F7271', marginBottom: 14,
-              }}>
-                El diferenciador
-              </div>
-              <h2 style={{
-                fontFamily: 'var(--font-bricolage)', fontWeight: 800,
-                fontSize: 'clamp(26px,3.5vw,44px)', letterSpacing: '-.03em',
-                margin: '0 0 18px', lineHeight: 1.05,
-              }}>
-                No es solo<br />una comisión más
-              </h2>
-              <p style={{
-                fontSize: 15, color: '#6F7271', lineHeight: 1.7, margin: '0 0 28px',
-              }}>
-                Cada venta que generas con tu link también financia comunidades reales en el destino de tus seguidores. Ningún otro programa de afiliados de eSIM en el mercado conecta tu trabajo con impacto verificable.
-              </p>
-
-              {/* Mini-stat */}
-              <div style={{
-                background: '#FFB100', borderRadius: 16,
-                padding: '16px 20px', display: 'inline-block',
-              }}>
-                <div style={{
-                  fontFamily: 'var(--font-mono)', fontSize: 9.5, letterSpacing: '.1em',
-                  textTransform: 'uppercase', color: '#E9004C', marginBottom: 6,
-                }}>
-                  Cálculo real
-                </div>
-                <div style={{
-                  fontFamily: 'var(--font-bricolage)', fontWeight: 800,
-                  fontSize: 'clamp(15px,1.8vw,18px)', color: '#1B1F3B', lineHeight: 1.3,
-                }}>
-                  Por cada $100 en ventas que generas,{' '}
-                  <span style={{ color: '#E9004C' }}>$10 son tu comisión</span>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        {/* ── 4. Cómo funciona ── */}
+        {/* ── 3. Cómo funciona ── */}
         <section style={{ marginBottom: 'clamp(52px,6vw,80px)' }}>
           <div style={{ textAlign: 'center', marginBottom: 'clamp(28px,3vw,40px)' }}>
             <div style={{
@@ -302,7 +234,7 @@ export default async function ReferidosPage() {
             borderLeft: '3px solid #FFB100',
             paddingLeft: 14, textAlign: 'left',
           }}>
-            No promuevas solo una eSIM más. Cada venta que generas también financia comunidades reales en el destino. Algo que ningún otro programa de afiliados de este sector ofrece.
+            Comparte masGlobal con tu audiencia y cobra el 10% de cada venta que generes. Sin topes. Sin mínimos. Sin contratos.
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center', marginBottom: 16 }}>

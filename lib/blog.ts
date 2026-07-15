@@ -9,6 +9,7 @@ export interface Article {
   meta: string
   date: string
   accentColor: string
+  imageSrc?: string
   sections: ArticleSection[]
 }
 
@@ -19,6 +20,7 @@ export const ARTICLES: Article[] = [
     meta: 'Negocios, turismo o trabajo remoto. Cada viaje pide una conexión distinta. Aquí está cómo decidir en 30 segundos.',
     date: '2026-07-01',
     accentColor: '#E9004C',
+    imageSrc: '/images/blog/esim.png',
     sections: [
       {
         body: 'No todos los viajes piden la misma conexión. El turista que pasa 4 días en París no necesita lo mismo que el freelancer que trabaja desde Bangkok por tres meses. Elegir mal tu eSIM no arruina el viaje, pero sí te complica los primeros días. Esta guía te ayuda a decidir en menos de un minuto.',
@@ -59,6 +61,7 @@ export const ARTICLES: Article[] = [
     meta: 'Los ejecutivos que más viajan dejaron el roaming hace años. Esto es lo que saben que tú todavía no.',
     date: '2026-07-05',
     accentColor: '#1B1F3B',
+    imageSrc: '/images/blog/roaming.png',
     sections: [
       {
         body: 'Hay una señal silenciosa que distingue a quien viaja por trabajo de verdad. No es la maleta, no es la clase del vuelo. Es si tienen que esperar a llegar al hotel para reconectarse, o si ya van conectados desde la puerta de embarque. El roaming fue la solución de emergencia de los años 2010. Hoy es solo una señal de que alguien no actualizó sus hábitos.',
@@ -95,6 +98,7 @@ export const ARTICLES: Article[] = [
     meta: 'El viaje no es excusa para perder tu rutina. Es la oportunidad de reinventarla.',
     date: '2026-07-10',
     accentColor: '#FFB100',
+    imageSrc: '/images/blog/viajero-fitness.png',
     sections: [
       {
         body: 'El argumento más común para perder la rutina de entrenamiento en un viaje es la conexión. Sin datos, no hay app. Sin app, no hay entrenamiento. Sin entrenamiento, en dos semanas perdiste el hábito que tardaste meses en construir. Pero la conexión no es el problema real. El problema es no haberla resuelto antes de salir.',

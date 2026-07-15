@@ -502,11 +502,11 @@ export default async function HomePage() {
             style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}
           >
             {[
-              { quote: 'En Barcelona firmé contratos y también encontré tiempo para perderme por el Gótico. Nunca me preocupé por la señal.', name: 'Odlanyer Centeno', route: 'CDMX → España, Barcelona', flag: '🇪🇸', avatarBg: '#1B1F3B' },
-              { quote: 'Entre reuniones en Londres no tuve un minuto de wifi público. Con másGlobal ni lo necesité.', name: 'Miguel Gallardo', route: 'CDMX → Inglaterra, Londres', flag: '🇬🇧', avatarBg: '#252a4d' },
-              { quote: 'Lima se mueve rápido y yo también. Llegué conectado desde el aeropuerto y no perdí ninguna llamada importante.', name: 'Miguel Olvera', route: 'CDMX → Perú, Lima', flag: '🇵🇪', avatarBg: '#1B1F3B' },
-              { quote: 'Roma se recorre mejor con datos ilimitados. La activé y me olvidé del tema.', name: 'Rona Demey', route: 'CDMX → Italia, Roma', flag: '🇮🇹', avatarBg: '#252a4d' },
-            ].map(({ quote, name, route, flag, avatarBg }) => (
+              { quote: 'En Barcelona firmé contratos y también encontré tiempo para perderme por el Gótico. Nunca me preocupé por la señal.', name: 'Odlanyer Centeno', route: 'CDMX → España, Barcelona', flag: '🇪🇸' },
+              { quote: 'Entre reuniones en Londres no tuve un minuto de wifi público. Con másGlobal ni lo necesité.', name: 'Miguel Gallardo', route: 'CDMX → Inglaterra, Londres', flag: '🇬🇧' },
+              { quote: 'Lima se mueve rápido y yo también. Llegué conectado desde el aeropuerto y no perdí ninguna llamada importante.', name: 'Miguel Olvera', route: 'CDMX → Perú, Lima', flag: '🇵🇪' },
+              { quote: 'Roma se recorre mejor con datos ilimitados. La activé y me olvidé del tema.', name: 'Rona Demey', route: 'CDMX → Italia, Roma', flag: '🇮🇹' },
+            ].map(({ quote, name, route, flag }) => (
               <div
                 key={name}
                 style={{
@@ -523,9 +523,6 @@ export default async function HomePage() {
                   {quote}
                 </p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <div style={{ width: 38, height: 38, borderRadius: '50%', flex: 'none', background: avatarBg, overflow: 'hidden', position: 'relative' }}>
-                    <div style={{ position: 'absolute', inset: 0, backgroundImage: 'repeating-linear-gradient(135deg, rgba(255,255,255,.10) 0 2px, transparent 2px 11px)' }} />
-                  </div>
                   <div>
                     <div style={{ fontSize: 13.5, fontWeight: 700, color: '#1B1F3B' }}>{name}</div>
                     <div style={{ fontSize: 11.5, color: '#6F7271' }}>{route} {flag}</div>
