@@ -14,8 +14,8 @@ import { useAuth } from '@/hooks/use-auth'
 import { Logo } from '@/components/layout/logo'
 
 const NAV_LINKS = [
-  { href: '/planes',    label: 'Planes' },
-  { href: '/#negocios', label: 'Negocios' },
+  { href: '/planes',   label: 'Planes' },
+  { href: '/blog',     label: 'Blog' },
   { href: '/referidos', label: 'Afiliados' },
 ]
 

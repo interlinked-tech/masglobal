@@ -32,9 +32,11 @@ const REGION_IMAGES: Record<string, string> = {
 }
 
 function pkgImage(pkg: EsimPackage): string | null {
-  const c = pkg.countries?.[0]
-  if (!c) return null
-  return COUNTRY_IMAGES[c] ?? REGION_IMAGES[c] ?? null
+  for (const c of (pkg.countries ?? [])) {
+    const img = COUNTRY_IMAGES[c] ?? REGION_IMAGES[c]
+    if (img) return img
+  }
+  return null
 }
 
 // ── Color palette (fallback for cards without a photo) ────────────────────────
@@ -96,10 +98,9 @@ function pkgDisplayName(pkg: EsimPackage): string {
   return c
 }
 
-function assignTopBadge(pkgs: EsimPackage[]): Set<string> {
-  if (pkgs.length === 0) return new Set()
-  const cheapest = pkgs.reduce((b, p) => p.price_usd < b.price_usd ? p : b, pkgs[0])
-  return new Set([cheapest.id])
+function findCheapestId(pkgs: EsimPackage[]): string | null {
+  if (pkgs.length === 0) return null
+  return pkgs.reduce((b, p) => p.price_usd < b.price_usd ? p : b, pkgs[0]).id
 }
 
 // ── DestinationCard ───────────────────────────────────────────────────────────
@@ -107,7 +108,6 @@ function assignTopBadge(pkgs: EsimPackage[]): Set<string> {
 interface CardProps {
   name: string
   flag: string
-  price?: number
   isPopular?: boolean
   colorIndex: number
   height: number
@@ -115,7 +115,7 @@ interface CardProps {
   imageSrc: string | null
 }
 
-function DestinationCard({ name, flag, price, isPopular, colorIndex, height, href, imageSrc }: CardProps) {
+function DestinationCard({ name, flag, isPopular, colorIndex, height, href, imageSrc }: CardProps) {
   const [c1, c2] = CARD_COLORS[colorIndex % CARD_COLORS.length]
 
   return (
@@ -123,6 +123,7 @@ function DestinationCard({ name, flag, price, isPopular, colorIndex, height, hre
       <div
         className="relative overflow-hidden transition-transform duration-150 group-hover:-translate-y-0.5"
         style={{
+          position: 'relative',
           borderRadius: 16,
           height,
           background: imageSrc
@@ -141,7 +142,7 @@ function DestinationCard({ name, flag, price, isPopular, colorIndex, height, hre
           />
         )}
 
-        {/* Dark overlay for text legibility */}
+        {/* Dark overlay */}
         <div
           style={{
             position: 'absolute',
@@ -174,7 +175,7 @@ function DestinationCard({ name, flag, price, isPopular, colorIndex, height, hre
           </span>
         )}
 
-        {/* Bottom text */}
+        {/* Name */}
         <div
           style={{
             position: 'absolute',
@@ -191,24 +192,11 @@ function DestinationCard({ name, flag, price, isPopular, colorIndex, height, hre
               fontSize: 15,
               fontWeight: 600,
               fontFamily: 'var(--font-bricolage)',
-              marginBottom: price !== undefined ? 4 : 0,
               textShadow: '0 1px 6px rgba(0,0,0,.5)',
             }}
           >
             {flag} {name}
           </div>
-          {price !== undefined && (
-            <div
-              style={{
-                color: '#FFB100',
-                fontSize: 13,
-                fontWeight: 700,
-                fontFamily: 'var(--font-bricolage)',
-              }}
-            >
-              desde ${price.toFixed(2)} USD
-            </div>
-          )}
         </div>
       </div>
     </Link>
@@ -227,9 +215,9 @@ interface Props { packages: EsimPackage[]; regionalPackages: EsimPackage[] }
 export function LandingPlanes({ packages, regionalPackages }: Props) {
   const [tab, setTab] = useState<Tab>('Populares')
 
-  const isPopular = tab === 'Populares'
-  const filtered  = isPopular ? packages : regionalPackages
-  const topBadges = assignTopBadge(filtered)
+  const isPopular  = tab === 'Populares'
+  const filtered   = isPopular ? packages : regionalPackages
+  const cheapestId = findCheapestId(filtered)
 
   return (
     <div>
@@ -267,8 +255,7 @@ export function LandingPlanes({ packages, regionalPackages }: Props) {
             key={pkg.id}
             name={pkgDisplayName(pkg)}
             flag={pkgFlag(pkg)}
-            price={isPopular ? pkg.price_usd : undefined}
-            isPopular={isPopular && topBadges.has(pkg.id)}
+            isPopular={isPopular && pkg.id === cheapestId}
             colorIndex={i}
             height={isPopular ? 180 : 130}
             href={`/planes?destino=${encodeURIComponent(pkg.countries[0] ?? '')}`}
