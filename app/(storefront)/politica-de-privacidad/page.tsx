@@ -21,7 +21,7 @@ export default function PoliticaPrivacidadPage() {
       title="Política de Privacidad"
       lastUpdated="22 de junio de 2026"
     >
-      <P>masGlobal es un servicio de eSIM para viajeros. Esta política describe qué datos personales recopilamos, cómo los usamos y con quién los compartimos.</P>
+      <P>másGlobal es un servicio de venta de eSIM para viajeros de la marca másG, operado por <strong>Linking Conet SAPI de CV</strong>. Esta política describe qué datos personales recopilamos, cómo los usamos y con quién los compartimos.</P>
 
       <H2>1. Datos que recopilamos</H2>
 

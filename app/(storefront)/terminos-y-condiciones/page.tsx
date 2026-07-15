@@ -13,6 +13,8 @@ export default function TerminosCondicionesPage() {
       title="Términos y Condiciones"
       lastUpdated="22 de junio de 2026"
     >
+      <P>másGlobal es un servicio de venta de eSIM para viajeros de la marca másG, operado por <strong>Linking Conet SAPI de CV</strong>.</P>
+
       <P>Al crear una cuenta o realizar una compra en masGlobal, aceptas estos términos. Si no estás de acuerdo, no uses el servicio.</P>
 
       <H2>1. Descripción del servicio</H2>

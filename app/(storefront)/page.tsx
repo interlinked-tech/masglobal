@@ -19,11 +19,6 @@ const SECTION = {
 const CURATED_CODES  = ['MX', 'US', 'ES', 'BR', 'FR', 'JP', 'CO', 'IT']
 const REGIONAL_CODES = ['Europe', 'Asia', 'Africa', 'Oceania', 'Caribbean Islands', 'North America', 'South America']
 
-function flagEmoji(code: string): string {
-  return [...code.toUpperCase()].map(c =>
-    String.fromCodePoint(0x1F1E6 + c.charCodeAt(0) - 0x41)
-  ).join('')
-}
 
 export default async function HomePage() {
   const supabase = await createClient()
@@ -60,8 +55,6 @@ export default async function HomePage() {
   const regionalPackages = regionalResults
     .map(r => r.data?.[0])
     .filter((p): p is EsimPackage => p != null)
-
-  const heroPkg = packages[0]
 
   return (
     <div style={{ color: '#1B1F3B', overflowX: 'hidden', fontFamily: 'var(--font-sans)' }}>
@@ -203,71 +196,23 @@ export default async function HomePage() {
             </div>
           </div>
 
-          {/* Right col — hero photo + price badge */}
-          <div style={{ position: 'relative' }}>
-            <div
-              style={{
-                position: 'relative',
-                height: 'clamp(260px,42vw,460px)',
-                borderRadius: 24,
-                overflow: 'hidden',
-              }}
-            >
-              <Image
-                src="/images/jeshoots-com-mSESwdMZr-A-unsplash.jpg"
-                alt="Viajero revisando su teléfono listo para el siguiente destino"
-                fill
-                style={{ objectFit: 'cover', objectPosition: 'center 20%' }}
-                sizes="(max-width:768px) 100vw, 50vw"
-                priority
-              />
-            </div>
-
-            {/* Price badge */}
-            {heroPkg && (
-              <div
-                style={{
-                  position: 'absolute',
-                  bottom: 20,
-                  left: 20,
-                  background: '#fff',
-                  borderRadius: 14,
-                  padding: '12px 16px',
-                  boxShadow: '0 6px 16px rgba(0,0,0,0.15)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 10,
-                  zIndex: 1,
-                }}
-              >
-                <span style={{ fontSize: 22, lineHeight: 1 }}>
-                  {flagEmoji(heroPkg.countries[0] ?? 'MX')}
-                </span>
-                <div>
-                  <div
-                    style={{
-                      fontFamily: 'var(--font-bricolage)',
-                      fontWeight: 600,
-                      fontSize: 13.5,
-                      color: '#1B1F3B',
-                      lineHeight: 1.2,
-                    }}
-                  >
-                    {heroPkg.data_gb} GB · {heroPkg.validity_days} días
-                  </div>
-                  <div
-                    style={{
-                      color: '#E9004C',
-                      fontWeight: 700,
-                      fontSize: 13,
-                      fontFamily: 'var(--font-bricolage)',
-                    }}
-                  >
-                    desde ${heroPkg.price_usd.toFixed(2)} USD
-                  </div>
-                </div>
-              </div>
-            )}
+          {/* Right col — hero photo */}
+          <div
+            style={{
+              position: 'relative',
+              height: 'clamp(260px,42vw,460px)',
+              borderRadius: 24,
+              overflow: 'hidden',
+            }}
+          >
+            <Image
+              src="/images/jeshoots-com-mSESwdMZr-A-unsplash.jpg"
+              alt="Viajero revisando su teléfono listo para el siguiente destino"
+              fill
+              style={{ objectFit: 'cover', objectPosition: 'center 20%' }}
+              sizes="(max-width:768px) 100vw, 50vw"
+              priority
+            />
           </div>
 
         </div>
