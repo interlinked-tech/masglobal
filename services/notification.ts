@@ -290,7 +290,7 @@ export async function sendEsimDelivery(
 
         <tr>
           <td>
-            <img src="https://masglobal.mx/images/andreea-pop-V32AcJFktGQ-unsplash.jpg" alt="Amigos disfrutando su viaje conectados" width="600" style="display:block; width:100%; height:auto;">
+            <img src="https://masglobal.mx/images/jeshoots-hero-email.jpg" alt="Viajero revisando su teléfono listo para el siguiente destino" width="600" style="display:block; width:100%; height:auto;">
           </td>
         </tr>
 

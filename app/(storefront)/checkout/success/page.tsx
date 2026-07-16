@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { GaPurchaseEvent } from '@/components/analytics/ga-purchase-event'
+import { EsimCard } from './esim-card'
 
 export const metadata = { title: 'Pedido confirmado' }
 
@@ -15,16 +16,6 @@ function LeafIcon() {
   )
 }
 
-// QR placeholder pattern (CSS-generated, matches prototype aesthetic)
-function QrPlaceholder() {
-  return (
-    <div style={{
-      width: 128, height: 128, flexShrink: 0, borderRadius: 16,
-      background: '#1B1F3B',
-      backgroundImage: 'repeating-linear-gradient(0deg,#1B1F3B 0 6px,#fff 6px 12px), repeating-linear-gradient(90deg,#1B1F3B 0 6px,transparent 6px 12px)',
-    }} />
-  )
-}
 
 export default async function CheckoutSuccessPage({ searchParams }: Props) {
   const { session_id } = await searchParams
@@ -116,52 +107,17 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
           </div>
         </div>
 
-        {/* eSIM detail card */}
-        <div style={{
-          background: '#fff', border: '1.5px solid #E0E0E0',
-          borderRadius: 20, padding: 'clamp(18px,2vw,26px)',
-          display: 'flex', flexWrap: 'wrap', gap: 20, alignItems: 'center',
-        }}>
-          {esimData?.qr_url ? (
-            /* Real QR when available */
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={esimData.qr_url}
-              alt="QR de instalación de tu eSIM"
-              style={{ width: 128, height: 128, borderRadius: 16, flexShrink: 0 }}
-            />
-          ) : (
-            <QrPlaceholder />
-          )}
-
-          <div style={{ flex: '1 1 200px' }}>
-            <div style={{
-              fontFamily: 'var(--font-mono)', fontSize: 10.5,
-              letterSpacing: '.06em', textTransform: 'uppercase', color: '#6F7271',
-            }}>
-              Escanea para instalar
-            </div>
-            <div style={{
-              fontFamily: 'var(--font-bricolage)', fontWeight: 800, fontSize: 19,
-              margin: '6px 0 2px',
-            }}>
-              {esimData?.name ?? 'Tu eSIM masGlobal'}
-            </div>
-            {esimData?.iccid && (
-              <div style={{
-                fontFamily: 'var(--font-mono)', fontSize: 12.5, color: '#7a8890',
-              }}>
-                ICCID {esimData.iccid}
-              </div>
-            )}
-            {/* TODO: programa social masGlobal — restaurar badge de impacto cuando esté definido */}
-            {!esimData && (
-              <p style={{ fontSize: 13.5, color: '#6F7271', marginTop: 8 }}>
-                Revisa tu correo: el QR de instalación ya está en camino.
-              </p>
-            )}
-          </div>
-        </div>
+        {/* eSIM detail card — polling client component */}
+        {session_id && (
+          <EsimCard
+            sessionId={session_id}
+            initial={esimData?.qr_url ? {
+              name:   esimData.name,
+              iccid:  esimData.iccid,
+              qr_url: esimData.qr_url,
+            } : null}
+          />
+        )}
 
         {/* Tip */}
         <div style={{
