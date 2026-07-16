@@ -70,6 +70,22 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
     })
     .eq('id', orderId)
 
+  // Auto-link to a registered account if the Stripe email matches an existing user
+  if (stripeEmail) {
+    const { data: matchedUser } = await supabase
+      .from('users')
+      .select('id')
+      .eq('email', stripeEmail)
+      .maybeSingle()
+    if (matchedUser) {
+      await supabase
+        .from('orders')
+        .update({ user_id: matchedUser.id })
+        .eq('id', orderId)
+        .is('user_id', null)   // no sobreescribir si ya estaba ligado (usuario logueado)
+    }
+  }
+
   // Fetch order items
   const { data: orderItems } = await supabase
     .from('order_items')
