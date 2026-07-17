@@ -15,7 +15,7 @@ export function LinkPanel({ link: initial, appUrl }: Props) {
   const [generating, setGenerating] = useState(false)
   const router = useRouter()
 
-  const referralUrl = link ? `${appUrl}/packages?ref=${link.slug}` : null
+  const referralUrl = link ? `${appUrl}/planes?ref=${link.slug}` : null
 
   async function handleGenerate() {
     setGenerating(true)
