@@ -2,6 +2,8 @@ import Anthropic from '@anthropic-ai/sdk'
 import { Resend } from 'resend'
 import { createServiceClient } from '@/lib/supabase'
 import { sendWhatsAppText } from '@/lib/whatsapp'
+import { ALLOWED_DAYS, isAllowedPackage, hasValidCountries, deduplicatePackages } from '@/lib/catalog'
+import type { PackageVariant } from '@/types'
 
 const SYSTEM_PROMPT = `Eres el asistente de masGlobal, una plataforma de eSIMs para viajeros exigentes:
 nómadas digitales, ejecutivos y personas que viajan seguido y valoran su tiempo.
@@ -215,6 +217,101 @@ type Conversation = {
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://masglobal.mx'
 
+// ── Catalog tool ─────────────────────────────────────────────────────────────
+
+const BUSCAR_PLANES_TOOL: Anthropic.Tool = {
+  name: 'buscar_planes',
+  description: `Busca planes de eSIM disponibles para un destino o región específica.
+Úsala cuando el cliente pregunte por precios, opciones o disponibilidad de planes para un país o región concreto.
+NO la uses para preguntas generales sobre qué es una eSIM, compatibilidad de dispositivos, cómo activar, ni política de reembolsos.`,
+  input_schema: {
+    type: 'object' as const,
+    properties: {
+      country_code: {
+        type: 'string',
+        description: 'Código ISO 3166-1 alpha-2 del país (JP, US, FR, MX, DE, GB…). Úsalo para un país específico.',
+      },
+      region: {
+        type: 'string',
+        description: 'Nombre de región en inglés: Europe, Asia, Global, "South America", "North America", "Southeast Asia", etc. Úsalo para planes regionales o globales.',
+      },
+      plan_type: {
+        type: 'string',
+        enum: ['unlimited', 'data', 'any'],
+        description: 'unlimited = datos ilimitados, data = paquete fijo de GB, any = ambos. Por defecto: any.',
+      },
+    },
+    required: [],
+  },
+}
+
+type BuscarPlanesInput = {
+  country_code?: string
+  region?: string
+  plan_type?: 'unlimited' | 'data' | 'any'
+}
+
+async function buscarPlanes(input: BuscarPlanesInput): Promise<string> {
+  const { country_code, region, plan_type = 'any' } = input
+  const searchTerm = country_code?.toUpperCase().trim() ?? region?.trim()
+  if (!searchTerm) return 'No se especificó destino o región.'
+
+  const db = createServiceClient()
+  let q = db
+    .from('esim_packages')
+    .select('id, name, countries, data_gb, validity_days, price_usd, currency')
+    .eq('is_active', true)
+    .in('validity_days', ALLOWED_DAYS)
+    .contains('countries', [searchTerm])
+    .order('price_usd', { ascending: true })
+    .limit(80)
+
+  if (plan_type === 'unlimited') q = (q as typeof q).eq('data_gb', 0)
+  else if (plan_type === 'data')  q = (q as typeof q).gt('data_gb', 0)
+
+  const { data, error } = await q
+  if (error || !data || data.length === 0) {
+    return `No encontré planes disponibles para "${searchTerm}". Puede que el destino no esté cubierto actualmente o que el nombre no coincida — intenta con el código ISO del país (ej. JP, FR, MX).`
+  }
+
+  const valid = (data as PackageVariant[]).filter(p =>
+    isAllowedPackage(p.validity_days, p.data_gb) && hasValidCountries(p.countries)
+  )
+  const deduped = deduplicatePackages(valid)
+
+  if (deduped.length === 0) {
+    return `No encontré planes disponibles para "${searchTerm}".`
+  }
+
+  let destLabel = searchTerm
+  if (country_code) {
+    try {
+      destLabel = new Intl.DisplayNames(['es'], { type: 'region' }).of(country_code.toUpperCase()) ?? country_code
+    } catch { /* keep raw code */ }
+  }
+
+  const unlimited = deduped.filter(p => p.data_gb === 0)
+  const byData    = deduped.filter(p => p.data_gb > 0)
+  const lines: string[] = [`Planes disponibles para ${destLabel}:`]
+
+  if (unlimited.length > 0) {
+    lines.push('\nIlimitados:')
+    for (const p of unlimited) {
+      lines.push(`• ${p.validity_days} días → $${p.price_usd.toFixed(2)} USD`)
+    }
+  }
+  if (byData.length > 0) {
+    lines.push('\nPor GB:')
+    for (const p of byData) {
+      lines.push(`• ${p.data_gb} GB / ${p.validity_days} días → $${p.price_usd.toFixed(2)} USD`)
+    }
+  }
+
+  const destParam = country_code ? country_code.toUpperCase() : encodeURIComponent(searchTerm)
+  lines.push(`\nVer todos: ${APP_URL}/planes?destino=${destParam}`)
+  return lines.join('\n')
+}
+
 export async function processWhatsAppMessage(
   phoneNumber: string,
   incomingText: string,
@@ -314,16 +411,40 @@ export async function processWhatsAppMessage(
       ? `CONTEXTO DEL CLIENTE:\nNombre de perfil de WhatsApp: ${profileName}\n\n---\n\n${SYSTEM_PROMPT}`
       : SYSTEM_PROMPT
 
+    const apiMessages: Anthropic.MessageParam[] = messages as Anthropic.MessageParam[]
+
     const result = await anthropic.messages.create({
       model: 'claude-sonnet-4-6',
-      max_tokens: 512,
+      max_tokens: 600,
       system: systemWithContext,
-      messages,
+      tools: [BUSCAR_PLANES_TOOL],
+      messages: apiMessages,
     })
-    assistantRaw =
-      result.content[0].type === 'text'
-        ? result.content[0].text
-        : assistantRaw
+
+    if (result.stop_reason === 'tool_use') {
+      const toolBlock = result.content.find(b => b.type === 'tool_use')
+      if (toolBlock?.type === 'tool_use' && toolBlock.name === 'buscar_planes') {
+        const toolResult = await buscarPlanes(toolBlock.input as BuscarPlanesInput)
+        const result2 = await anthropic.messages.create({
+          model: 'claude-sonnet-4-6',
+          max_tokens: 600,
+          system: systemWithContext,
+          tools: [BUSCAR_PLANES_TOOL],
+          messages: [
+            ...apiMessages,
+            { role: 'assistant' as const, content: result.content },
+            { role: 'user' as const, content: [{ type: 'tool_result' as const, tool_use_id: toolBlock.id, content: toolResult }] },
+          ],
+        })
+        for (const block of result2.content) {
+          if (block.type === 'text') { assistantRaw = block.text; break }
+        }
+      }
+    } else {
+      for (const block of result.content) {
+        if (block.type === 'text') { assistantRaw = block.text; break }
+      }
+    }
   } catch (err) {
     console.error('[WhatsApp agent] Claude error:', err)
   }
