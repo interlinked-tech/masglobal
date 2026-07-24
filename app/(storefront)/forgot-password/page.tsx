@@ -20,7 +20,7 @@ export default function ForgotPasswordPage() {
             fontWeight: 800,
             fontSize: 'clamp(24px,3vw,32px)',
             letterSpacing: '-.03em',
-            color: '#1B1F3B',
+            color: '#141310',
             margin: '0 0 6px',
           }}>
             ¿Olvidaste tu contraseña?

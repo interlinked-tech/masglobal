@@ -6,7 +6,7 @@ interface LogoProps {
 }
 
 export function Logo({ variant = 'dark', size = 20 }: LogoProps) {
-  const textColor    = variant === 'dark' ? '#1B1F3B' : '#fff'
+  const textColor    = variant === 'dark' ? '#141310' : '#fff'
   const subtitleColor = variant === 'dark' ? '#6F7271' : 'rgba(255,255,255,0.5)'
 
   return (
@@ -25,7 +25,7 @@ export function Logo({ variant = 'dark', size = 20 }: LogoProps) {
         <span style={{ color: textColor }}>más</span>
         <span
           style={{
-            background: 'linear-gradient(90deg, #E9004C, #FFB100)',
+            background: 'linear-gradient(90deg, #E9004C, #FF6B1A)',
             WebkitBackgroundClip: 'text',
             backgroundClip: 'text',
             color: 'transparent',

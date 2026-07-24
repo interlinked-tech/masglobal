@@ -11,7 +11,7 @@ const inputStyle: React.CSSProperties = {
   borderRadius: 10,
   padding: '10px 12px',
   fontSize: 14,
-  color: '#1B1F3B',
+  color: '#141310',
   fontFamily: 'var(--font-sans)',
   background: '#fff',
 }
@@ -43,7 +43,7 @@ export function ResetPasswordForm() {
 
   return (
     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <style>{`.auth-input:focus { outline: none; border-color: #1B1F3B; }`}</style>
+      <style>{`.auth-input:focus { outline: none; border-color: #141310; }`}</style>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
         <label htmlFor="password" style={{ fontSize: 13, fontWeight: 600, color: '#6F7271' }}>Nueva contraseña</label>

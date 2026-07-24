@@ -5,7 +5,7 @@ export const metadata = { title: 'Pago cancelado' }
 export default function CheckoutCancelPage() {
   return (
     <div style={{
-      background: '#F4F4F4', color: '#1B1F3B',
+      background: '#F4F4F4', color: '#141310',
       fontFamily: 'var(--font-sans)', minHeight: '100vh',
     }}>
       <div style={{ maxWidth: 540, margin: '0 auto', padding: 'clamp(60px,8vw,100px) clamp(20px,5vw,40px)', textAlign: 'center' }}>
@@ -55,7 +55,7 @@ export default function CheckoutCancelPage() {
               <div style={{ fontWeight: 700, fontSize: 14 }}>¿Tuviste algún problema?</div>
               <div style={{ fontSize: 13, color: '#6F7271', marginTop: 3 }}>
                 Escríbenos a{' '}
-                <a href="mailto:hola@masglobal.mx" style={{ color: '#1B1F3B', fontWeight: 700 }}>
+                <a href="mailto:hola@masglobal.mx" style={{ color: '#141310', fontWeight: 700 }}>
                   hola@masglobal.mx
                 </a>{' '}
                 y te ayudamos de inmediato.
@@ -82,8 +82,8 @@ export default function CheckoutCancelPage() {
             href="/"
             style={{
               flex: '1 1 160px', textAlign: 'center',
-              background: '#fff', border: '2px solid #1B1F3B',
-              color: '#1B1F3B', fontWeight: 700, fontSize: 14,
+              background: '#fff', border: '2px solid #141310',
+              color: '#141310', fontWeight: 700, fontSize: 14,
               padding: 14, borderRadius: 14, textDecoration: 'none',
             }}
           >

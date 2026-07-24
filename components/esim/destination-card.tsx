@@ -151,7 +151,7 @@ export function DestinationCard({
         border:       `1.5px solid ${hovered && !isExpanded ? '#C8CAD8' : '#E0E0E0'}`,
         borderRadius: 20,
         overflow:     'hidden',
-        boxShadow:    hovered && !isExpanded ? '0 4px 18px -4px rgba(27,31,59,.12)' : 'none',
+        boxShadow:    hovered && !isExpanded ? '0 4px 18px -4px rgba(20,19,16,.12)' : 'none',
         transition:   'box-shadow 0.15s, border-color 0.15s',
       }}
     >
@@ -175,7 +175,7 @@ export function DestinationCard({
           )}
           <span style={{
             fontFamily: 'var(--font-bricolage)', fontWeight: 800,
-            fontSize: 17, lineHeight: 1.2, color: '#1B1F3B', letterSpacing: '-.025em',
+            fontSize: 17, lineHeight: 1.2, color: '#141310', letterSpacing: '-.025em',
             flex: 1, textAlign: 'left',
           }}>
             {label}
@@ -225,7 +225,7 @@ export function DestinationCard({
             <div style={{
               fontFamily: 'var(--font-bricolage)', fontWeight: 800,
               fontSize: 'clamp(20px,2.5vw,26px)', letterSpacing: '-.03em',
-              color: '#1B1F3B', lineHeight: 1,
+              color: '#141310', lineHeight: 1,
             }}>
               ${dest.minPrice.toFixed(2)}
               <span style={{
@@ -238,10 +238,10 @@ export function DestinationCard({
 
           <div style={{
             display: 'flex', alignItems: 'center', gap: 5,
-            color: '#1B1F3B', fontFamily: 'var(--font-sans)',
+            color: '#141310', fontFamily: 'var(--font-sans)',
             fontSize: 12.5, fontWeight: 600,
             border: '1.5px solid #E0E0E0', borderRadius: 100,
-            padding: '7px 12px', background: isExpanded ? '#1B1F3B' : '#fff',
+            padding: '7px 12px', background: isExpanded ? '#141310' : '#fff',
             transition: 'background 0.15s, color 0.15s',
           }}
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -249,7 +249,7 @@ export function DestinationCard({
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           onMouseLeave={(e: any) => { if (!isExpanded) e.currentTarget.style.background = '#fff' }}
           >
-            <span style={{ color: isExpanded ? '#fff' : '#1B1F3B' }}>
+            <span style={{ color: isExpanded ? '#fff' : '#141310' }}>
               {count} opción{count !== 1 ? 'es' : ''}
             </span>
             <span style={{ color: isExpanded ? '#fff' : '#6F7271' }}>
@@ -276,7 +276,7 @@ export function DestinationCard({
                   onClick={() => setSelectedDay(active ? null : d)}
                   style={{
                     padding: '7px 14px', borderRadius: 100, border: 'none',
-                    background: active ? '#1B1F3B' : '#F4F4F4',
+                    background: active ? '#141310' : '#F4F4F4',
                     color: active ? '#fff' : '#6F7271',
                     fontFamily: 'var(--font-sans)', fontWeight: 600, fontSize: 13,
                     cursor: 'pointer', transition: 'background 0.13s, color 0.13s',
@@ -300,13 +300,13 @@ export function DestinationCard({
                   <div>
                     <div style={{
                       fontFamily: 'var(--font-sans)', fontSize: 13.5,
-                      fontWeight: 600, color: '#1B1F3B', lineHeight: 1.3,
+                      fontWeight: 600, color: '#141310', lineHeight: 1.3,
                     }}>
                       {sizeLabel(v)}
                     </div>
                     <div style={{
                       fontFamily: 'var(--font-bricolage)', fontWeight: 800,
-                      fontSize: 16, color: '#1B1F3B', marginTop: 2,
+                      fontSize: 16, color: '#141310', marginTop: 2,
                     }}>
                       ${v.price_usd.toFixed(2)}
                       <span style={{

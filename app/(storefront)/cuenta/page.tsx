@@ -9,7 +9,7 @@ function LeafIcon() {
   return (
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
       <path d="M12 21V11M12 11c0-3 2-5 5-5 0 3-2 5-5 5Zm0 0c0-3-2-5-5-5 0 3 2 5 5 5Z"
-        stroke="#FFB100" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        stroke="#FF6B1A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
@@ -43,7 +43,7 @@ export default async function AccountPage() {
   return (
     <div style={{
       background: '#F4F4F4',
-      color: '#1B1F3B',
+      color: '#141310',
       fontFamily: 'var(--font-sans)',
       minHeight: '100vh',
       overflowX: 'hidden',
@@ -82,8 +82,8 @@ export default async function AccountPage() {
             </Link>
             <div style={{
               width: 36, height: 36, borderRadius: '50%',
-              background: '#1B1F3B', display: 'flex', alignItems: 'center', justifyContent: 'center',
-              color: '#FFB100', fontFamily: 'var(--font-bricolage)', fontWeight: 800, fontSize: 15,
+              background: '#141310', display: 'flex', alignItems: 'center', justifyContent: 'center',
+              color: '#FF6B1A', fontFamily: 'var(--font-bricolage)', fontWeight: 800, fontSize: 15,
               flexShrink: 0,
             }}>
               {initial}
@@ -112,7 +112,7 @@ export default async function AccountPage() {
           <Link
             href="/ayuda"
             style={{
-              whiteSpace: 'nowrap', background: '#1B1F3B', color: '#fff',
+              whiteSpace: 'nowrap', background: '#141310', color: '#fff',
               fontWeight: 700, fontSize: 13.5, padding: '12px 18px',
               borderRadius: 12, textDecoration: 'none',
             }}

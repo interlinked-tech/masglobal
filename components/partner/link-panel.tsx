@@ -49,7 +49,7 @@ export function LinkPanel({ link: initial, appUrl }: Props) {
         <div style={{ fontSize: 36, marginBottom: 14 }}>🔗</div>
         <div style={{
           fontFamily: 'var(--font-bricolage)', fontWeight: 800, fontSize: 20,
-          color: '#1B1F3B', marginBottom: 8,
+          color: '#141310', marginBottom: 8,
         }}>
           Aún no tienes un link de referido
         </div>
@@ -77,7 +77,7 @@ export function LinkPanel({ link: initial, appUrl }: Props) {
 
   return (
     <div style={{
-      background: 'linear-gradient(145deg,#1B1F3B,#252a4d)',
+      background: 'linear-gradient(145deg,#141310,#1e1b17)',
       borderRadius: 20, padding: 'clamp(20px,2.5vw,28px)',
     }}>
       <div style={{
@@ -107,9 +107,9 @@ export function LinkPanel({ link: initial, appUrl }: Props) {
           style={{
             flexShrink: 0, cursor: 'pointer',
             width: 42, height: 42, borderRadius: 12,
-            background: copied ? '#FFB100' : 'rgba(255,255,255,.15)',
-            border: `1px solid ${copied ? '#FFB100' : 'rgba(255,255,255,.25)'}`,
-            color: copied ? '#1B1F3B' : '#fff',
+            background: copied ? '#FF6B1A' : 'rgba(255,255,255,.15)',
+            border: `1px solid ${copied ? '#FF6B1A' : 'rgba(255,255,255,.25)'}`,
+            color: copied ? '#141310' : '#fff',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             transition: 'all .15s',
           }}
@@ -147,7 +147,7 @@ export function LinkPanel({ link: initial, appUrl }: Props) {
       </div>
 
       <p style={{ fontSize: 12.5, color: 'rgba(255,255,255,.68)', marginTop: 12 }}>
-        Ganas <strong style={{ color: '#FFB100' }}>{link.commission_pct}%</strong> de comisión por cada pedido realizado a través de tu link. Tienes 90 días desde el primer clic para que se acredite la venta.
+        Ganas <strong style={{ color: '#FF6B1A' }}>{link.commission_pct}%</strong> de comisión por cada pedido realizado a través de tu link. Tienes 90 días desde el primer clic para que se acredite la venta.
       </p>
     </div>
   )

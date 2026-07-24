@@ -104,7 +104,7 @@ function CalorSelect({
         style={{
           appearance: 'none', WebkitAppearance: 'none',
           background: '#fff', border: '1.5px solid #E0E0E0', borderRadius: 10,
-          padding: '9px 36px 9px 12px', color: '#1B1F3B',
+          padding: '9px 36px 9px 12px', color: '#141310',
           fontFamily: 'var(--font-sans)', fontSize: 14, cursor: 'pointer',
           width: '100%', outline: 'none',
         }}
@@ -271,7 +271,7 @@ export function PackageFilter({
         onClick={() => setGeoTab(value)}
         style={{
           padding: '7px 16px', borderRadius: 100, border: 'none',
-          background: active ? '#1B1F3B' : 'transparent',
+          background: active ? '#141310' : 'transparent',
           color: active ? '#fff' : '#6F7271',
           fontFamily: 'var(--font-sans)', fontSize: 13.5, fontWeight: 700,
           cursor: 'pointer', transition: 'background 0.15s, color 0.15s',
@@ -288,9 +288,9 @@ export function PackageFilter({
       display: 'flex', alignItems: 'center', gap: 8,
       padding: '9px 18px', borderRadius: 100, cursor: 'pointer',
       fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700,
-      border: `1.5px solid ${active ? '#1B1F3B' : '#E0E0E0'}`,
-      background: active ? '#1B1F3B' : '#fff',
-      color: active ? '#fff' : '#1B1F3B',
+      border: `1.5px solid ${active ? '#141310' : '#E0E0E0'}`,
+      background: active ? '#141310' : '#fff',
+      color: active ? '#fff' : '#141310',
       transition: 'all 0.15s',
     }
   }
@@ -342,8 +342,8 @@ export function PackageFilter({
             style={{
               width: '100%', boxSizing: 'border-box',
               paddingLeft: 36, paddingRight: 12, paddingTop: 9, paddingBottom: 9,
-              border: `1.5px solid ${searchFocused ? '#1B1F3B' : '#E0E0E0'}`, borderRadius: 10,
-              background: '#fff', color: '#1B1F3B',
+              border: `1.5px solid ${searchFocused ? '#141310' : '#E0E0E0'}`, borderRadius: 10,
+              background: '#fff', color: '#141310',
               fontFamily: 'var(--font-sans)', fontSize: 14, outline: 'none',
             }}
           />
@@ -455,7 +455,7 @@ export function PackageFilter({
                 style={{
                   padding: '11px 32px', borderRadius: 100,
                   border: '1.5px solid #E0E0E0', background: '#fff',
-                  color: '#1B1F3B', fontFamily: 'var(--font-sans)',
+                  color: '#141310', fontFamily: 'var(--font-sans)',
                   fontSize: 14, fontWeight: 600, cursor: 'pointer',
                 }}
               >

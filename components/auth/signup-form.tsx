@@ -12,7 +12,7 @@ const inputStyle: React.CSSProperties = {
   borderRadius: 10,
   padding: '10px 12px',
   fontSize: 14,
-  color: '#1B1F3B',
+  color: '#141310',
   fontFamily: 'var(--font-sans)',
   background: '#fff',
 }
@@ -51,7 +51,7 @@ export function SignupForm() {
 
   return (
     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <style>{`.auth-input:focus { outline: none; border-color: #1B1F3B; }`}</style>
+      <style>{`.auth-input:focus { outline: none; border-color: #141310; }`}</style>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
         <label htmlFor="name" style={{ fontSize: 13, fontWeight: 600, color: '#6F7271' }}>Nombre completo</label>
@@ -122,7 +122,7 @@ export function SignupForm() {
         ¿Ya tienes cuenta?{' '}
         <Link
           href={`/login${next !== '/' ? `?next=${encodeURIComponent(next)}` : ''}`}
-          style={{ color: '#1B1F3B', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3 }}
+          style={{ color: '#141310', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3 }}
         >
           Inicia sesión
         </Link>

@@ -57,7 +57,7 @@ export default async function HomePage() {
     .filter((p): p is EsimPackage => p != null)
 
   return (
-    <div style={{ color: '#1B1F3B', overflowX: 'hidden', fontFamily: 'var(--font-sans)' }}>
+    <div style={{ color: '#141310', overflowX: 'hidden', fontFamily: 'var(--font-sans)' }}>
 
       {/* ── HERO ──────────────────────────────────────────────────────── */}
       <div style={{ background: '#F4F4F4', padding: '56px clamp(20px,5vw,64px) 0' }}>
@@ -98,7 +98,7 @@ export default async function HomePage() {
                 fontFamily: 'var(--font-bricolage)',
                 fontWeight: 600,
                 fontSize: 'clamp(30px,3.8vw,50px)',
-                color: '#1B1F3B',
+                color: '#141310',
                 lineHeight: 1.14,
                 letterSpacing: '-0.01em',
                 margin: '0 0 18px',
@@ -133,7 +133,7 @@ export default async function HomePage() {
                 padding: 8,
                 display: 'flex',
                 gap: 8,
-                boxShadow: '0 6px 20px rgba(27,31,59,0.10)',
+                boxShadow: '0 6px 20px rgba(20,19,16,0.10)',
                 maxWidth: 440,
               }}
             >
@@ -144,7 +144,7 @@ export default async function HomePage() {
                   flex: 1,
                   padding: '12px 16px',
                   fontSize: 14,
-                  color: '#1B1F3B',
+                  color: '#141310',
                   border: 'none',
                   outline: 'none',
                   background: 'transparent',
@@ -155,7 +155,7 @@ export default async function HomePage() {
               <button
                 type="submit"
                 style={{
-                  background: '#1B1F3B',
+                  background: '#141310',
                   color: '#fff',
                   fontSize: 14,
                   fontWeight: 600,
@@ -228,7 +228,7 @@ export default async function HomePage() {
               fontWeight: 700,
               fontSize: 'clamp(24px,3.4vw,40px)',
               letterSpacing: '-.02em',
-              color: '#1B1F3B',
+              color: '#141310',
               margin: '0 0 4px',
             }}
           >
@@ -241,8 +241,8 @@ export default async function HomePage() {
             style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14 }}
           >
             {[
-              { n: '01', bg: '#FFB100', fg: '#1B1F3B', fgSub: 'rgba(27,31,59,.72)', title: 'Elige tu plan',  sub: 'Por país o región. Filtra por duración y datos hasta encontrar el plan que se ajuste a tu viaje.' },
-              { n: '02', bg: '#1B1F3B', fg: '#FFB100', fgSub: 'rgba(255,255,255,.65)', title: 'Paga seguro', sub: 'Cifrado de extremo a extremo. Paga con tu tarjeta de crédito o débito.' },
+              { n: '01', bg: '#FF6B1A', fg: '#141310', fgSub: 'rgba(20,19,16,.72)', title: 'Elige tu plan',  sub: 'Por país o región. Filtra por duración y datos hasta encontrar el plan que se ajuste a tu viaje.' },
+              { n: '02', bg: '#141310', fg: '#FF6B1A', fgSub: 'rgba(255,255,255,.65)', title: 'Paga seguro', sub: 'Cifrado de extremo a extremo. Paga con tu tarjeta de crédito o débito.' },
               { n: '03', bg: '#E9004C', fg: '#fff', fgSub: 'rgba(255,255,255,.82)', title: 'Recibe tu QR',  sub: 'Llega a tu correo y llega a tu WhatsApp. Escanéalo, activa tu eSIM y listo. Conectado antes de aterrizar.' },
             ].map(({ n, bg, fg, fgSub, title, sub }) => (
               <div
@@ -289,7 +289,7 @@ export default async function HomePage() {
                   fontWeight: 600,
                   fontSize: 'clamp(22px,3.2vw,30px)',
                   letterSpacing: '-.015em',
-                  color: '#1B1F3B',
+                  color: '#141310',
                   margin: 0,
                 }}
               >
@@ -311,9 +311,9 @@ export default async function HomePage() {
       </div>
 
       {/* ── IDENTIDAD ─────────────────────────────────────────────────── */}
-      <div id="negocios" style={{ background: '#1B1F3B' }}>
+      <div id="negocios" style={{ background: '#141310' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto', padding: 'clamp(48px,6.5vw,80px) clamp(20px,5vw,40px)' }}>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.14em', textTransform: 'uppercase', color: 'rgba(255,177,0,.9)', marginBottom: 12 }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.14em', textTransform: 'uppercase', color: 'rgba(255,107,26,.9)', marginBottom: 12 }}>
             PARA QUIEN NO SE DETIENE
           </div>
           <h2 style={{ fontFamily: 'var(--font-bricolage)', fontWeight: 700, fontSize: 'clamp(24px,3.4vw,40px)', letterSpacing: '-.025em', color: '#fff', margin: '0 0 32px' }}>
@@ -322,22 +322,22 @@ export default async function HomePage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 14 }}>
             {[
               {
-                icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB100" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>,
+                icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF6B1A" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>,
                 title: 'El nómada',
                 copy: 'Bali hoy, CDMX el mes que viene. Tu oficina siempre está conectada.',
               },
               {
-                icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB100" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>,
+                icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF6B1A" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>,
                 title: 'El ejecutivo',
                 copy: 'Aterrizas, conectas, cierras el deal. Sin depender de wifi de hotel.',
               },
               {
-                icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB100" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>,
+                icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF6B1A" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>,
                 title: 'El deportista',
                 copy: 'Maratón en Berlín, carrera en Tokio. Tu conexión te sigue el paso.',
               },
               {
-                icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB100" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>,
+                icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF6B1A" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>,
                 title: 'El emprendedor',
                 copy: 'Tu negocio no toma vacaciones. Tampoco tu señal.',
               },
@@ -371,7 +371,7 @@ export default async function HomePage() {
               60s
             </div>
             <div style={{ paddingBottom: 'clamp(6px,1vw,12px)' }}>
-              <div style={{ fontFamily: 'var(--font-bricolage)', fontWeight: 700, fontSize: 'clamp(16px,1.8vw,22px)', color: '#1B1F3B', letterSpacing: '-.01em', lineHeight: 1.2 }}>
+              <div style={{ fontFamily: 'var(--font-bricolage)', fontWeight: 700, fontSize: 'clamp(16px,1.8vw,22px)', color: '#141310', letterSpacing: '-.01em', lineHeight: 1.2 }}>
                 Lo que tardas en estar conectado.
               </div>
               <div style={{ fontSize: 14, color: '#6F7271', marginTop: 4 }}>En cualquier país.</div>
@@ -408,15 +408,15 @@ export default async function HomePage() {
             {/* Con másGlobal */}
             <div
               style={{
-                background: '#1B1F3B',
+                background: '#141310',
                 borderRadius: 20,
                 padding: 'clamp(18px,2vw,24px)',
                 position: 'relative',
                 overflow: 'hidden',
               }}
             >
-              <div style={{ position: 'absolute', right: -20, top: -20, width: 100, height: 100, borderRadius: '50%', background: 'rgba(255,177,0,.12)' }} />
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.06em', textTransform: 'uppercase', color: '#FFB100', marginBottom: 16 }}>
+              <div style={{ position: 'absolute', right: -20, top: -20, width: 100, height: 100, borderRadius: '50%', background: 'rgba(255,107,26,.12)' }} />
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.06em', textTransform: 'uppercase', color: '#FF6B1A', marginBottom: 16 }}>
                 Con másGlobal
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12, position: 'relative' }}>
@@ -464,12 +464,12 @@ export default async function HomePage() {
                 }}
               >
                 <div style={{ fontFamily: 'var(--font-bricolage)', fontSize: 48, lineHeight: 0.5, color: '#E9004C', height: 24 }}>"</div>
-                <p style={{ fontSize: 'clamp(14px,1.3vw,16px)', lineHeight: 1.5, color: '#1B1F3B', fontWeight: 600, margin: '14px 0 20px', letterSpacing: '-.01em', flex: 1 }}>
+                <p style={{ fontSize: 'clamp(14px,1.3vw,16px)', lineHeight: 1.5, color: '#141310', fontWeight: 600, margin: '14px 0 20px', letterSpacing: '-.01em', flex: 1 }}>
                   {quote}
                 </p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                   <div>
-                    <div style={{ fontSize: 13.5, fontWeight: 700, color: '#1B1F3B' }}>{name}</div>
+                    <div style={{ fontSize: 13.5, fontWeight: 700, color: '#141310' }}>{name}</div>
                     <div style={{ fontSize: 11.5, color: '#6F7271' }}>{route} {flag}</div>
                   </div>
                   <span style={{ marginLeft: 'auto', fontSize: 12, color: '#E9004C', letterSpacing: 1, flexShrink: 0 }}>★★★★★</span>
@@ -482,7 +482,7 @@ export default async function HomePage() {
 
 
 {/* ── FINAL CTA ─────────────────────────────────────────────────── */}
-      <div style={{ background: '#1B1F3B' }}>
+      <div style={{ background: '#141310' }}>
         <div
           style={{
             maxWidth: 1000,
@@ -508,7 +508,7 @@ export default async function HomePage() {
               }}
             >
               Empaca. Nosotros nos encargamos{' '}
-              <span style={{ color: '#FFB100' }}>de la señal.</span>
+              <span style={{ color: '#FF6B1A' }}>de la señal.</span>
             </h2>
             <p style={{ fontSize: 'clamp(14px,1.5vw,16px)', color: 'rgba(255,255,255,.72)', margin: '16px 0 0', fontWeight: 400 }}>
               Activa tu eSIM antes de despegar y aterriza en línea.

@@ -13,7 +13,7 @@ function Spinner() {
       <svg width="36" height="36" viewBox="0 0 36 36" fill="none" style={{ animation: 'spin 1s linear infinite' }}>
         <style>{`@keyframes spin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }`}</style>
         <circle cx="18" cy="18" r="14" stroke="#E0E0E0" strokeWidth="3" />
-        <path d="M18 4 A14 14 0 0 1 32 18" stroke="#1B1F3B" strokeWidth="3" strokeLinecap="round" />
+        <path d="M18 4 A14 14 0 0 1 32 18" stroke="#141310" strokeWidth="3" strokeLinecap="round" />
       </svg>
     </div>
   )

@@ -116,7 +116,7 @@ export function CartDrawer() {
         style={{
           position: 'fixed',
           inset: 0,
-          background: 'rgba(27,31,59,0.4)',
+          background: 'rgba(20,19,16,0.4)',
           zIndex: 49,
           opacity: isOpen ? 1 : 0,
           pointerEvents: isOpen ? 'auto' : 'none',
@@ -141,7 +141,7 @@ export function CartDrawer() {
           flexDirection: 'column',
           transform: isOpen ? 'translateX(0)' : 'translateX(100%)',
           transition: 'transform 0.25s ease',
-          boxShadow: '-4px 0 32px rgba(27,31,59,.13)',
+          boxShadow: '-4px 0 32px rgba(20,19,16,.13)',
           fontFamily: 'var(--font-sans)',
         }}
       >
@@ -158,7 +158,7 @@ export function CartDrawer() {
             fontFamily: 'var(--font-bricolage)',
             fontWeight: 800,
             fontSize: 18,
-            color: '#1B1F3B',
+            color: '#141310',
           }}>
             Carrito{items.length > 0 ? ` (${items.length})` : ''}
           </div>
@@ -193,7 +193,7 @@ export function CartDrawer() {
             gap: 12,
             padding: '0 24px',
           }}>
-            <div style={{ color: '#1B1F3B', opacity: 0.18 }}>
+            <div style={{ color: '#141310', opacity: 0.18 }}>
               <BagIcon />
             </div>
             <p style={{ fontSize: 14.5, color: '#6F7271', margin: 0 }}>Tu carrito está vacío</p>
@@ -204,7 +204,7 @@ export function CartDrawer() {
                 borderRadius: 100,
                 border: '1.5px solid #E0E0E0',
                 background: '#fff',
-                color: '#1B1F3B',
+                color: '#141310',
                 fontFamily: 'var(--font-sans)',
                 fontWeight: 600,
                 fontSize: 13.5,
@@ -232,7 +232,7 @@ export function CartDrawer() {
                     <p style={{
                       fontWeight: 600,
                       fontSize: 13.5,
-                      color: '#1B1F3B',
+                      color: '#141310',
                       margin: 0,
                       whiteSpace: 'nowrap',
                       overflow: 'hidden',
@@ -253,7 +253,7 @@ export function CartDrawer() {
                       fontFamily: 'var(--font-bricolage)',
                       fontWeight: 800,
                       fontSize: 17,
-                      color: '#1B1F3B',
+                      color: '#141310',
                       margin: '5px 0 0',
                       letterSpacing: '-.02em',
                     }}>
@@ -280,7 +280,7 @@ export function CartDrawer() {
                       textAlign: 'center',
                       fontSize: 13.5,
                       fontWeight: 700,
-                      color: '#1B1F3B',
+                      color: '#141310',
                       lineHeight: '28px',
                     }}>
                       {quantity}
@@ -322,7 +322,7 @@ export function CartDrawer() {
                   fontFamily: 'var(--font-bricolage)',
                   fontWeight: 800,
                   fontSize: 26,
-                  color: '#1B1F3B',
+                  color: '#141310',
                   letterSpacing: '-.03em',
                 }}>
                   ${total.toFixed(2)}

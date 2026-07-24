@@ -9,16 +9,16 @@ export const metadata: Metadata = {
 const STEPS = [
   {
     n: '01',
-    bg: '#FFB100',
-    fg: '#1B1F3B',
-    fgSub: 'rgba(27,31,59,.72)',
+    bg: '#FF6B1A',
+    fg: '#141310',
+    fgSub: 'rgba(20,19,16,.72)',
     title: 'Elige tu plan',
     sub: 'Por país o región. Filtra por duración y datos hasta encontrar el plan que se ajuste a tu viaje.',
   },
   {
     n: '02',
-    bg: '#1B1F3B',
-    fg: '#FFB100',
+    bg: '#141310',
+    fg: '#FF6B1A',
     fgSub: 'rgba(255,255,255,.65)',
     title: 'Paga seguro',
     sub: 'Cifrado de extremo a extremo. Paga con tu tarjeta de crédito o débito, sin vueltas ni letras chiquitas.',
@@ -35,12 +35,12 @@ const STEPS = [
 
 export default function ComoFuncionaPage() {
   return (
-    <div style={{ color: '#1B1F3B', fontFamily: 'var(--font-sans)', background: '#F4F4F4', minHeight: '100vh' }}>
+    <div style={{ color: '#141310', fontFamily: 'var(--font-sans)', background: '#F4F4F4', minHeight: '100vh' }}>
 
       {/* ── Hero ── */}
       <div
         style={{
-          background: 'linear-gradient(160deg, #1B1F3B, #252a4d)',
+          background: 'linear-gradient(160deg, #141310, #1e1b17)',
           padding: 'clamp(52px,7vw,88px) clamp(20px,5vw,40px)',
         }}
       >
@@ -51,7 +51,7 @@ export default function ComoFuncionaPage() {
               fontSize: 11,
               letterSpacing: '.16em',
               textTransform: 'uppercase',
-              color: 'rgba(255,177,0,.9)',
+              color: 'rgba(255,107,26,.9)',
               marginBottom: 16,
             }}
           >
@@ -144,7 +144,7 @@ export default function ComoFuncionaPage() {
               fontFamily: 'var(--font-bricolage)',
               fontSize: 'clamp(18px,2.2vw,24px)',
               fontWeight: 700,
-              color: '#1B1F3B',
+              color: '#141310',
               margin: '0 0 20px',
               letterSpacing: '-.02em',
             }}
