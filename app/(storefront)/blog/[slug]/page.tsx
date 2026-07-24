@@ -30,12 +30,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   if (!article) notFound()
 
   return (
-    <div style={{ background: '#F4F4F4', minHeight: '100vh', fontFamily: 'var(--font-sans)', color: '#1B1F3B' }}>
+    <div style={{ background: '#F4F4F4', minHeight: '100vh', fontFamily: 'var(--font-sans)', color: '#141310' }}>
 
       {/* Hero */}
       <div
         style={{
-          background: 'linear-gradient(160deg, #1B1F3B, #252a4d)',
+          background: 'linear-gradient(160deg, #141310, #1e1b17)',
           padding: 'clamp(52px,7vw,88px) clamp(20px,5vw,40px)',
         }}
       >
@@ -65,7 +65,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               fontSize: 11,
               letterSpacing: '.14em',
               textTransform: 'uppercase',
-              color: 'rgba(255,177,0,.9)',
+              color: 'rgba(255,107,26,.9)',
               marginBottom: 14,
             }}
           >
@@ -135,7 +135,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                     fontWeight: 700,
                     fontSize: 'clamp(18px,2vw,22px)',
                     letterSpacing: '-.02em',
-                    color: '#1B1F3B',
+                    color: '#141310',
                     margin: i === 0 ? '0 0 14px' : '36px 0 14px',
                     lineHeight: 1.2,
                   }}
@@ -168,7 +168,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <div
           style={{
             marginTop: 32,
-            background: 'linear-gradient(160deg, #1B1F3B, #252a4d)',
+            background: 'linear-gradient(160deg, #141310, #1e1b17)',
             borderRadius: 22,
             padding: 'clamp(28px,4vw,44px)',
             textAlign: 'center',
@@ -181,7 +181,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               fontSize: 11,
               letterSpacing: '.14em',
               textTransform: 'uppercase',
-              color: 'rgba(255,177,0,.9)',
+              color: 'rgba(255,107,26,.9)',
               marginBottom: 14,
             }}
           >

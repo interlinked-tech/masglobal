@@ -9,11 +9,11 @@ interface Props {
 
 export function LegalPage({ eyebrow, title, lastUpdated, children }: Props) {
   return (
-    <div style={{ background: '#F4F4F4', color: '#1B1F3B', fontFamily: 'var(--font-sans)' }}>
+    <div style={{ background: '#F4F4F4', color: '#141310', fontFamily: 'var(--font-sans)' }}>
 
       {/* Hero */}
       <div style={{
-        background: 'linear-gradient(160deg,#1B1F3B,#252a4d)',
+        background: 'linear-gradient(160deg,#141310,#1e1b17)',
         color: '#fff',
         padding: 'clamp(40px,5vw,64px) clamp(20px,5vw,40px)',
       }}>
@@ -66,7 +66,7 @@ export function H2({ children }: { children: React.ReactNode }) {
     <h2 style={{
       fontFamily: 'var(--font-bricolage)', fontWeight: 800,
       fontSize: 'clamp(18px,2.2vw,22px)', letterSpacing: '-.02em',
-      color: '#1B1F3B', margin: '36px 0 12px',
+      color: '#141310', margin: '36px 0 12px',
     }}>
       {children}
     </h2>
@@ -93,7 +93,7 @@ export function LI({ children }: { children: React.ReactNode }) {
   return <li style={{ marginBottom: 6 }}>{children}</li>
 }
 
-export function CalloutBox({ children, color = '#1B1F3B' }: { children: React.ReactNode; color?: string }) {
+export function CalloutBox({ children, color = '#141310' }: { children: React.ReactNode; color?: string }) {
   return (
     <div style={{
       background: '#fff', border: `1.5px solid #E0E0E0`,
@@ -121,7 +121,7 @@ export function DataTable({ rows }: { rows: [string, string, string][] }) {
         <tbody>
           {rows.map(([a, b, c], i) => (
             <tr key={i} style={{ borderTop: '1px solid #f1e8d8', background: i % 2 === 0 ? '#fff' : '#fdf8f0' }}>
-              <td style={{ padding: '10px 14px', fontWeight: 700, color: '#1B1F3B' }}>{a}</td>
+              <td style={{ padding: '10px 14px', fontWeight: 700, color: '#141310' }}>{a}</td>
               <td style={{ padding: '10px 14px', color: '#6F7271' }}>{b}</td>
               <td style={{ padding: '10px 14px', color: '#6F7271' }}>{c}</td>
             </tr>
@@ -146,7 +146,7 @@ export function CookieTable({ rows }: { rows: [string, string, string][] }) {
         <tbody>
           {rows.map(([a, b, c], i) => (
             <tr key={i} style={{ borderTop: '1px solid #f1e8d8', background: i % 2 === 0 ? '#fff' : '#fdf8f0' }}>
-              <td style={{ padding: '10px 14px', fontFamily: 'var(--font-mono)', fontSize: 12, color: '#1B1F3B' }}>{a}</td>
+              <td style={{ padding: '10px 14px', fontFamily: 'var(--font-mono)', fontSize: 12, color: '#141310' }}>{a}</td>
               <td style={{ padding: '10px 14px', color: '#6F7271' }}>{b}</td>
               <td style={{ padding: '10px 14px', color: '#6F7271', whiteSpace: 'nowrap' }}>{c}</td>
             </tr>

@@ -45,7 +45,7 @@ export default function PoliticaPrivacidadPage() {
         <LI>Cookie de referido (<code style={{ fontFamily: 'var(--font-mono)', fontSize: 12.5, background: '#f0e8da', padding: '1px 4px', borderRadius: 3 }}>ref_slug</code>): si llegaste al sitio a través del link de un afiliado, guardamos su identificador durante 30 días para acreditar la comisión correspondiente.</LI>
       </UL>
 
-      <CalloutBox color="#1B1F3B">
+      <CalloutBox color="#141310">
         <strong>Sin analítica ni publicidad.</strong> No usamos Google Analytics, Meta Pixel, ni ningún servicio de rastreo de comportamiento. No vendemos datos a terceros.
       </CalloutBox>
 

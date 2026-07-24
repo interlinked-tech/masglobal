@@ -11,7 +11,7 @@ function LeafIcon() {
   return (
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
       <path d="M12 21V11M12 11c0-3 2-5 5-5 0 3-2 5-5 5Zm0 0c0-3-2-5-5-5 0 3 2 5 5 5Z"
-        stroke="#1B1F3B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        stroke="#141310" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
@@ -79,7 +79,7 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
   return (
     <>
     <div style={{
-      background: '#F4F4F4', color: '#1B1F3B',
+      background: '#F4F4F4', color: '#141310',
       fontFamily: 'var(--font-sans)', minHeight: '100vh',
     }}>
       <div style={{ maxWidth: 640, margin: '0 auto', padding: 'clamp(40px,6vw,80px) clamp(20px,5vw,40px)' }}>
@@ -88,10 +88,10 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 22 }}>
           <div style={{
             width: 56, height: 56, flexShrink: 0, borderRadius: '50%',
-            background: '#1B1F3B', display: 'flex', alignItems: 'center', justifyContent: 'center',
+            background: '#141310', display: 'flex', alignItems: 'center', justifyContent: 'center',
           }}>
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
-              <path d="M5 13l4 4 10-10" stroke="#FFB100" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M5 13l4 4 10-10" stroke="#FF6B1A" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
           <div>
@@ -125,7 +125,7 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
           background: '#fff', border: '1.5px solid #E0E0E0', borderRadius: 14,
           fontSize: 13, color: '#6F7271', lineHeight: 1.45,
         }}>
-          <strong style={{ color: '#1B1F3B' }}>Tip:</strong>{' '}
+          <strong style={{ color: '#141310' }}>Tip:</strong>{' '}
           Instala la eSIM ahora con WiFi. Los datos solo empiezan a contar cuando la activas en tu destino.
           ¿Dudas? Ve nuestra guía de instalación.
         </div>
@@ -137,7 +137,7 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
               href="/cuenta"
               style={{
                 flex: '1 1 200px', textAlign: 'center',
-                background: '#1B1F3B', color: '#fff',
+                background: '#141310', color: '#fff',
                 fontWeight: 700, fontSize: 15, padding: 15,
                 borderRadius: 14, textDecoration: 'none',
               }}
@@ -149,8 +149,8 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
             href="/que-es-esim"
             style={{
               flex: '1 1 200px', textAlign: 'center',
-              background: '#fff', border: '2px solid #1B1F3B',
-              color: '#1B1F3B', fontWeight: 700, fontSize: 15,
+              background: '#fff', border: '2px solid #141310',
+              color: '#141310', fontWeight: 700, fontSize: 15,
               padding: 13, borderRadius: 14, textDecoration: 'none',
             }}
           >
@@ -167,7 +167,7 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
           }}>
             <div style={{
               fontFamily: 'var(--font-bricolage)', fontWeight: 800,
-              fontSize: 'clamp(16px,1.8vw,20px)', color: '#1B1F3B',
+              fontSize: 'clamp(16px,1.8vw,20px)', color: '#141310',
               margin: '0 0 8px',
             }}>
               Crea tu cuenta para ver todas tus eSIMs en un solo lugar

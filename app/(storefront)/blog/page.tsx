@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   description: 'Guías, consejos y perspectivas sobre conectividad global, eSIM y viajes.',
 }
 
-const CARD_BG = ['#E9004C', '#1B1F3B', '#FFB100']
-const CARD_FG = ['#fff', '#fff', '#1B1F3B']
+const CARD_BG = ['#E9004C', '#141310', '#FF6B1A']
+const CARD_FG = ['#fff', '#fff', '#141310']
 
 function formatDate(iso: string): string {
   const d = new Date(iso)
@@ -18,19 +18,19 @@ function formatDate(iso: string): string {
 
 export default function BlogPage() {
   return (
-    <div style={{ background: '#F4F4F4', minHeight: '100vh', fontFamily: 'var(--font-sans)', color: '#1B1F3B' }}>
+    <div style={{ background: '#F4F4F4', minHeight: '100vh', fontFamily: 'var(--font-sans)', color: '#141310' }}>
       <style>{`
         [data-blog-grid]{grid-template-columns:repeat(3,1fr)}
         @media(max-width:900px){[data-blog-grid]{grid-template-columns:repeat(2,1fr)}}
         @media(max-width:600px){[data-blog-grid]{grid-template-columns:1fr}}
         [data-blog-card]{transition:transform .15s,box-shadow .15s}
-        [data-blog-card]:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(27,31,59,.10)}
+        [data-blog-card]:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(20,19,16,.10)}
       `}</style>
 
       {/* Hero */}
-      <div style={{ background: 'linear-gradient(160deg, #1B1F3B, #252a4d)', padding: 'clamp(52px,7vw,88px) clamp(20px,5vw,40px)' }}>
+      <div style={{ background: 'linear-gradient(160deg, #141310, #1e1b17)', padding: 'clamp(52px,7vw,88px) clamp(20px,5vw,40px)' }}>
         <div style={{ maxWidth: 780, margin: '0 auto', textAlign: 'center' }}>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.16em', textTransform: 'uppercase', color: 'rgba(255,177,0,.9)', marginBottom: 16 }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.16em', textTransform: 'uppercase', color: 'rgba(255,107,26,.9)', marginBottom: 16 }}>
             masGlobal blog
           </div>
           <h1 style={{ fontFamily: 'var(--font-bricolage)', fontWeight: 700, fontSize: 'clamp(28px,4.5vw,52px)', letterSpacing: '-.035em', color: '#fff', margin: '0 0 16px', lineHeight: 1.1 }}>
@@ -97,7 +97,7 @@ export default function BlogPage() {
                   <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '.12em', textTransform: 'uppercase', color: '#6F7271', marginBottom: 10 }}>
                     {formatDate(article.date)}
                   </div>
-                  <h2 style={{ fontFamily: 'var(--font-bricolage)', fontWeight: 700, fontSize: 'clamp(16px,1.6vw,19px)', letterSpacing: '-.02em', color: '#1B1F3B', margin: '0 0 10px', lineHeight: 1.25 }}>
+                  <h2 style={{ fontFamily: 'var(--font-bricolage)', fontWeight: 700, fontSize: 'clamp(16px,1.6vw,19px)', letterSpacing: '-.02em', color: '#141310', margin: '0 0 10px', lineHeight: 1.25 }}>
                     {article.title}
                   </h2>
                   <p style={{ fontSize: 13.5, color: '#6F7271', lineHeight: 1.55, margin: '0 0 18px', flex: 1 }}>

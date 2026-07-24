@@ -19,16 +19,16 @@ Todo el frontend de cara al cliente (storefront) sigue el sistema **masGlobal**.
 | Token CSS              | Valor     | Uso                                         |
 |------------------------|-----------|---------------------------------------------|
 | `--color-magenta`      | `#E9004C` | Color hero / acento primario / CTAs         |
-| `--color-navy`         | `#1B1F3B` | Azul marino: texto principal, fondos oscuros|
-| `--color-gold`         | `#FFB100` | Acento secundario / badges / highlights     |
+| `--color-navy`         | `#141310` | Negro cálido: texto principal, fondos oscuros|
+| `--color-gold`         | `#FF6B1A` | Naranja: acento secundario / badges / highlights |
 | `--color-bg`           | `#F4F4F4` | Fondo gris claro                            |
 | `--color-gray-mid`     | `#6F7271` | Texto secundario / placeholders             |
 
 Aliases backward-compat (inline styles existentes usan tokens anteriores remapeados):
 - `--color-sand` → `#F4F4F4` (era `#fbf3e4`)
-- `--color-blue-primary` → `#1B1F3B` (era `#0d3b54`)
+- `--color-blue-primary` → `#141310` (era `#0d3b54`)
 - `--color-red-cta` → `#E9004C` (era `#f9100c`)
-- `--color-lime` → `#FFB100` (era `#d3f00a`)
+- `--color-lime` → `#FF6B1A` (era `#d3f00a`)
 
 Colores semanticos de datos eSIM (sin cambio: funcionales, no de marca):
 - Verde `#1c6b3f` — >50% restante
@@ -64,16 +64,16 @@ font-weight: 700
 
 **Boton secundario (outline):**
 ```
-background: #fff | color: #1B1F3B
-border: 1.5px solid #E0E0E0 (o #1B1F3B para mayor contraste)
+background: #fff | color: #141310
+border: 1.5px solid #E0E0E0 (o #141310 para mayor contraste)
 border-radius: 100px
 ```
 
 **Hero de seccion:**
 ```
-background: linear-gradient(160deg, #1B1F3B, #252a4d)
+background: linear-gradient(160deg, #141310, #1e1b17)
 padding: clamp(52px,7vw,88px) clamp(20px,5vw,40px)
-Eyebrow: font-mono, font-size 11px, letter-spacing .16em, uppercase, color rgba(255,177,0,.9)
+Eyebrow: font-mono, font-size 11px, letter-spacing .16em, uppercase, color rgba(255,107,26,.9)
 Heading: font-bricolage, font-weight 700, letter-spacing -.035em
 ```
 

@@ -68,8 +68,8 @@ export function Navbar() {
       <style>{`
         @media(max-width:768px){[data-nav-links]{display:none!important}}
         [data-nav-link]:hover{opacity:1!important}
-        [data-btn-cart]:hover{background:rgba(27,31,59,.06)!important}
-        [data-btn-user]:hover{background:rgba(27,31,59,.06)!important}
+        [data-btn-cart]:hover{background:rgba(20,19,16,.06)!important}
+        [data-btn-user]:hover{background:rgba(20,19,16,.06)!important}
         [data-more-link]:hover{background:#F4F4F4!important}
         [data-auth-link]:hover{opacity:1!important}
       `}</style>
@@ -108,7 +108,7 @@ export function Navbar() {
                 fontFamily: 'var(--font-sans)',
                 fontSize: 14,
                 fontWeight: 500,
-                color: '#1B1F3B',
+                color: '#141310',
                 textDecoration: 'none',
                 opacity: 0.75,
                 whiteSpace: 'nowrap',
@@ -127,7 +127,7 @@ export function Navbar() {
                 fontFamily: 'var(--font-sans)',
                 fontSize: 14,
                 fontWeight: 500,
-                color: '#1B1F3B',
+                color: '#141310',
                 background: 'none',
                 border: 'none',
                 cursor: 'pointer',
@@ -167,7 +167,7 @@ export function Navbar() {
                   background: '#fff',
                   border: '1.5px solid #E0E0E0',
                   borderRadius: 14,
-                  boxShadow: '0 8px 24px rgba(27,31,59,.10)',
+                  boxShadow: '0 8px 24px rgba(20,19,16,.10)',
                   padding: '6px 0',
                   minWidth: 200,
                   zIndex: 100,
@@ -185,7 +185,7 @@ export function Navbar() {
                       fontFamily: 'var(--font-sans)',
                       fontSize: 14,
                       fontWeight: 500,
-                      color: '#1B1F3B',
+                      color: '#141310',
                       textDecoration: 'none',
                       transition: 'background .1s',
                     }}
@@ -216,7 +216,7 @@ export function Navbar() {
               background: 'none',
               border: 'none',
               cursor: 'pointer',
-              color: '#1B1F3B',
+              color: '#141310',
               borderRadius: 8,
               flexShrink: 0,
               transition: 'background .15s',
@@ -266,7 +266,7 @@ export function Navbar() {
                   background: 'none',
                   border: 'none',
                   cursor: 'pointer',
-                  color: '#1B1F3B',
+                  color: '#141310',
                   borderRadius: 8,
                   flexShrink: 0,
                   transition: 'background .15s',
@@ -307,7 +307,7 @@ export function Navbar() {
                     fontFamily: 'var(--font-sans)',
                     fontSize: 13.5,
                     fontWeight: 600,
-                    color: '#1B1F3B',
+                    color: '#141310',
                     textDecoration: 'none',
                     opacity: 0.75,
                     whiteSpace: 'nowrap',
@@ -324,7 +324,7 @@ export function Navbar() {
                     fontFamily: 'var(--font-sans)',
                     fontSize: 13.5,
                     fontWeight: 600,
-                    color: '#1B1F3B',
+                    color: '#141310',
                     textDecoration: 'none',
                     opacity: 0.75,
                     whiteSpace: 'nowrap',

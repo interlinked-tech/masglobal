@@ -189,7 +189,7 @@ export default async function PlanesPage({
   return (
     <div style={{
       background: '#F4F4F4', minHeight: '100vh',
-      fontFamily: 'var(--font-sans)', color: '#1B1F3B',
+      fontFamily: 'var(--font-sans)', color: '#141310',
     }}>
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: 'clamp(32px,4vw,56px) clamp(20px,5vw,40px) 60px' }}>
         <div style={{ marginBottom: 'clamp(24px,3vw,36px)' }}>
@@ -203,7 +203,7 @@ export default async function PlanesPage({
           <h1 style={{
             fontFamily: 'var(--font-bricolage)', fontWeight: 800,
             fontSize: 'clamp(28px,4vw,42px)', letterSpacing: '-.03em',
-            color: '#1B1F3B', margin: 0,
+            color: '#141310', margin: 0,
           }}>
             Planes eSIM
           </h1>

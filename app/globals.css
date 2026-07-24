@@ -26,8 +26,8 @@
 
   /* Tokens nuevos masGlobal */
   --color-magenta: #E9004C;       /* Color hero / acento primario / CTAs */
-  --color-navy: #1B1F3B;          /* Azul marino - texto principal, fondos oscuros */
-  --color-gold: #FFB100;          /* Acento secundario / badges / highlights */
+  --color-navy: #141310;          /* Azul marino - texto principal, fondos oscuros */
+  --color-gold: #FF6B1A;          /* Acento secundario / badges / highlights */
   --color-bg: #F4F4F4;            /* Fondo gris claro */
   --color-gray-mid: #6F7271;      /* Texto secundario / placeholders */
 
@@ -35,10 +35,10 @@
   --color-sand: #F4F4F4;          /* era #fbf3e4 (sand calor) */
   --color-sand-border: #E0E0E0;   /* era #ecdcc2 */
   --color-sand-300: #D0D0D0;      /* era #e7cfa9 */
-  --color-blue-primary: #1B1F3B;  /* era #0d3b54 */
-  --color-blue-deep: #12162d;     /* era #0a2e42 */
-  --color-blue-700: #252a4d;      /* era #134b66 */
-  --color-lime: #FFB100;          /* era #d3f00a (lime) → dorado masGlobal */
+  --color-blue-primary: #141310;  /* era #0d3b54 */
+  --color-blue-deep: #0d0c0a;     /* era #0a2e42 */
+  --color-blue-700: #1e1b17;      /* era #134b66 */
+  --color-lime: #FF6B1A;          /* era #d3f00a (lime) → dorado masGlobal */
   --color-red-cta: #E9004C;       /* era #f9100c (rojo) → magenta masGlobal */
   --color-ink-soft: #3f4350;      /* era #3f5560 */
   --color-muted-brand: #6F7271;   /* era #6a7a82 */

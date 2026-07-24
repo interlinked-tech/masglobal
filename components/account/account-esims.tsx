@@ -32,9 +32,9 @@ const NAME_ES: Record<string, string> = {
 }
 
 const REGION_TINTS: Record<string, string> = {
-  'Latin America': '#1B1F3B', 'North America': '#1a6e7e',
-  'South America': '#357a55', 'Europe': '#1B1F3B',
-  'Asia': '#252a4d', 'Caribbean': '#1f8a9e',
+  'Latin America': '#141310', 'North America': '#1a6e7e',
+  'South America': '#357a55', 'Europe': '#141310',
+  'Asia': '#1e1b17', 'Caribbean': '#1f8a9e',
   'Middle East': '#2a4a5c', 'Africa': '#1a6e7e', 'Global': '#2a4a5c',
 }
 
@@ -90,7 +90,7 @@ function LeafIcon() {
   return (
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
       <path d="M12 21V11M12 11c0-3 2-5 5-5 0 3-2 5-5 5Zm0 0c0-3-2-5-5-5 0 3 2 5 5 5Z"
-        stroke="#1B1F3B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        stroke="#141310" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
@@ -143,7 +143,7 @@ function EsimCard({ esim }: { esim: FlatEsim }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <span style={{ fontSize: 17 }}>{esim.flag}</span>
               <span style={{
-                fontFamily: 'var(--font-bricolage)', fontWeight: 800, fontSize: 18, color: '#1B1F3B',
+                fontFamily: 'var(--font-bricolage)', fontWeight: 800, fontSize: 18, color: '#141310',
               }}>{esim.displayName}</span>
               <span style={{
                 whiteSpace: 'nowrap',
@@ -173,16 +173,16 @@ function EsimCard({ esim }: { esim: FlatEsim }) {
               rel="noopener noreferrer"
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: 7,
-                background: '#1B1F3B', color: '#fff', textDecoration: 'none',
+                background: '#141310', color: '#fff', textDecoration: 'none',
                 fontSize: 12.5, fontWeight: 700,
                 padding: '10px 14px', borderRadius: 11,
               }}
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                <rect x="4" y="4" width="6" height="6" rx="1" stroke="#FFB100" strokeWidth="1.8" />
+                <rect x="4" y="4" width="6" height="6" rx="1" stroke="#FF6B1A" strokeWidth="1.8" />
                 <rect x="14" y="4" width="6" height="6" rx="1" stroke="#fff" strokeWidth="1.8" />
                 <rect x="4" y="14" width="6" height="6" rx="1" stroke="#fff" strokeWidth="1.8" />
-                <rect x="14" y="14" width="2.5" height="2.5" fill="#FFB100" />
+                <rect x="14" y="14" width="2.5" height="2.5" fill="#FF6B1A" />
               </svg>
               Ver QR
             </a>
@@ -202,7 +202,7 @@ function EsimCard({ esim }: { esim: FlatEsim }) {
           <Link
             href="/planes"
             style={{
-              background: '#fff', color: '#1B1F3B',
+              background: '#fff', color: '#141310',
               border: '1.5px solid #e4d9c5',
               fontSize: 12.5, fontWeight: 700,
               padding: '10px 14px', borderRadius: 11, textDecoration: 'none',
@@ -291,8 +291,8 @@ export function AccountEsims({ orders }: Props) {
               padding: '9px 17px', borderRadius: 100,
               transition: 'all .15s',
               ...(t === tab
-                ? { background: '#1B1F3B', color: '#fff', border: '1px solid #1B1F3B' }
-                : { background: '#fff', color: '#1B1F3B', border: '1px solid #E0E0E0' }),
+                ? { background: '#141310', color: '#fff', border: '1px solid #141310' }
+                : { background: '#fff', color: '#141310', border: '1px solid #E0E0E0' }),
             }}
           >
             {t}

@@ -68,7 +68,7 @@ export default async function PartnerPage() {
 
   return (
     <div style={{
-      background: '#F4F4F4', color: '#1B1F3B',
+      background: '#F4F4F4', color: '#141310',
       fontFamily: 'var(--font-sans)', minHeight: '100vh',
     }}>
       <div style={{ maxWidth: 900, margin: '0 auto', padding: 'clamp(28px,3.5vw,48px) clamp(20px,5vw,40px) 72px' }}>
@@ -88,7 +88,7 @@ export default async function PartnerPage() {
             Programa de referidos
           </h1>
           <p style={{ fontSize: 15, color: '#6F7271', margin: 0 }}>
-            Comparte tu link y gana <strong style={{ color: '#1B1F3B' }}>10% de comisión</strong> por cada venta que refieras.
+            Comparte tu link y gana <strong style={{ color: '#141310' }}>10% de comisión</strong> por cada venta que refieras.
           </p>
         </div>
 
@@ -140,7 +140,7 @@ export default async function PartnerPage() {
               </div>
               <div style={{
                 fontFamily: 'var(--font-bricolage)', fontWeight: 800,
-                fontSize: 'clamp(26px,3vw,36px)', lineHeight: .9, color: '#1B1F3B',
+                fontSize: 'clamp(26px,3vw,36px)', lineHeight: .9, color: '#141310',
               }}>
                 {value}
               </div>
@@ -160,7 +160,7 @@ export default async function PartnerPage() {
               <div>
                 <div style={{
                   fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '.1em',
-                  textTransform: 'uppercase', color: 'rgba(255,177,0,.8)', marginBottom: 8,
+                  textTransform: 'uppercase', color: 'rgba(255,107,26,.8)', marginBottom: 8,
                 }}>
                   Saldo acumulado
                 </div>
@@ -185,7 +185,7 @@ export default async function PartnerPage() {
                     <div style={{
                       fontFamily: 'var(--font-bricolage)', fontWeight: 800,
                       fontSize: 'clamp(28px,3.5vw,42px)', lineHeight: .9,
-                      color: '#FFB100',
+                      color: '#FF6B1A',
                     }}>
                       ${balance.paid.toFixed(2)}
                     </div>
@@ -288,7 +288,7 @@ export default async function PartnerPage() {
             <div style={{ fontSize: 14, fontWeight: 700 }}>¿Dudas sobre tu saldo o comisiones?</div>
             <div style={{ fontSize: 12.5, color: '#6F7271', marginTop: 2 }}>
               Escríbenos a{' '}
-              <a href="mailto:hola@masglobal.mx" style={{ color: '#1B1F3B', fontWeight: 700 }}>
+              <a href="mailto:hola@masglobal.mx" style={{ color: '#141310', fontWeight: 700 }}>
                 hola@masglobal.mx
               </a>
             </div>

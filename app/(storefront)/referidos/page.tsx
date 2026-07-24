@@ -13,11 +13,11 @@ export default async function ReferidosPage() {
   const { data: { user } } = await supabase.auth.getUser()
 
   return (
-    <div style={{ background: '#F4F4F4', color: '#1B1F3B', fontFamily: 'var(--font-sans)' }}>
+    <div style={{ background: '#F4F4F4', color: '#141310', fontFamily: 'var(--font-sans)' }}>
 
       {/* ── 1. Hero ── */}
       <section style={{
-        background: 'linear-gradient(160deg,#1B1F3B,#252a4d)',
+        background: 'linear-gradient(160deg,#141310,#1e1b17)',
         color: '#fff',
         padding: 'clamp(52px,7vw,88px) clamp(20px,5vw,40px)',
       }}>
@@ -31,8 +31,8 @@ export default async function ReferidosPage() {
           <div style={{ flex: '1 1 360px', minWidth: 0 }}>
             <div style={{
               fontFamily: 'var(--font-mono)', fontSize: 10.5, letterSpacing: '.1em',
-              textTransform: 'uppercase', color: '#FFB100',
-              border: '1px solid rgba(255,177,0,.4)',
+              textTransform: 'uppercase', color: '#FF6B1A',
+              border: '1px solid rgba(255,107,26,.4)',
               display: 'inline-block', padding: '6px 13px',
               borderRadius: 100, marginBottom: 24,
             }}>
@@ -45,7 +45,7 @@ export default async function ReferidosPage() {
               margin: '0 0 20px', lineHeight: .94,
             }}>
               Comparte masGlobal.<br />
-              <span style={{ color: '#FFB100' }}>Gana con cada viaje.</span>
+              <span style={{ color: '#FF6B1A' }}>Gana con cada viaje.</span>
             </h1>
 
             <p style={{
@@ -129,11 +129,11 @@ export default async function ReferidosPage() {
               <div style={{
                 fontFamily: 'var(--font-bricolage)', fontWeight: 800,
                 fontSize: 'clamp(32px,4.5vw,50px)', letterSpacing: '-.04em',
-                lineHeight: .9, color: '#1B1F3B', marginBottom: 8,
+                lineHeight: .9, color: '#141310', marginBottom: 8,
               }}>
                 {stat.n}
               </div>
-              <div style={{ fontSize: 13.5, fontWeight: 700, color: '#1B1F3B', marginBottom: 4 }}>
+              <div style={{ fontSize: 13.5, fontWeight: 700, color: '#141310', marginBottom: 4 }}>
                 {stat.label}
               </div>
               <div style={{
@@ -185,7 +185,7 @@ export default async function ReferidosPage() {
                 <div style={{ marginBottom: 14 }}>
                   <div style={{
                     width: 40, height: 40, borderRadius: '50%',
-                    background: '#1B1F3B', color: '#FFB100',
+                    background: '#141310', color: '#FF6B1A',
                     fontFamily: 'var(--font-mono)', fontSize: 11.5, fontWeight: 700,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                   }}>
@@ -194,7 +194,7 @@ export default async function ReferidosPage() {
                 </div>
                 <div style={{
                   fontFamily: 'var(--font-bricolage)', fontWeight: 800,
-                  fontSize: 17, marginBottom: 8, color: '#1B1F3B',
+                  fontSize: 17, marginBottom: 8, color: '#141310',
                 }}>
                   {step.title}
                 </div>
@@ -208,14 +208,14 @@ export default async function ReferidosPage() {
 
         {/* ── 5. CTA final ── */}
         <section style={{
-          background: 'linear-gradient(145deg,#1B1F3B,#252a4d)',
+          background: 'linear-gradient(145deg,#141310,#1e1b17)',
           borderRadius: 24,
           padding: 'clamp(36px,4vw,56px) clamp(24px,4vw,48px)',
           textAlign: 'center',
         }}>
           <div style={{
             fontFamily: 'var(--font-mono)', fontSize: 10.5, letterSpacing: '.12em',
-            textTransform: 'uppercase', color: 'rgba(255,177,0,.85)', marginBottom: 14,
+            textTransform: 'uppercase', color: 'rgba(255,107,26,.85)', marginBottom: 14,
           }}>
             ¿Listo para empezar?
           </div>
@@ -231,7 +231,7 @@ export default async function ReferidosPage() {
             fontSize: 14, lineHeight: 1.65,
             margin: '0 auto 28px', maxWidth: 560,
             color: 'rgba(255,255,255,.88)',
-            borderLeft: '3px solid #FFB100',
+            borderLeft: '3px solid #FF6B1A',
             paddingLeft: 14, textAlign: 'left',
           }}>
             Comparte masGlobal con tu audiencia y cobra el 10% de cada venta que generes. Sin topes. Sin mínimos. Sin contratos.
@@ -240,7 +240,7 @@ export default async function ReferidosPage() {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center', marginBottom: 16 }}>
             {user ? (
               <Link href="/afiliados" style={{
-                background: '#FFB100', color: '#1B1F3B',
+                background: '#FF6B1A', color: '#141310',
                 fontWeight: 700, fontSize: 16, padding: '15px 28px',
                 borderRadius: 100, textDecoration: 'none',
               }}>
@@ -249,7 +249,7 @@ export default async function ReferidosPage() {
             ) : (
               <>
                 <Link href="/signup" style={{
-                  background: '#FFB100', color: '#1B1F3B',
+                  background: '#FF6B1A', color: '#141310',
                   fontWeight: 700, fontSize: 16, padding: '15px 28px',
                   borderRadius: 100, textDecoration: 'none',
                 }}>

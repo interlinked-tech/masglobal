@@ -60,7 +60,7 @@ export const ARTICLES: Article[] = [
     title: 'El roaming ya no es cosa de gente ocupada. Es cosa de gente desactualizada.',
     meta: 'Los ejecutivos que más viajan dejaron el roaming hace años. Esto es lo que saben que tú todavía no.',
     date: '2026-07-05',
-    accentColor: '#1B1F3B',
+    accentColor: '#141310',
     imageSrc: '/images/blog/roaming.png',
     sections: [
       {
@@ -97,7 +97,7 @@ export const ARTICLES: Article[] = [
     title: 'Entrenar en 5 países en un mes: cómo los nómadas mantienen su rutina sin excusas',
     meta: 'El viaje no es excusa para perder tu rutina. Es la oportunidad de reinventarla.',
     date: '2026-07-10',
-    accentColor: '#FFB100',
+    accentColor: '#FF6B1A',
     imageSrc: '/images/blog/viajero-fitness.png',
     sections: [
       {

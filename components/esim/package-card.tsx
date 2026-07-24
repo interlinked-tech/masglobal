@@ -99,7 +99,7 @@ export function PackageCard({ pkg }: { pkg: EsimPackage }) {
           flexDirection: 'column',
           height: '100%',
           boxSizing: 'border-box',
-          boxShadow: hovered ? '0 4px 18px -4px rgba(27,31,59,.12)' : 'none',
+          boxShadow: hovered ? '0 4px 18px -4px rgba(20,19,16,.12)' : 'none',
           transition: 'box-shadow 0.15s, border-color 0.15s',
         }}
       >
@@ -118,7 +118,7 @@ export function PackageCard({ pkg }: { pkg: EsimPackage }) {
             fontWeight: 800,
             fontSize: 17,
             lineHeight: 1.2,
-            color: '#1B1F3B',
+            color: '#141310',
             letterSpacing: '-.025em',
           }}>
             {destination}
@@ -165,7 +165,7 @@ export function PackageCard({ pkg }: { pkg: EsimPackage }) {
             fontWeight: 800,
             fontSize: 'clamp(20px,2.5vw,26px)',
             letterSpacing: '-.03em',
-            color: '#1B1F3B',
+            color: '#141310',
             lineHeight: 1,
           }}>
             ${pkg.price_usd.toFixed(2)}

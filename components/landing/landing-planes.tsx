@@ -44,10 +44,10 @@ function pkgFlagSrc(pkg: EsimPackage): string | null {
 
 // ── Gradient fallback for cards without a photo ───────────────────────────────
 const CARD_COLORS: [string, string][] = [
-  ['#1B1F3B', '#252a4d'],
+  ['#141310', '#1e1b17'],
   ['#E9004C', '#d10047'],
   ['#6F7271', '#7d807f'],
-  ['#FFB100', '#f0a500'],
+  ['#FF6B1A', '#f0a500'],
 ]
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -148,7 +148,7 @@ function DestinationCard({ pkg, name, colorIndex, href, flagSrc, imageHeight }: 
             height: imageHeight,
             flexShrink: 0,
             background: flagSrc
-              ? '#1B1F3B'
+              ? '#141310'
               : `repeating-linear-gradient(115deg,${c1},${c1} 12px,${c2} 12px,${c2} 24px)`,
           }}
         >
@@ -180,7 +180,7 @@ function DestinationCard({ pkg, name, colorIndex, href, flagSrc, imageHeight }: 
                 fontFamily: 'var(--font-bricolage)',
                 fontWeight: 700,
                 fontSize: 15,
-                color: '#1B1F3B',
+                color: '#141310',
                 lineHeight: 1.2,
                 marginBottom: 4,
               }}
@@ -270,7 +270,7 @@ export function LandingPlanes({ packages, regionalPackages }: Props) {
         @media(max-width:900px){[data-dest-grid]{grid-template-columns:repeat(2,1fr)}}
         @media(max-width:480px){[data-dest-grid]{grid-template-columns:repeat(2,1fr)}}
         [data-dest-card]{transition:transform .15s,box-shadow .15s}
-        [data-dest-card]:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(27,31,59,.10)}
+        [data-dest-card]:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(20,19,16,.10)}
       `}</style>
 
       {/* Tab chips */}
@@ -282,8 +282,8 @@ export function LandingPlanes({ packages, regionalPackages }: Props) {
             className="whitespace-nowrap cursor-pointer transition-all duration-150 text-[13px] font-bold px-[17px] py-[9px] rounded-full"
             style={
               t === tab
-                ? { background: '#1B1F3B', color: '#fff', border: '1px solid #1B1F3B', fontFamily: 'var(--font-sans)' }
-                : { background: '#fff', color: '#1B1F3B', border: '1px solid #E0E0E0', fontFamily: 'var(--font-sans)' }
+                ? { background: '#141310', color: '#fff', border: '1px solid #141310', fontFamily: 'var(--font-sans)' }
+                : { background: '#fff', color: '#141310', border: '1px solid #E0E0E0', fontFamily: 'var(--font-sans)' }
             }
           >
             {t}

@@ -34,7 +34,7 @@ export function ForgotPasswordForm() {
         </p>
         <Link
           href="/login"
-          style={{ fontSize: 13.5, color: '#1B1F3B', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3 }}
+          style={{ fontSize: 13.5, color: '#141310', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3 }}
         >
           Volver al inicio de sesión
         </Link>
@@ -44,7 +44,7 @@ export function ForgotPasswordForm() {
 
   return (
     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <style>{`.auth-input:focus { outline: none; border-color: #1B1F3B; }`}</style>
+      <style>{`.auth-input:focus { outline: none; border-color: #141310; }`}</style>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
         <label htmlFor="email" style={{ fontSize: 13, fontWeight: 600, color: '#6F7271' }}>Email</label>
@@ -63,7 +63,7 @@ export function ForgotPasswordForm() {
             borderRadius: 10,
             padding: '10px 12px',
             fontSize: 14,
-            color: '#1B1F3B',
+            color: '#141310',
             fontFamily: 'var(--font-sans)',
             background: '#fff',
           }}
@@ -93,7 +93,7 @@ export function ForgotPasswordForm() {
       </button>
 
       <p style={{ textAlign: 'center', fontSize: 13.5, color: '#6F7271', margin: 0 }}>
-        <Link href="/login" style={{ color: '#1B1F3B', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3 }}>
+        <Link href="/login" style={{ color: '#141310', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3 }}>
           Volver al inicio de sesión
         </Link>
       </p>

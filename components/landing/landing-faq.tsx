@@ -44,7 +44,7 @@ export function LandingFaq() {
               style={{ background: 'none', border: 'none', fontFamily: 'var(--font-sans)' }}
               aria-expanded={isOpen}
             >
-              <span className="text-[15px] font-bold" style={{ color: '#1B1F3B' }}>
+              <span className="text-[15px] font-bold" style={{ color: '#141310' }}>
                 {f.q}
               </span>
               <span
@@ -55,7 +55,7 @@ export function LandingFaq() {
                 }}
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                  <path d="M6 9l6 6 6-6" stroke="#1B1F3B" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M6 9l6 6 6-6" stroke="#141310" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
             </button>

@@ -375,18 +375,18 @@ export default function AyudaPage() {
   }
 
   return (
-    <div style={{ background: '#F4F4F4', color: '#1B1F3B', fontFamily: 'var(--font-sans)', minHeight: '100vh' }}>
+    <div style={{ background: '#F4F4F4', color: '#141310', fontFamily: 'var(--font-sans)', minHeight: '100vh' }}>
 
       {/* Hero */}
       <div style={{
-        background: 'linear-gradient(160deg,#1B1F3B,#252a4d)',
+        background: 'linear-gradient(160deg,#141310,#1e1b17)',
         color: '#fff',
         padding: 'clamp(44px,6vw,72px) clamp(20px,5vw,40px)',
       }}>
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
           <div style={{
             fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.16em',
-            textTransform: 'uppercase', color: 'rgba(255,177,0,.9)', marginBottom: 16,
+            textTransform: 'uppercase', color: 'rgba(255,107,26,.9)', marginBottom: 16,
           }}>
             Soporte
           </div>
@@ -418,11 +418,11 @@ export default function AyudaPage() {
                       display: 'flex', alignItems: 'center', gap: 7,
                       transition: 'all .15s',
                       ...(isActive
-                        ? { background: '#FFB100', color: '#1B1F3B', border: '1px solid #FFB100' }
+                        ? { background: '#FF6B1A', color: '#141310', border: '1px solid #FF6B1A' }
                         : { background: 'rgba(255,255,255,.12)', color: 'rgba(255,255,255,.9)', border: '1px solid rgba(255,255,255,.25)' }),
                     }}
                   >
-                    <s.Icon size={14} strokeWidth={2} color={isActive ? '#1B1F3B' : 'rgba(255,255,255,.85)'} />
+                    <s.Icon size={14} strokeWidth={2} color={isActive ? '#141310' : 'rgba(255,255,255,.85)'} />
                     {s.label}
                   </button>
                 )
@@ -443,11 +443,11 @@ export default function AyudaPage() {
                       display: 'inline-flex', alignItems: 'center', gap: 7,
                       transition: 'all .15s',
                       ...(isActive
-                        ? { background: '#FFB100', color: '#1B1F3B', border: '1px solid #FFB100' }
+                        ? { background: '#FF6B1A', color: '#141310', border: '1px solid #FF6B1A' }
                         : { background: 'rgba(255,255,255,.12)', color: 'rgba(255,255,255,.9)', border: '1px solid rgba(255,255,255,.25)' }),
                     }}
                   >
-                    <s.Icon size={14} strokeWidth={2} color={isActive ? '#1B1F3B' : 'rgba(255,255,255,.85)'} />
+                    <s.Icon size={14} strokeWidth={2} color={isActive ? '#141310' : 'rgba(255,255,255,.85)'} />
                     {s.label}
                   </button>
                 </div>
@@ -479,7 +479,7 @@ export default function AyudaPage() {
                 }}>
                   <div style={{
                     fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700,
-                    color: '#1B1F3B', letterSpacing: '.04em',
+                    color: '#141310', letterSpacing: '.04em',
                     marginBottom: 9, paddingBottom: 9, borderBottom: '1px solid #E0E0E0',
                   }}>
                     {item.q}
@@ -509,7 +509,7 @@ export default function AyudaPage() {
                   <div
                     key={key}
                     style={{
-                      background: '#fff', border: `1.5px solid ${isOpen ? '#FFB100' : '#E0E0E0'}`,
+                      background: '#fff', border: `1.5px solid ${isOpen ? '#FF6B1A' : '#E0E0E0'}`,
                       borderRadius: 16, overflow: 'hidden',
                       transition: 'border-color .15s',
                     }}
@@ -520,7 +520,7 @@ export default function AyudaPage() {
                         width: '100%', cursor: 'pointer', background: 'none', border: 'none',
                         display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12,
                         padding: '16px 18px', textAlign: 'left',
-                        fontFamily: 'var(--font-sans)', fontSize: 14.5, fontWeight: 700, color: '#1B1F3B',
+                        fontFamily: 'var(--font-sans)', fontSize: 14.5, fontWeight: 700, color: '#141310',
                       }}
                     >
                       <span>{item.q}</span>
@@ -554,7 +554,7 @@ export default function AyudaPage() {
         {/* Help block */}
         <div style={{
           marginTop: 36,
-          background: 'linear-gradient(135deg,#E9004C,#1B1F3B)',
+          background: 'linear-gradient(135deg,#E9004C,#141310)',
           borderRadius: 20, padding: 'clamp(20px,2.5vw,30px)',
           display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 18,
           justifyContent: 'space-between',
@@ -575,7 +575,7 @@ export default function AyudaPage() {
               </div>
               <div style={{ fontSize: 13.5, color: 'rgba(255,255,255,.78)' }}>
                 Escríbenos a{' '}
-                <a href="mailto:hola@masglobal.mx" style={{ color: '#FFB100', fontWeight: 700 }}>
+                <a href="mailto:hola@masglobal.mx" style={{ color: '#FF6B1A', fontWeight: 700 }}>
                   hola@masglobal.mx
                 </a>
                 {'; '}
@@ -598,7 +598,7 @@ export default function AyudaPage() {
             <Link
               href="/planes"
               style={{
-                background: '#FFB100', color: '#1B1F3B',
+                background: '#FF6B1A', color: '#141310',
                 fontWeight: 700, fontSize: 13.5, padding: '12px 18px',
                 borderRadius: 100, textDecoration: 'none', whiteSpace: 'nowrap',
               }}

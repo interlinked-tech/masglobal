@@ -76,18 +76,18 @@ function CheckBadge({ ok }: { ok: boolean }) {
 
 export default function QueEsEsimPage() {
   return (
-    <div style={{ background: '#F4F4F4', color: '#1B1F3B', fontFamily: 'var(--font-sans)' }}>
+    <div style={{ background: '#F4F4F4', color: '#141310', fontFamily: 'var(--font-sans)' }}>
 
       {/* Hero */}
       <section style={{
-        background: 'linear-gradient(160deg,#1B1F3B,#252a4d)',
+        background: 'linear-gradient(160deg,#141310,#1e1b17)',
         color: '#fff', padding: 'clamp(52px,7vw,88px) clamp(20px,5vw,40px)',
         textAlign: 'center',
       }}>
         <div style={{ maxWidth: 700, margin: '0 auto' }}>
           <div style={{
             fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.16em',
-            textTransform: 'uppercase', color: 'rgba(255,177,0,.9)', marginBottom: 18,
+            textTransform: 'uppercase', color: 'rgba(255,107,26,.9)', marginBottom: 18,
           }}>
             Guía completa
           </div>
@@ -108,18 +108,18 @@ export default function QueEsEsimPage() {
 
         {/* Definition block */}
         <section style={{
-          background: '#1B1F3B', borderRadius: 24, color: '#fff',
+          background: '#141310', borderRadius: 24, color: '#fff',
           padding: 'clamp(28px,3.5vw,44px)',
           margin: 'clamp(24px,3vw,40px) 0',
         }}>
           <div style={{
             fontFamily: 'var(--font-mono)', fontSize: 10.5, letterSpacing: '.12em',
-            textTransform: 'uppercase', color: '#FFB100', marginBottom: 14,
+            textTransform: 'uppercase', color: '#FF6B1A', marginBottom: 14,
           }}>
             La versión simple
           </div>
           <p style={{ fontSize: 'clamp(15px,1.4vw,17.5px)', color: 'rgba(255,255,255,.9)', lineHeight: 1.6, margin: '0 0 14px' }}>
-            Tu teléfono necesita una SIM para conectarse a una red móvil. La SIM tradicional es esa pequeña tarjeta de plástico. Una <strong style={{ color: '#FFB100' }}>eSIM (SIM embebida)</strong> hace exactamente lo mismo, pero está soldada dentro del teléfono de fábrica, no hay ranura, no hay tarjeta física.
+            Tu teléfono necesita una SIM para conectarse a una red móvil. La SIM tradicional es esa pequeña tarjeta de plástico. Una <strong style={{ color: '#FF6B1A' }}>eSIM (SIM embebida)</strong> hace exactamente lo mismo, pero está soldada dentro del teléfono de fábrica, no hay ranura, no hay tarjeta física.
           </p>
           <p style={{ fontSize: 'clamp(15px,1.4vw,17.5px)', color: 'rgba(255,255,255,.9)', lineHeight: 1.6, margin: 0 }}>
             Activar un plan en una eSIM es como instalar una app: escaneas un código QR y listo. En segundos tienes datos móviles activos en otro país.
@@ -170,7 +170,7 @@ export default function QueEsEsimPage() {
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flexShrink: 0 }}>
                   <div style={{
                     width: 42, height: 42, borderRadius: '50%',
-                    background: '#1B1F3B', color: '#FFB100',
+                    background: '#141310', color: '#FF6B1A',
                     fontFamily: 'var(--font-mono)', fontSize: 11.5, fontWeight: 700,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                   }}>
@@ -204,7 +204,7 @@ export default function QueEsEsimPage() {
               <thead>
                 <tr style={{ background: '#f5ede0' }}>
                   <th style={{ textAlign: 'left', padding: '13px 18px', fontWeight: 700, color: '#6F7271', fontSize: 12 }}>Característica</th>
-                  <th style={{ textAlign: 'center', padding: '13px 14px', fontWeight: 800, color: '#1B1F3B', fontSize: 13 }}>eSIM</th>
+                  <th style={{ textAlign: 'center', padding: '13px 14px', fontWeight: 800, color: '#141310', fontSize: 13 }}>eSIM</th>
                   <th style={{ textAlign: 'center', padding: '13px 14px', fontWeight: 600, color: '#9aa6ac', fontSize: 12 }}>SIM física</th>
                 </tr>
               </thead>
@@ -253,11 +253,11 @@ export default function QueEsEsimPage() {
 
           {/* Callout */}
           <div style={{
-            background: '#FFB100', borderRadius: 16, padding: '16px 20px',
+            background: '#FF6B1A', borderRadius: 16, padding: '16px 20px',
             display: 'flex', gap: 14, alignItems: 'flex-start',
           }}>
-            <AlertTriangle size={20} color="#1B1F3B" strokeWidth={2} style={{ flexShrink: 0, marginTop: 2 }} />
-            <div style={{ fontSize: 13.5, color: '#1B1F3B', lineHeight: 1.55 }}>
+            <AlertTriangle size={20} color="#141310" strokeWidth={2} style={{ flexShrink: 0, marginTop: 2 }} />
+            <div style={{ fontSize: 13.5, color: '#141310', lineHeight: 1.55 }}>
               <strong>Importante:</strong> tu teléfono debe estar <strong>desbloqueado de red</strong>. Si lo compraste con un operador (Telcel, AT&T, Movistar…) y nunca lo desbloqueaste, contacta a tu operador antes de viajar: es gratuito en la mayoría de casos una vez terminado el contrato.
             </div>
           </div>
@@ -265,7 +265,7 @@ export default function QueEsEsimPage() {
 
         {/* CTA */}
         <section style={{
-          background: 'linear-gradient(145deg,#1B1F3B,#252a4d)',
+          background: 'linear-gradient(145deg,#141310,#1e1b17)',
           borderRadius: 24, padding: 'clamp(28px,3vw,40px)',
           display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 22,
           justifyContent: 'space-between',
@@ -273,7 +273,7 @@ export default function QueEsEsimPage() {
           <div>
             <div style={{
               fontFamily: 'var(--font-mono)', fontSize: 10.5, letterSpacing: '.12em',
-              textTransform: 'uppercase', color: '#FFB100', marginBottom: 10,
+              textTransform: 'uppercase', color: '#FF6B1A', marginBottom: 10,
             }}>
               Listo para conectarte
             </div>

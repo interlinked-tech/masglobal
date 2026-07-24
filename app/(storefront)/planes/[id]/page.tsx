@@ -45,7 +45,7 @@ export default async function PlanPage({ params }: Props) {
       background: '#F4F4F4',
       minHeight: '100vh',
       fontFamily: 'var(--font-sans)',
-      color: '#1B1F3B',
+      color: '#141310',
     }}>
       <div style={{ maxWidth: 760, margin: '0 auto', padding: 'clamp(28px,4vw,48px) clamp(20px,5vw,40px) 60px' }}>
 
@@ -91,7 +91,7 @@ export default async function PlanPage({ params }: Props) {
               fontWeight: 800,
               fontSize: 'clamp(22px,3.5vw,32px)',
               letterSpacing: '-.03em',
-              color: '#1B1F3B',
+              color: '#141310',
               margin: '0 0 8px',
             }}>
               {pkg.name}
@@ -110,8 +110,8 @@ export default async function PlanPage({ params }: Props) {
               fontSize: 12,
               letterSpacing: '.06em',
               fontWeight: 700,
-              background: '#1B1F3B',
-              color: '#FFB100',
+              background: '#141310',
+              color: '#FF6B1A',
               padding: '5px 14px',
               borderRadius: 100,
             }}>
@@ -220,7 +220,7 @@ export default async function PlanPage({ params }: Props) {
                 fontWeight: 800,
                 fontSize: 'clamp(36px,5vw,48px)',
                 letterSpacing: '-.04em',
-                color: '#1B1F3B',
+                color: '#141310',
                 lineHeight: 1,
               }}>
                 ${pkg.price_usd.toFixed(2)}
