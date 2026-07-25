@@ -1,5 +1,5 @@
 -- ============================================================
--- UAIRA — Staging Database Setup
+-- masGlobal — Staging Database Setup
 -- Consolidates schema.sql + all migrations (in order) + tables
 -- created directly in production without a migration file.
 --

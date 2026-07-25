@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { getStripe } from '@/lib/stripe'
+import { getMxnRate } from '@/lib/fx'
 import { createClient } from '@/lib/supabase/server'
 import { createServiceClient } from '@/lib/supabase'
 
@@ -13,6 +14,7 @@ const checkoutSchema = z.object({
   ).min(1).max(20),
   referralSlug: z.string().optional(),
   whatsappOptin: z.boolean().optional().default(false),
+  currency: z.enum(['USD', 'MXN']).optional().default('USD'),
 })
 
 export async function POST(req: NextRequest) {
@@ -28,7 +30,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Invalid request: ' + JSON.stringify(parsed.error.flatten().fieldErrors) }, { status: 400 })
   }
 
-  const { items, referralSlug, whatsappOptin } = parsed.data
+  const { items, referralSlug, whatsappOptin, currency } = parsed.data
   const service = createServiceClient()
 
   // Fetch + validate packages
@@ -68,15 +70,26 @@ export async function POST(req: NextRequest) {
     0
   )
 
+  // Server-side rate resolution — client never controls this value
+  let exchangeRateUsed: number | null = null
+  let stripeCurrency: string = 'usd'
+
+  if (currency === 'MXN') {
+    exchangeRateUsed = await getMxnRate()
+    stripeCurrency = 'mxn'
+  }
+
   // Create pending order — user_id is null for guest orders
   const { data: order, error: orderError } = await service
     .from('orders')
     .insert({
-      user_id:        user?.id ?? null,
-      status:         'pending',
-      total_usd:      totalUsd,
-      referral_link_id: referralLinkId,
-      whatsapp_optin: whatsappOptin,
+      user_id:             user?.id ?? null,
+      status:              'pending',
+      total_usd:           totalUsd,
+      currency,
+      exchange_rate_used:  exchangeRateUsed,
+      referral_link_id:    referralLinkId,
+      whatsapp_optin:      whatsappOptin,
     })
     .select()
     .single()
@@ -109,19 +122,24 @@ export async function POST(req: NextRequest) {
       client_reference_id: order.id,
       phone_number_collection: { enabled: true },
       ...(user?.email ? { customer_email: user.email } : {}),
-      line_items: lineItems.map(({ pkg, quantity }) => ({
-        price_data: {
-          currency: 'usd',
-          product_data: {
-            name: pkg.name,
-            description: `${pkg.data_gb === 0 ? 'Unlimited' : `${pkg.data_gb}GB`} · ${pkg.validity_days} days · ${
-              pkg.countries.slice(0, 3).join(', ')
-            }${pkg.countries.length > 3 ? ` +${pkg.countries.length - 3} more` : ''}`,
+      line_items: lineItems.map(({ pkg, quantity }) => {
+        const unitPriceInCurrency = currency === 'MXN' && exchangeRateUsed
+          ? Math.round(pkg.price_usd * exchangeRateUsed * 100)
+          : Math.round(pkg.price_usd * 100)
+        return {
+          price_data: {
+            currency: stripeCurrency,
+            product_data: {
+              name: pkg.name,
+              description: `${pkg.data_gb === 0 ? 'Unlimited' : `${pkg.data_gb}GB`} · ${pkg.validity_days} days · ${
+                pkg.countries.slice(0, 3).join(', ')
+              }${pkg.countries.length > 3 ? ` +${pkg.countries.length - 3} more` : ''}`,
+            },
+            unit_amount: unitPriceInCurrency,
           },
-          unit_amount: Math.round(pkg.price_usd * 100),
-        },
-        quantity,
-      })),
+          quantity,
+        }
+      }),
       success_url: `${appUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${appUrl}/checkout/cancel`,
       metadata: {

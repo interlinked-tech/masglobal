@@ -1,8 +1,10 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { toast } from 'sonner'
 import { useCart } from '@/hooks/use-cart'
+
+type Currency = 'USD' | 'MXN'
 
 const qtyBtnStyle: React.CSSProperties = {
   display: 'flex',
@@ -70,12 +72,44 @@ function LeafIcon() {
   )
 }
 
+const MXN_DISPLAY_RATE_TTL = 5 * 60 * 1000 // 5 min cache for display-only rate
+
 export function CartDrawer() {
   const { items, isOpen, close, removeItem, updateQuantity, clearCart } = useCart()
   const [loading, setLoading] = useState(false)
   const [whatsappOptin, setWhatsappOptin] = useState(false)
+  const [currency, setCurrency] = useState<Currency>('USD')
+  const [displayRate, setDisplayRate] = useState<number | null>(null)
+  const [rateLoadedAt, setRateLoadedAt] = useState<number>(0)
 
-  const total = items.reduce((s, i) => s + i.package.price_usd * i.quantity, 0)
+  // Auto-detect country on mount, fetch display rate if MXN
+  useEffect(() => {
+    fetch('/api/geo')
+      .then(r => r.json())
+      .then(({ country }: { country: string | null }) => {
+        if (country === 'MX') setCurrency('MXN')
+      })
+      .catch(() => {})
+  }, [])
+
+  // Fetch display rate when currency switches to MXN (cached 5 min)
+  useEffect(() => {
+    if (currency !== 'MXN') return
+    const now = Date.now()
+    if (displayRate !== null && now - rateLoadedAt < MXN_DISPLAY_RATE_TTL) return
+    fetch('/api/fx/rate')
+      .then(r => r.json())
+      .then(({ rate }: { rate: number }) => {
+        setDisplayRate(rate)
+        setRateLoadedAt(Date.now())
+      })
+      .catch(() => setDisplayRate(null))
+  }, [currency])
+
+  const totalUsd = items.reduce((s, i) => s + i.package.price_usd * i.quantity, 0)
+  const displayTotal = currency === 'MXN' && displayRate
+    ? totalUsd * displayRate
+    : totalUsd
 
   function getReferralSlug(): string | undefined {
     const match = document.cookie.match(/(?:^|;\s*)ref_slug=([^;]*)/)
@@ -92,6 +126,7 @@ export function CartDrawer() {
           items: items.map(i => ({ packageId: i.package.id, quantity: i.quantity })),
           referralSlug: getReferralSlug(),
           whatsappOptin,
+          currency,
         }),
       })
       const data = await res.json()
@@ -162,24 +197,60 @@ export function CartDrawer() {
           }}>
             Carrito{items.length > 0 ? ` (${items.length})` : ''}
           </div>
-          <button
-            onClick={close}
-            aria-label="Cerrar carrito"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: 34,
-              height: 34,
-              borderRadius: '50%',
-              border: '1.5px solid #E0E0E0',
-              background: 'transparent',
-              color: '#6F7271',
-              cursor: 'pointer',
-            }}
-          >
-            <CloseIcon />
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            {/* Currency toggle */}
+            <div
+              role="group"
+              aria-label="Moneda"
+              style={{
+                display: 'flex',
+                background: '#141310',
+                borderRadius: 100,
+                padding: 3,
+                gap: 2,
+              }}
+            >
+              {(['USD', 'MXN'] as Currency[]).map(c => (
+                <button
+                  key={c}
+                  onClick={() => setCurrency(c)}
+                  style={{
+                    padding: '3px 10px',
+                    borderRadius: 100,
+                    border: 'none',
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: 11,
+                    fontWeight: 600,
+                    letterSpacing: '.06em',
+                    cursor: 'pointer',
+                    background: currency === c ? '#E9004C' : 'transparent',
+                    color: currency === c ? '#fff' : 'rgba(255,255,255,0.5)',
+                    transition: 'background 0.15s, color 0.15s',
+                  }}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
+            <button
+              onClick={close}
+              aria-label="Cerrar carrito"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                width: 34,
+                height: 34,
+                borderRadius: '50%',
+                border: '1.5px solid #E0E0E0',
+                background: 'transparent',
+                color: '#6F7271',
+                cursor: 'pointer',
+              }}
+            >
+              <CloseIcon />
+            </button>
+          </div>
         </div>
 
         {items.length === 0 ? (
@@ -257,12 +328,14 @@ export function CartDrawer() {
                       margin: '5px 0 0',
                       letterSpacing: '-.02em',
                     }}>
-                      ${(pkg.price_usd * quantity).toFixed(2)}
+                      {currency === 'MXN' && displayRate
+                        ? `$${(pkg.price_usd * quantity * displayRate).toFixed(0)}`
+                        : `$${(pkg.price_usd * quantity).toFixed(2)}`}
                       <span style={{
                         fontFamily: 'var(--font-mono)', fontWeight: 500,
                         fontSize: 10, color: '#6F7271',
                         letterSpacing: '.08em', marginLeft: 4, verticalAlign: 'middle',
-                      }}>USD</span>
+                      }}>{currency}</span>
                     </p>
                   </div>
 
@@ -317,7 +390,20 @@ export function CartDrawer() {
                 alignItems: 'center',
                 marginBottom: 14,
               }}>
-                <span style={{ fontSize: 13.5, color: '#6F7271', fontWeight: 600 }}>Total</span>
+                <div>
+                  <span style={{ fontSize: 13.5, color: '#6F7271', fontWeight: 600 }}>Total</span>
+                  {currency === 'MXN' && displayRate && (
+                    <div style={{
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: 10,
+                      color: '#FF6B1A',
+                      letterSpacing: '.05em',
+                      marginTop: 1,
+                    }}>
+                      ${totalUsd.toFixed(2)} USD × {displayRate.toFixed(2)}
+                    </div>
+                  )}
+                </div>
                 <span style={{
                   fontFamily: 'var(--font-bricolage)',
                   fontWeight: 800,
@@ -325,12 +411,14 @@ export function CartDrawer() {
                   color: '#141310',
                   letterSpacing: '-.03em',
                 }}>
-                  ${total.toFixed(2)}
+                  {currency === 'MXN' && displayRate
+                    ? `$${displayTotal.toFixed(0)}`
+                    : `$${totalUsd.toFixed(2)}`}
                   <span style={{
                     fontFamily: 'var(--font-mono)', fontWeight: 500,
                     fontSize: '0.42em', color: '#6F7271',
                     letterSpacing: '.08em', marginLeft: 4, verticalAlign: 'middle',
-                  }}>USD</span>
+                  }}>{currency}</span>
                 </span>
               </div>
 
