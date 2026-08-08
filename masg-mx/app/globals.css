@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/*
+  Design tokens de marca másG.
+  En Tailwind v4 los tokens viven aquí en @theme (no en tailwind.config.ts).
+  Los colores quedan disponibles como bg-magenta, text-navy, border-orange, etc.
+  Las tipografías como font-heading y font-body.
+*/
+@theme {
+  /* ── Paleta de marca ─────────────────────────────── */
+  --color-magenta: #E9004C;      /* CTA / selección / activo */
+  --color-navy: #141310;         /* fondo transaccional / texto */
+  --color-orange: #FF6B1A;       /* eyebrows / badges / acentos */
+  --color-surface: #F4F4F4;      /* fondos de sección claros */
+  --color-gray-mid: #6F7271;     /* texto secundario */
+
+  /* ── Paleta sobre fondo oscuro ───────────────────── */
+  --color-dark-card: #1C1A15;
+  --color-dark-border: #2A2820;
+  --color-dark-border-strong: #3A362C;
+  --color-dark-muted: #8A8C8B;
+  --color-dark-secondary: #B7B5AE;
+  --color-dark-text: #D8D6CF;
+  --color-dark-text-light: #EDEBE4;
+
+  /* ── Estados (funcionales, no de marca) ─────────── */
+  --color-success: #2FAE66;
+  --color-warning: #B7883E;
+  --color-whatsapp: #25D366;
+
+  /* ── Tipografía ─────────────────────────────────── */
+  --font-heading: var(--font-jakarta, 'Plus Jakarta Sans', sans-serif);
+  --font-body: var(--font-inter, Inter, sans-serif);
+
+  /* ── Radios ─────────────────────────────────────── */
+  --radius-pill: 999px;
+  --radius-card: 24px;
+  --radius-card-sm: 16px;
+  --radius-badge: 12px;
+
+  /* ── Anchos máximos de contenedor ───────────────── */
+  --width-layout: 1320px;
+  --width-content: 1240px;
+  --width-help: 800px;
+}
+
+/* ── Reset base ──────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body, Inter, sans-serif);
+  background: #fff;
+  color: #141310;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: #E9004C;
+  text-decoration: none;
+}
+a:hover {
+  color: #c40040;
+}

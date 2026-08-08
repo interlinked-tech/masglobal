@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics="">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+  body{margin:0;-webkit-font-smoothing:antialiased}
+  a{color:#E9004C;text-decoration:none}
+  a:hover{color:#c40040}
+  * {box-sizing:border-box}
+  @media (max-width:1000px){
+    .masg-pkg-grid{grid-template-columns:repeat(2,1fr) !important}
+  }
+  @media (max-width:880px){
+    .masg-hero-grid{grid-template-columns:1fr !important}
+    .masg-port-grid{grid-template-columns:1fr !important}
+    .masg-footer-grid{grid-template-columns:1fr 1fr !important}
+    .masg-hero-title{font-size:40px !important}
+  }
+  @media (max-width:640px){
+    .masg-pkg-grid{grid-template-columns:1fr !important}
+  }
+</style>
+</helmet>
+
+<div style="font-family:'Inter',sans-serif;background:#FFFFFF;color:#141310;min-height:100vh">
+
+  <!-- HEADER -->
+  <header style="position:sticky;top:0;z-index:50;background:#FFFFFF;border-bottom:1px solid #EDEDED">
+    <div style="max-width:1320px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:22px;letter-spacing:-0.5px;color:#141310;flex:none">más<span style="color:#E9004C">G</span></div>
+
+      <nav style="display:flex;align-items:center;gap:22px;overflow-x:auto;white-space:nowrap;scrollbar-width:none">
+        <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="5">
+          <a href="{{ item.href }}" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14px;color:#141310;flex:none">{{ item.label }}</a>
+        </sc-for>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:10px;flex:none">
+        <a href="./másG Recarga.dc.html" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;background:#E9004C;color:#FFFFFF;white-space:nowrap">Recarga</a>
+        <a href="./másG Mi másG.dc.html" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;border:1.5px solid #141310;background:transparent;color:#141310;white-space:nowrap">Mi másG</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CARRUSEL -->
+  <section style="padding:32px 24px 0;max-width:1320px;margin:0 auto">
+    <div style="position:relative;border-radius:24px;overflow:hidden;background:#141310;height:340px">
+      <sc-for list="{{ slides }}" as="slide" hint-placeholder-count="4">
+        <div style="{{ slide.wrapStyle }}">
+          <div style="max-width:520px;padding:0 56px">
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:12px;color:#FF6B1A;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">{{ slide.tag }}</div>
+            <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:30px;color:#FFFFFF;margin:0 0 12px;letter-spacing:-0.5px">{{ slide.title }}</h3>
+            <p style="font-size:15px;color:#B7B5AE;line-height:1.6;margin:0">{{ slide.desc }}</p>
+          </div>
+        </div>
+      </sc-for>
+
+      <button onclick="{{ prevSlide }}" style="position:absolute;left:16px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,0.12);color:#FFFFFF;font-size:18px;cursor:pointer">←</button>
+      <button onclick="{{ nextSlide }}" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,0.12);color:#FFFFFF;font-size:18px;cursor:pointer">→</button>
+
+      <div style="position:absolute;bottom:20px;left:0;right:0;display:flex;justify-content:center;gap:8px">
+        <sc-for list="{{ dots }}" as="dot" hint-placeholder-count="4">
+          <button onclick="{{ dot.onClick }}" style="{{ dot.style }}"></button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- HERO -->
+  <section style="background:#F4F4F4;padding:56px 24px 0;overflow:hidden">
+    <div class="masg-hero-grid" style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center">
+      <div style="padding-bottom:64px">
+        
+        <h1 class="masg-hero-title" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:56px;line-height:1.05;letter-spacing:-1.5px;margin:0 0 20px;color:#141310;text-align:center">Datos que se sienten con toda la <span style="color:#E9004C">garra</span>.</h1>
+        <p style="font-size:18px;line-height:1.5;color:#6F7271;margin:0 0 32px;max-width:460px">Elige tu paquete, actívalo en segundos y quédate conectado sin sorpresas. Sin planes eternos, sin letra chica.</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          
+          <button style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:16px;padding:16px 32px;border-radius:999px;border:1.5px solid #141310;background:transparent;color:#141310;cursor:pointer">Ver planes</button>
+        </div>
+      </div>
+      <div style="position:relative;height:420px;display:flex;align-items:flex-end;justify-content:center">
+        <div style="position:absolute;top:20px;right:10%;width:120px;height:120px;border-radius:50%;background:#FF6B1A;opacity:0.15"></div>
+        <div style="width:100%;max-width:340px;height:400px;border-radius:28px 28px 0 0;background:repeating-linear-gradient(135deg,#EDEDED,#EDEDED 12px,#E4E4E4 12px,#E4E4E4 24px);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px">
+          <span style="font-family:'ui-monospace',monospace;font-size:13px;color:#8A8C8B">[ foto de persona con celular ]</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAQUETES -->
+  <section id="paquetes" style="background:#F4F4F4;padding:64px 24px 88px;margin-top:24px"><div style="max-width:1320px;margin:0 auto">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:16px">
+      <div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;color:#FF6B1A;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Paquetes</div>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:36px;margin:0;color:#141310;letter-spacing:-1px">Elige cómo te conectas</h2>
+      </div>
+    </div>
+
+    <div class="masg-pkg-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-top:22px">
+      <sc-for list="{{ packages }}" as="pkg" hint-placeholder-count="4">
+        <div style="position:relative;background:#141310;border:1.5px solid {{ pkg.cardBorder }};border-radius:24px;padding:24px 20px;display:flex;flex-direction:column;gap:14px">
+          <sc-if value="{{ pkg.popular }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#E9004C;color:#FFFFFF;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:11px;padding:6px 16px;border-radius:999px;letter-spacing:0.3px;white-space:nowrap">Más popular</div>
+          </sc-if>
+
+          <div style="display:inline-flex;align-self:flex-start;background:rgba(255,107,26,0.12);border:1px solid rgba(255,107,26,0.4);color:#FF6B1A;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:9.5px;letter-spacing:0.5px;padding:6px 10px;border-radius:999px;text-transform:uppercase">{{ pkg.badge }}</div>
+
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:11px;letter-spacing:1.5px;color:#B7B5AE;text-transform:uppercase;margin-top:4px">{{ pkg.name }}</div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:40px;color:#FF6B1A;letter-spacing:-1px;line-height:1">{{ pkg.gb }}</div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;color:#FFFFFF;letter-spacing:0.2px">CON PORTABILIDAD</div>
+          <div style="font-size:13px;color:#8A8C8B;line-height:1.4">{{ pkg.giftLine }}</div>
+
+          <div style="display:flex;align-items:baseline;gap:6px;margin-top:2px">
+            <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:30px;color:#FFFFFF;letter-spacing:-1px">{{ pkg.price }}</span>
+            <span style="font-size:12px;color:#8A8C8B">/{{ pkg.period }}</span>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:12px 14px;font-size:12.5px;color:#D8D6CF">¿Línea nueva? Recibes <span style="color:#FF6B1A;font-weight:700">{{ pkg.newLineGb }}</span> al mes.</div>
+
+          <div style="display:flex;flex-direction:column;gap:9px;margin-top:2px">
+            <sc-for list="{{ pkg.features }}" as="feat" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#EDEBE4">
+                <span style="color:#FF6B1A;font-weight:700;flex:none">✓</span>{{ feat }}
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="font-size:10.5px;font-weight:600;color:#8A8C8B;text-transform:uppercase;letter-spacing:0.5px">Redes incluidas</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
+            <div style="width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="#EDEBE4" stroke-width="2"></rect><circle cx="12" cy="12" r="4.5" stroke="#EDEBE4" stroke-width="2"></circle><circle cx="17.2" cy="6.8" r="1.2" fill="#EDEBE4"></circle></svg>
+            </div>
+            <div style="width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.7c0-.9.3-1.6 1.6-1.6h1.7V3.2C16.5 3.1 15.5 3 14.4 3c-2.5 0-4.2 1.5-4.2 4.3v2.5H7.5v3.2h2.7v8h3.3z" fill="#EDEBE4"></path></svg>
+            </div>
+            <div style="width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.5 2 2 6.1 2 11.4c0 3 1.5 5.7 3.9 7.4v3.2l3-1.7c.8.2 1.7.3 2.6.3 5.5 0 10.5-4.1 10.5-9.2S17.5 2 12 2m1.1 12.3-2.7-2.9-5.2 2.9 5.8-6.1 2.7 2.9 5.2-2.9z" fill="#EDEBE4"></path></svg>
+            </div>
+            <div style="width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2m5.8 14.2c-.2.7-1.4 1.3-1.9 1.4-.5.1-1 .2-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.2.1.4 0 .6-.1.2-.2.3-.4.5-.2.2-.4.4-.5.6-.2.2-.3.4-.1.7.2.3.9 1.5 1.9 2.4 1.3 1.2 2.4 1.5 2.7 1.7.3.2.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.7.8 2 .9.3.2.5.2.6.4.1.2.1.9-.2 1.6" fill="#EDEBE4"></path></svg>
+            </div>
+            <div style="width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 3h4l4.2 5.7L16.7 3H20l-6.4 8.1L20.4 21H16l-4.5-6.1L6.5 21H3l6.9-8.7z" fill="#EDEBE4"></path></svg>
+            </div>
+            <div style="width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2.5c3.6 0 6 2.6 6 6.3 0 1.9-.4 3.1-.4 3.1s1.1.2 1.1 1.2c0 .8-.9 1.6-1.5 2 0 0 .1 1-.9 1.6-.6.4-.7.5-.7 1 0 .8-1.4 2.3-3.6 2.3s-3.6-1.5-3.6-2.3c0-.5-.1-.6-.7-1-1-.6-.9-1.6-.9-1.6-.6-.4-1.5-1.2-1.5-2 0-1 1.1-1.2 1.1-1.2s-.4-1.2-.4-3.1c0-3.7 2.4-6.3 6-6.3z" stroke="#EDEBE4" stroke-width="1.4" fill="none"></path></svg>
+            </div>
+          </div>
+
+          <div style="height:1px;background:rgba(255,255,255,0.1);margin-top:6px"></div>
+          <div style="font-size:10.5px;font-weight:600;color:#8A8C8B;text-transform:uppercase;letter-spacing:0.5px;margin-top:-2px">Elige tu SIM</div>
+          <div style="display:flex;gap:8px">
+            <button style="flex:1;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;padding:12px 8px;border-radius:999px;border:none;background:#E9004C;color:#FFFFFF;cursor:pointer">eSIM</button>
+            <button style="flex:1;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;padding:12px 8px;border-radius:999px;border:1.5px solid rgba(255,255,255,0.3);background:transparent;color:#FFFFFF;cursor:pointer">SIM Física</button>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div></section>
+
+  <!-- TRAVEL ESIM -->
+  <section id="travel-esim" style="background:#F4F4F4;padding:88px 24px">
+    <div class="masg-port-grid" style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:center">
+      <div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;color:#E9004C;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Travel eSIM</div>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:34px;color:#141310;margin:0 0 16px;letter-spacing:-1px;max-width:520px">Viaja y conéctate sin cambiar de chip.</h2>
+        <p style="font-size:16px;line-height:1.6;color:#6F7271;margin:0 0 28px;max-width:480px">Activa tu eSIM de viaje en minutos y ten datos apenas aterrizas. Ideal para México, Estados Unidos, Canadá y Europa, sin roaming sorpresa.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px">
+          <sc-for list="{{ travelCountries }}" as="c" hint-placeholder-count="4">
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;padding:8px 16px;border-radius:999px;background:#FFFFFF;border:1px solid #EDEDED;color:#141310">{{ c }}</div>
+          </sc-for>
+        </div>
+        <button style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:16px;padding:16px 32px;border-radius:999px;border:none;background:#E9004C;color:#FFFFFF;cursor:pointer">Ver Travel eSIM</button>
+      </div>
+      <div style="height:320px;border-radius:24px;background:repeating-linear-gradient(135deg,#EDEDED,#EDEDED 12px,#E4E4E4 12px,#E4E4E4 24px);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center">
+        <span style="font-family:ui-monospace,monospace;font-size:13px;color:#8A8C8B">[ ilustración Travel eSIM ]</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTABILIDAD -->
+  <section id="portabilidad" style="background:linear-gradient(160deg,#141310 0%,#2A140E 55%,#3A1409 100%);padding:88px 24px;position:relative;overflow:hidden">
+    <div style="position:absolute;top:-100px;left:-60px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,26,0.28),transparent 70%)"></div>
+    <div class="masg-port-grid" style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;align-items:center;position:relative">
+      <div style="height:320px;border-radius:24px;background:repeating-linear-gradient(135deg,#232019,#232019 12px,#1c1a15 12px,#1c1a15 24px);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center">
+        <span style="font-family:ui-monospace,monospace;font-size:13px;color:#8A8C8B">[ ilustración de portabilidad ]</span>
+      </div>
+      <div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;color:#FF6B1A;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Portabilidad</div>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:34px;color:#FFFFFF;margin:0 0 16px;letter-spacing:-1px;max-width:520px">Trae tu número. Conserva tu esencia.</h2>
+        <p style="font-size:16px;line-height:1.6;color:#B7B5AE;margin:0 0 28px;max-width:480px">Sin perder tu número de siempre te subes a másG en minutos. Nosotros hacemos el trámite, tú solo sigues con tu vida.</p>
+        <a href="./másG Portabilidad.dc.html" style="display:inline-block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:16px;padding:16px 32px;border-radius:999px;background:#E9004C;color:#FFFFFF">Portar mi número</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUSCRIPCIÓN -->
+  <section id="suscripcion" style="background:#F4F4F4;padding:88px 24px">
+    <div class="masg-port-grid" style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:center">
+      <div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;color:#FF6B1A;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Suscripción</div>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:34px;color:#141310;margin:0 0 16px;letter-spacing:-1px;max-width:520px">Que se renueve solo, no tú.</h2>
+        <p style="font-size:16px;line-height:1.6;color:#6F7271;margin:0 0 28px;max-width:480px">Activa la renovación automática de tu paquete favorito y olvídate de quedarte sin datos a media semana.</p>
+        <a href="./másG Suscripción.dc.html" style="display:inline-block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:16px;padding:16px 32px;border-radius:999px;background:#E9004C;color:#FFFFFF">Activar suscripción</a>
+      </div>
+      <div style="height:320px;border-radius:24px;background:repeating-linear-gradient(135deg,#EDEDED,#EDEDED 12px,#E4E4E4 12px,#E4E4E4 24px);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center">
+        <span style="font-family:ui-monospace,monospace;font-size:13px;color:#8A8C8B">[ ilustración de suscripción ]</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AFILIADOS -->
+  <section id="afiliados" style="background:linear-gradient(160deg,#141310 0%,#2A140E 55%,#3A1409 100%);padding:88px 24px;position:relative;overflow:hidden">
+    <div style="position:absolute;bottom:-100px;right:-60px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(233,0,76,0.3),transparent 70%)"></div>
+    <div class="masg-port-grid" style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;align-items:center;position:relative">
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:24px;padding:28px">
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:11px;color:#B7B5AE;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:16px">Con 20 referidos activos</div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:48px;color:#FF6B1A;letter-spacing:-1px;line-height:1;margin-bottom:6px">$40<span style="font-size:16px;color:#D8B79E">/mes</span></div>
+        <div style="font-size:13px;color:#D8D6CF;margin-bottom:20px">Sin vender nada. Solo comparte tu enlace con tu gente.</div>
+        <div style="height:1px;background:rgba(255,255,255,0.1);margin-bottom:20px"></div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+          <div style="width:22px;height:22px;border-radius:50%;background:rgba(255,107,26,0.15);display:flex;align-items:center;justify-content:center;flex:none"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9 17.5 20 6.5" stroke="#FF6B1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+          <span style="font-size:13px;color:#EDEBE4">Comisión todos los meses, no solo una vez</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:22px;height:22px;border-radius:50%;background:rgba(255,107,26,0.15);display:flex;align-items:center;justify-content:center;flex:none"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9 17.5 20 6.5" stroke="#FF6B1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+          <span style="font-size:13px;color:#EDEBE4">Retiras desde tu panel, sin mínimos raros</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;color:#FF6B1A;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Programa de afiliados</div>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:34px;color:#FFFFFF;margin:0 0 16px;letter-spacing:-1.5px;max-width:520px">Comparte másG. Gana plata real cada mes.</h2>
+        <p style="font-size:16px;line-height:1.6;color:#B7B5AE;margin:0 0 28px;max-width:480px">Ya recomiendas másG a tu compa. Ahora cóbralo: comparte tu enlace y gana comisión por cada persona que active su línea.</p>
+        <a href="./másG Afiliados.dc.html" style="display:inline-block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:16px;padding:16px 32px;border-radius:999px;background:#E9004C;color:#FFFFFF;box-shadow:0 12px 30px rgba(233,0,76,0.3)">Quiero ganar con másG</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <section style="padding:0 24px 88px;max-width:1240px;margin:0 auto">
+    <div class="masg-footer-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid #EDEDED;border-bottom:1px solid #EDEDED;padding:40px 0">
+      <sc-for list="{{ trustItems }}" as="t" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="width:40px;height:40px;border-radius:12px;background:rgba(233,0,76,0.08);display:flex;align-items:center;justify-content:center">{{ t.icon }}</div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px;color:#141310">{{ t.title }}</div>
+          <div style="font-size:13px;color:#6F7271;line-height:1.5">{{ t.desc }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- AYUDA / FOOTER -->
+  <footer id="ayuda" style="background:#141310;padding:64px 24px 32px">
+    <div class="masg-footer-grid" style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1.1fr;gap:28px;padding-bottom:40px;border-bottom:1px solid #2A2820">
+      <div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:22px;color:#FFFFFF;margin-bottom:12px">más<span style="color:#E9004C">G</span></div>
+        <p style="font-size:14px;color:#8A8C8B;line-height:1.6;max-width:260px">Conectividad prepago con toda la garra. Sin vueltas, sin letra chica.</p>
+        <p style="font-size:12px;color:#6F6D64;margin-top:12px">Una marca de másGlobal.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;color:#FFFFFF;margin-bottom:4px">Producto</div>
+        <a href="#paquetes" style="font-size:14px;color:#8A8C8B">Paquetes</a>
+        <a href="./másG Portabilidad.dc.html" style="font-size:14px;color:#8A8C8B">Portabilidad</a>
+        <a href="./másG Recarga.dc.html" style="font-size:14px;color:#8A8C8B">Recarga</a>
+        <a href="./másG Suscripción.dc.html" style="font-size:14px;color:#8A8C8B">Suscripción</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;color:#FFFFFF;margin-bottom:4px">Ayuda</div>
+        <a href="./másG Ayuda.dc.html" style="font-size:14px;color:#8A8C8B">Centro de ayuda</a>
+        <a href="./másG Ayuda.dc.html#recarga-faq" style="font-size:14px;color:#8A8C8B">Cobertura</a>
+        <a href="./másG Ayuda.dc.html" style="font-size:14px;color:#8A8C8B">Puntos de venta</a>
+        <a href="https://wa.me/" style="font-size:14px;color:#8A8C8B">Contacto</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;color:#FFFFFF;margin-bottom:4px">Mi másG</div>
+        <a href="./másG Mi másG.dc.html" style="font-size:14px;color:#8A8C8B">Iniciar sesión</a>
+        <a href="./másG Mi másG.dc.html" style="font-size:14px;color:#8A8C8B">Crear cuenta</a>
+        <a href="./másG Mi másG.dc.html#consumo" style="font-size:14px;color:#8A8C8B">Consumo</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;color:#FFFFFF;margin-bottom:4px">Legal</div>
+        <a href="#" style="font-size:14px;color:#8A8C8B">Términos y Condiciones</a>
+        <a href="#" style="font-size:14px;color:#8A8C8B">Política de Privacidad</a>
+        <a href="#" style="font-size:14px;color:#8A8C8B">Registro de ofertas</a>
+        <a href="#" style="font-size:14px;color:#8A8C8B">Colaboración con la justicia</a>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;color:#FFFFFF;margin:6px 0 0">Legales</div>
+        <a href="#" style="font-size:14px;color:#8A8C8B">Política de Uso Justo</a>
+        <a href="#" style="font-size:14px;color:#8A8C8B">Código de Prácticas Comerciales</a>
+        <a href="#" style="font-size:14px;color:#8A8C8B">Contrato de Adhesión</a>
+      </div>
+    </div>
+    <div style="max-width:1240px;margin:0 auto;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <span style="font-size:13px;color:#6F6D64">© 2026 másG. Todos los derechos reservados.</span>
+      <div style="display:flex;gap:20px">
+        <a href="#" style="font-size:13px;color:#6F6D64">Términos</a>
+        <a href="#" style="font-size:13px;color:#6F6D64">Privacidad</a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/" target="_blank" style="position:fixed;bottom:24px;right:24px;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,0.25);z-index:60">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.92 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2m0 1.67a8.2 8.2 0 0 1 5.83 2.42 8.18 8.18 0 0 1 2.41 5.82c0 4.55-3.7 8.25-8.25 8.25a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.25-8.24m-4.7 4.36c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.35.99 2.51c.12.16 1.7 2.72 4.2 3.7 2.08.82 2.5.66 2.95.62.45-.04 1.46-.6 1.66-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.46-.28-.24-.12-1.46-.72-1.68-.8-.23-.08-.4-.12-.56.12-.16.24-.64.8-.79.97-.15.16-.29.18-.53.06-.24-.12-1.02-.38-1.95-1.2-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.37-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.56-1.36-.78-1.86-.2-.48-.4-.42-.56-.42h-.28"></path></svg>
+  </a>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { slide: 0 };
+
+  renderVals() {
+    const navItems = [
+      { label: 'Paquetes', href: '#paquetes' },
+      { label: 'Portabilidad', href: './másG Portabilidad.dc.html' },
+      { label: 'Suscripción', href: './másG Suscripción.dc.html' },
+      { label: 'Travel eSIM', href: '#travel-esim' },
+      { label: 'Afiliados', href: './másG Afiliados.dc.html' },
+      { label: 'Ayuda', href: './másG Ayuda.dc.html' },
+    ];
+    const packages = [
+      { name: 'másG Mini', gb: '5 GB', price: '$7.99', period: 'mes', newLineGb: '2 GB', cardBorder: 'rgba(255,255,255,0.1)', popular: false,
+        badge: 'Gigas multiplicados por 3 meses', giftLine: '2 GB base + 3 GB de regalo por 3 meses',
+        features: ['Llamadas y SMS ilimitados', 'Roaming Regional (MEX, EU, CAN)'] },
+      { name: 'másG Full', gb: '12 GB', price: '$12.99', period: 'mes', newLineGb: '5 GB', cardBorder: 'rgba(255,255,255,0.1)', popular: false,
+        badge: 'Gigas multiplicados por 6 meses', giftLine: '6 GB base + 6 GB de regalo por 6 meses',
+        features: ['Llamadas y SMS ilimitados', 'Roaming Regional (MEX, EU, CAN)'] },
+      { name: 'másG Pro', gb: '24 GB', price: '$18.99', period: 'mes', newLineGb: '12 GB', cardBorder: 'rgba(233,0,76,0.5)', popular: true,
+        badge: 'Gigas multiplicados por 12 meses', giftLine: '12 GB base + 12 GB de regalo por 1 año',
+        features: ['Llamadas y SMS ilimitados', 'Roaming Regional (MEX, EU, CAN)'] },
+      { name: 'másG Ultra', gb: '50 GB', price: '$29.99', period: 'mes', newLineGb: '25 GB', cardBorder: 'rgba(255,255,255,0.1)', popular: false,
+        badge: 'Gigas multiplicados por 12 meses', giftLine: '25 GB base + 25 GB de regalo por 1 año',
+        features: ['Llamadas y SMS ilimitados', 'Roaming Regional (MEX, EU, CAN)'] },
+    ];
+    const travelCountries = ['México', 'Estados Unidos', 'Canadá', 'Europa'];
+
+    const slideContent = [
+      { tag: 'Refiere y gana', title: 'Trae a un panita, gana megas los dos', desc: 'Comparte tu código y ambos reciben datos extra al instante.' },
+      { tag: 'Redes libres', title: 'Redes sociales sin gastar tu paquete', desc: 'Instagram, TikTok y WhatsApp corren aparte de tus datos.' },
+      { tag: 'Roaming regional', title: 'Cruza la frontera sin perder señal', desc: 'Cobertura en la región incluida en tus planes Full e Ilimitado.' },
+      { tag: 'Fin de semana', title: 'Doble de megas todos los findes', desc: 'Sábado y domingo tu paquete rinde el doble, sin costo extra.' },
+    ];
+    const total = slideContent.length;
+    const current = this.state.slide;
+    const slides = slideContent.map((s, i) => ({
+      ...s,
+      wrapStyle: `position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;padding-left:56px;opacity:${i === current ? 1 : 0};transition:opacity .4s ease;pointer-events:${i === current ? 'auto' : 'none'}`,
+    }));
+    const dots = slideContent.map((_, i) => ({
+      onClick: () => this.setState({ slide: i }),
+      style: `width:${i === current ? '22px' : '8px'};height:8px;border-radius:999px;border:none;background:${i === current ? '#FF6B1A' : 'rgba(255,255,255,0.35)'};cursor:pointer;transition:width .3s ease`,
+    }));
+    const trustIcons = [
+      React.createElement('svg', { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none' },
+        React.createElement('path', { d: 'M13 2 4 14h6l-1 8 9-12h-6z', fill: '#E9004C' })),
+      React.createElement('svg', { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none' },
+        React.createElement('path', { d: 'M2 12c3-6 7-9 10-9s7 3 10 9c-3 6-7 9-10 9s-7-3-10-9z', stroke: '#E9004C', strokeWidth: 1.6 }),
+        React.createElement('circle', { cx: 12, cy: 12, r: 3, stroke: '#E9004C', strokeWidth: 1.6 })),
+      React.createElement('svg', { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none' },
+        React.createElement('rect', { x: 3, y: 6, width: 18, height: 12, rx: 2, stroke: '#E9004C', strokeWidth: 1.6 }),
+        React.createElement('path', { d: 'M3 10h18', stroke: '#E9004C', strokeWidth: 1.6 })),
+      React.createElement('svg', { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none' },
+        React.createElement('path', { d: 'M6.6 10.8c1.4 2.7 3.6 4.9 6.3 6.3l2.1-2.1c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.7 21 3 13.3 3 4c0-.6.4-1 1-1h3.6c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.3 0 .7-.2 1z', stroke: '#E9004C', strokeWidth: 1.6 })),
+    ];
+    const trustItems = [
+      { title: 'Activación al toque', desc: 'Sin filas, sin papeleo. Todo desde la app.', icon: trustIcons[0] },
+      { title: 'Cobertura nacional', desc: 'Señal donde te muevas, en toda la ciudad.', icon: trustIcons[1] },
+      { title: 'Recarga en segundos', desc: 'Múltiples métodos de pago disponibles.', icon: trustIcons[2] },
+      { title: 'Soporte real', desc: 'Ayuda humana cuando la necesitas.', icon: trustIcons[3] },
+    ];
+    return {
+      navItems, packages, trustItems, slides, dots, travelCountries,
+      prevSlide: () => this.setState(s => ({ slide: (s.slide - 1 + total) % total })),
+      nextSlide: () => this.setState(s => ({ slide: (s.slide + 1) % total })),
+    };
+  }
+}
+</script>
+</body>
+</html>

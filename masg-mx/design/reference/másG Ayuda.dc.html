@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;-webkit-font-smoothing:antialiased}
+  a{color:#E9004C;text-decoration:none}
+  a:hover{color:#c40040}
+  * {box-sizing:border-box}
+  @media (max-width:880px){
+    .masg-help-cats{grid-template-columns:1fr 1fr !important}
+    .masg-footer-grid{grid-template-columns:1fr 1fr !important}
+  }
+  @media (max-width:560px){
+    .masg-help-cats{grid-template-columns:1fr !important}
+  }
+</style>
+</helmet>
+
+<div style="font-family:'Inter',sans-serif;background:#FFFFFF;color:#141310;min-height:100vh">
+
+  <!-- HEADER -->
+  <header style="position:sticky;top:0;z-index:50;background:#FFFFFF;border-bottom:1px solid #EDEDED">
+    <div style="max-width:1320px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+      <a href="./másG Homepage.dc.html" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:22px;letter-spacing:-0.5px;color:#141310;flex:none">más<span style="color:#E9004C">G</span></a>
+      <nav style="display:flex;align-items:center;gap:22px;overflow-x:auto;white-space:nowrap;scrollbar-width:none">
+        <a href="./másG Homepage.dc.html#paquetes" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14px;color:#141310;flex:none">Paquetes</a>
+        <a href="./másG Portabilidad.dc.html" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14px;color:#141310;flex:none">Portabilidad</a>
+        <a href="./másG Suscripción.dc.html" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14px;color:#141310;flex:none">Suscripción</a>
+        <a href="./másG Homepage.dc.html#travel-esim" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14px;color:#141310;flex:none">Travel eSIM</a>
+        <a href="./másG Afiliados.dc.html" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14px;color:#141310;flex:none">Afiliados</a>
+        <a href="./másG Ayuda.dc.html" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14px;color:#E9004C;flex:none">Ayuda</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:10px;flex:none">
+        <a href="./másG Recarga.dc.html" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;background:#E9004C;color:#FFFFFF;white-space:nowrap">Recarga</a>
+        <a href="./másG Mi másG.dc.html" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;border:1.5px solid #141310;background:transparent;color:#141310;white-space:nowrap">Mi másG</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO + BUSCADOR -->
+  <section style="background:linear-gradient(160deg,#141310 0%,#2A140E 55%,#3A1409 100%);padding:64px 24px;position:relative;overflow:hidden">
+    <div style="position:absolute;top:-100px;right:-60px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,26,0.28),transparent 70%)"></div>
+    <div style="max-width:720px;margin:0 auto;text-align:center;position:relative">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;color:#FF6B1A;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Centro de ayuda</div>
+      <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:34px;color:#FFFFFF;margin:0 auto 20px;letter-spacing:-1px">¿En qué te ayudamos?</h1>
+      <div style="display:flex;align-items:center;gap:10px;background:#FFFFFF;border-radius:999px;padding:6px 6px 6px 20px;max-width:520px;margin:0 auto">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="11" cy="11" r="7" stroke="#6F7271" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="#6F7271" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input type="text" placeholder="Busca por palabra clave, ej. NIP, recarga, eSIM" style="flex:1;border:none;outline:none;font-size:14px;color:#141310;font-family:'Inter',sans-serif;background:transparent" />
+        <button style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;padding:12px 20px;border-radius:999px;border:none;background:#E9004C;color:#FFFFFF;cursor:pointer;white-space:nowrap">Buscar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORÍAS -->
+  <section style="padding:56px 24px 0;max-width:1080px;margin:0 auto">
+    <div class="masg-help-cats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:56px">
+      <a href="#paquetes-faq" style="display:flex;flex-direction:column;gap:10px;background:#F4F4F4;border-radius:16px;padding:22px;color:#141310">
+        <div style="width:36px;height:36px;border-radius:10px;background:rgba(233,0,76,0.1);display:flex;align-items:center;justify-content:center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="4" y="2" width="16" height="20" rx="3" stroke="#E9004C" stroke-width="1.6"/><circle cx="12" cy="18" r="1" fill="#E9004C"/></svg>
+        </div>
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px">Paquetes y activación</span>
+        <span style="font-size:12.5px;color:#6F7271">eSIM, SIM física, gigas, redes incluidas</span>
+      </a>
+      <a href="#recarga-faq" style="display:flex;flex-direction:column;gap:10px;background:#F4F4F4;border-radius:16px;padding:22px;color:#141310">
+        <div style="width:36px;height:36px;border-radius:10px;background:rgba(233,0,76,0.1);display:flex;align-items:center;justify-content:center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#E9004C" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#E9004C" stroke-width="1.6"/></svg>
+        </div>
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px">Recargas y pagos</span>
+        <span style="font-size:12.5px;color:#6F7271">Métodos de pago, comprobantes, errores</span>
+      </a>
+      <a href="#portabilidad-faq" style="display:flex;flex-direction:column;gap:10px;background:#F4F4F4;border-radius:16px;padding:22px;color:#141310">
+        <div style="width:36px;height:36px;border-radius:10px;background:rgba(233,0,76,0.1);display:flex;align-items:center;justify-content:center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.7 3.6 4.9 6.3 6.3l2.1-2.1c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.7 21 3 13.3 3 4c0-.6.4-1 1-1h3.6c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.3 0 .7-.2 1z" stroke="#E9004C" stroke-width="1.6"/></svg>
+        </div>
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px">Portabilidad</span>
+        <span style="font-size:12.5px;color:#6F7271">NIP, número temporal, trámite</span>
+      </a>
+      <a href="#suscripcion-faq" style="display:flex;flex-direction:column;gap:10px;background:#F4F4F4;border-radius:16px;padding:22px;color:#141310">
+        <div style="width:36px;height:36px;border-radius:10px;background:rgba(233,0,76,0.1);display:flex;align-items:center;justify-content:center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2v20M17 6H9.5a2.5 2.5 0 0 0 0 5H14a2.5 2.5 0 0 1 0 5H7" stroke="#E9004C" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px">Suscripción</span>
+        <span style="font-size:12.5px;color:#6F7271">Renovación automática, cancelación</span>
+      </a>
+      <a href="#afiliados-faq" style="display:flex;flex-direction:column;gap:10px;background:#F4F4F4;border-radius:16px;padding:22px;color:#141310">
+        <div style="width:36px;height:36px;border-radius:10px;background:rgba(233,0,76,0.1);display:flex;align-items:center;justify-content:center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M13.5 6.5a4 4 0 1 1-8 0 4 4 0 0 1 8 0zm-9 14a5.5 5.5 0 0 1 11 0" stroke="#E9004C" stroke-width="1.6"/></svg>
+        </div>
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px">Programa de afiliados</span>
+        <span style="font-size:12.5px;color:#6F7271">Comisiones, cobros, panel</span>
+      </a>
+      <a href="#cuenta-faq" style="display:flex;flex-direction:column;gap:10px;background:#F4F4F4;border-radius:16px;padding:22px;color:#141310">
+        <div style="width:36px;height:36px;border-radius:10px;background:rgba(233,0,76,0.1);display:flex;align-items:center;justify-content:center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5" stroke="#E9004C" stroke-width="1.6"/><path d="M5 20a7 7 0 0 1 14 0" stroke="#E9004C" stroke-width="1.6"/></svg>
+        </div>
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px">Mi másG</span>
+        <span style="font-size:12.5px;color:#6F7271">Cuenta, consumo, contraseña</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="padding:0 24px 32px;max-width:800px;margin:0 auto">
+    <div id="paquetes-faq" style="margin-bottom:44px">
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:22px;color:#141310;margin:0 0 16px">Paquetes y activación</h2>
+      <div style="display:flex;flex-direction:column;gap:1px;background:#EDEDED;border-radius:16px;overflow:hidden">
+        <details style="background:#FFFFFF;padding:18px 20px">
+          <summary style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14.5px;color:#141310;cursor:pointer;list-style:none">¿Cuál es la diferencia entre eSIM y SIM física?</summary>
+          <p style="font-size:13.5px;color:#6F7271;line-height:1.6;margin:10px 0 0">La eSIM se activa al instante escaneando un código QR, sin esperar envío. La SIM física llega a tu dirección y la activas insertándola en tu equipo.</p>
+        </details>
+        <details style="background:#FFFFFF;padding:18px 20px">
+          <summary style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14.5px;color:#141310;cursor:pointer;list-style:none">¿Cuánto tardan en activarse mis gigas?</summary>
+          <p style="font-size:13.5px;color:#6F7271;line-height:1.6;margin:10px 0 0">La activación es inmediata una vez confirmado el pago. Si no ves tus gigas después de 10 minutos, reinicia tu equipo.</p>
+        </details>
+        <details style="background:#FFFFFF;padding:18px 20px">
+          <summary style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14.5px;color:#141310;cursor:pointer;list-style:none">¿Qué redes sociales están incluidas sin consumir datos?</summary>
+          <p style="font-size:13.5px;color:#6F7271;line-height:1.6;margin:10px 0 0">Instagram, Facebook, Messenger, WhatsApp, X y Snapchat corren fuera de tu paquete de datos en todos los planes másG.</p>
+        </details>
+      </div>
+    </div>
+
+    <div id="recarga-faq" style="margin-bottom:44px">
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:22px;color:#141310;margin:0 0 16px">Recargas y pagos</h2>
+      <div style="display:flex;flex-direction:column;gap:1px;background:#EDEDED;border-radius:16px;overflow:hidden">
+        <details style="background:#FFFFFF;padding:18px 20px">
+          <summary style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14.5px;color:#141310;cursor:pointer;list-style:none">Hice una recarga y no la veo reflejada, ¿qué hago?</summary>
+          <p style="font-size:13.5px;color:#6F7271;line-height:1.6;margin:10px 0 0">Espera 10 minutos y revisa tu correo de comprobante. Si no llega, escríbenos por WhatsApp con tu número y el monto pagado.</p>
+        </details>
+        <details style="background:#FFFFFF;padding:18px 20px">
+          <summary style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14.5px;color:#141310;cursor:pointer;list-style:none">¿Las recargas tienen reembolso?</summary>
+          <p style="font-size:13.5px;color:#6F7271;line-height:1.6;margin:10px 0 0">Una vez procesada y confirmada, la recarga no es reembolsable. Por eso te pedimos confirmar los datos antes de pagar.</p>
+        </details>
+        <details style="background:#FFFFFF;padding:18px 20px">
+          <summary style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14.5px;color:#141310;cursor:pointer;list-style:none">¿Qué métodos de pago aceptan?</summary>
+          <p style="font-size:13.5px;color:#6F7271;line-height:1.6;margin:10px 0 0">Tarjeta de crédito o débito, procesadas de forma segura por Stripe.</p>
+        </details>
+      </div>
+    </div>
+
+    <div id="portabilidad-faq" style="margin-bottom:44px">
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:22px;color:#141310;margin:0 0 16px">Portabilidad</h2>
+      <div style="display:flex;flex-direction:column;gap:1px;background:#EDEDED;border-radius:16px;overflow:hidden">
+        <details style="background:#FFFFFF;padding:18px 20px">
+          <summary style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14.5px;color:#141310;cursor:pointer;list-style:none">¿Necesito tener línea másG antes de portar?</summary>
+          <p style="font-size:13.5px;color:#6F7271;line-height:1.6;margin:10px 0 0">Sí. Activa tu eSIM o SIM física másG primero; sin eso no podemos iniciar el trámite de portabilidad.</p>
+        </details>
+        <details style="background:#FFFFFF;padding:18px 20px">
+          <summary style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14.5px;color:#141310;cursor:pointer;list-style:none">¿Cómo consigo mi NIP?</summary>
+          <p style="font-size:13.5px;color:#6F7271;line-height:1.6;margin:10px 0 0">Llama o envía un SMS al 611 desde tu línea actual. El NIP es válido por 5 días.</p>
+        </details>
+        <details style="background:#FFFFFF;padding:18px 20px">
+          <summary style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14.5px;color:#141310;cursor:pointer;list-style:none">¿Cuánto tarda el trámite completo?</summary>
+          <p style="font-size:13.5px;color:#6F7271;line-height:1.6;margin:10px 0 0">Entre unos minutos y 24 horas, dependiendo de tu operador actual.</p>
+        </details>
+      </div>
+    </div>
+
+    <div id="suscripcion-faq" style="margin-bottom:44px">
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:22px;color:#141310;margin:0 0 16px">Suscripción</h2>
+      <div style="display:flex;flex-direction:column;gap:1px;background:#EDEDED;border-radius:16px;overflow:hidden">
+        <details style="background:#FFFFFF;padding:18px 20px">
+          <summary style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14.5px;color:#141310;cursor:pointer;list-style:none">¿Cómo cancelo mi suscripción?</summary>
+          <p style="font-size:13.5px;color:#6F7271;line-height:1.6;margin:10px 0 0">Desde tu panel Mi másG, en la sección Suscripción, puedes desactivar la renovación automática cuando quieras.</p>
+        </details>
+        <details style="background:#FFFFFF;padding:18px 20px">
+          <summary style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14.5px;color:#141310;cursor:pointer;list-style:none">¿Qué pasa si mi tarjeta es rechazada?</summary>
+          <p style="font-size:13.5px;color:#6F7271;line-height:1.6;margin:10px 0 0">Te avisamos por correo y SMS. Tienes 48 horas para actualizar tu método de pago antes de perder el beneficio.</p>
+        </details>
+      </div>
+    </div>
+
+    <div id="afiliados-faq" style="margin-bottom:44px">
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:22px;color:#141310;margin:0 0 16px">Programa de afiliados</h2>
+      <div style="display:flex;flex-direction:column;gap:1px;background:#EDEDED;border-radius:16px;overflow:hidden">
+        <details style="background:#FFFFFF;padding:18px 20px">
+          <summary style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14.5px;color:#141310;cursor:pointer;list-style:none">¿Cuánto gano por cada referido?</summary>
+          <p style="font-size:13.5px;color:#6F7271;line-height:1.6;margin:10px 0 0">$2 MXN de comisión por cada línea activa, todos los meses que siga activa.</p>
+        </details>
+        <details style="background:#FFFFFF;padding:18px 20px">
+          <summary style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14.5px;color:#141310;cursor:pointer;list-style:none">¿Cómo recibo mi pago?</summary>
+          <p style="font-size:13.5px;color:#6F7271;line-height:1.6;margin:10px 0 0">Registra tu cuenta o billetera en tu panel de afiliado y recibirás el pago automáticamente cada mes.</p>
+        </details>
+      </div>
+    </div>
+
+    <div id="cuenta-faq" style="margin-bottom:24px">
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:22px;color:#141310;margin:0 0 16px">Mi másG</h2>
+      <div style="display:flex;flex-direction:column;gap:1px;background:#EDEDED;border-radius:16px;overflow:hidden">
+        <details style="background:#FFFFFF;padding:18px 20px">
+          <summary style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14.5px;color:#141310;cursor:pointer;list-style:none">¿Dónde veo mi consumo de datos?</summary>
+          <p style="font-size:13.5px;color:#6F7271;line-height:1.6;margin:10px 0 0">Inicia sesión en Mi másG y revisa la sección Consumo, actualizada en tiempo real.</p>
+        </details>
+        <details style="background:#FFFFFF;padding:18px 20px">
+          <summary style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14.5px;color:#141310;cursor:pointer;list-style:none">Olvidé mi contraseña, ¿cómo la recupero?</summary>
+          <p style="font-size:13.5px;color:#6F7271;line-height:1.6;margin:10px 0 0">En la pantalla de inicio de sesión, toca "¿Olvidaste tu contraseña?" y sigue las instrucciones enviadas a tu correo.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section style="padding:0 24px 88px;max-width:800px;margin:0 auto">
+    <div style="background:#141310;border-radius:24px;padding:36px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+      <div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:19px;color:#FFFFFF;margin-bottom:6px">¿No encontraste tu respuesta?</div>
+        <div style="font-size:14px;color:#B7B5AE">Escríbenos por WhatsApp, respondemos rápido.</div>
+      </div>
+      <a href="https://wa.me/" target="_blank" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px;padding:14px 28px;border-radius:999px;background:#25D366;color:#FFFFFF;white-space:nowrap">Chatear por WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="ayuda" style="background:#141310;padding:64px 24px 32px">
+    <div class="masg-footer-grid" style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1.1fr;gap:28px;padding-bottom:40px;border-bottom:1px solid #2A2820">
+      <div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:22px;color:#FFFFFF;margin-bottom:12px">más<span style="color:#E9004C">G</span></div>
+        <p style="font-size:14px;color:#8A8C8B;line-height:1.6;max-width:260px">Conectividad prepago con toda la garra. Sin vueltas, sin letra chica.</p>
+        <p style="font-size:12px;color:#6F6D64;margin-top:12px">Una marca de másGlobal.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;color:#FFFFFF;margin-bottom:4px">Producto</div>
+        <a href="./másG Homepage.dc.html#paquetes" style="font-size:14px;color:#8A8C8B">Paquetes</a>
+        <a href="./másG Portabilidad.dc.html" style="font-size:14px;color:#8A8C8B">Portabilidad</a>
+        <a href="./másG Recarga.dc.html" style="font-size:14px;color:#8A8C8B">Recarga</a>
+        <a href="./másG Suscripción.dc.html" style="font-size:14px;color:#8A8C8B">Suscripción</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;color:#FFFFFF;margin-bottom:4px">Ayuda</div>
+        <a href="./másG Ayuda.dc.html" style="font-size:14px;color:#8A8C8B">Centro de ayuda</a>
+        <a href="./másG Ayuda.dc.html#recarga-faq" style="font-size:14px;color:#8A8C8B">Cobertura</a>
+        <a href="./másG Ayuda.dc.html" style="font-size:14px;color:#8A8C8B">Puntos de venta</a>
+        <a href="https://wa.me/" style="font-size:14px;color:#8A8C8B">Contacto</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;color:#FFFFFF;margin-bottom:4px">Mi másG</div>
+        <a href="./másG Mi másG.dc.html" style="font-size:14px;color:#8A8C8B">Iniciar sesión</a>
+        <a href="./másG Mi másG.dc.html" style="font-size:14px;color:#8A8C8B">Crear cuenta</a>
+        <a href="./másG Mi másG.dc.html#consumo" style="font-size:14px;color:#8A8C8B">Consumo</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;color:#FFFFFF;margin-bottom:4px">Legal</div>
+        <a href="#" style="font-size:14px;color:#8A8C8B">Términos y Condiciones</a>
+        <a href="#" style="font-size:14px;color:#8A8C8B">Política de Privacidad</a>
+        <a href="#" style="font-size:14px;color:#8A8C8B">Registro de ofertas</a>
+        <a href="#" style="font-size:14px;color:#8A8C8B">Colaboración con la justicia</a>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;color:#FFFFFF;margin:6px 0 0">Legales</div>
+        <a href="#" style="font-size:14px;color:#8A8C8B">Política de Uso Justo</a>
+        <a href="#" style="font-size:14px;color:#8A8C8B">Código de Prácticas Comerciales</a>
+        <a href="#" style="font-size:14px;color:#8A8C8B">Contrato de Adhesión</a>
+      </div>
+    </div>
+    <div style="max-width:1240px;margin:0 auto;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <span style="font-size:13px;color:#6F6D64">© 2026 másG. Todos los derechos reservados.</span>
+      <div style="display:flex;gap:20px">
+        <a href="#" style="font-size:13px;color:#6F6D64">Términos</a>
+        <a href="#" style="font-size:13px;color:#6F6D64">Privacidad</a>
+        <a href="#" style="font-size:13px;color:#6F6D64">Legales</a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/" target="_blank" style="position:fixed;bottom:24px;right:24px;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,0.25);z-index:60">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.92 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2m0 1.67a8.2 8.2 0 0 1 5.83 2.42 8.18 8.18 0 0 1 2.41 5.82c0 4.55-3.7 8.25-8.25 8.25a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.25-8.24m-4.7 4.36c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.35.99 2.51c.12.16 1.7 2.72 4.2 3.7 2.08.82 2.5.66 2.95.62.45-.04 1.46-.6 1.66-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.46-.28-.24-.12-1.46-.72-1.68-.8-.23-.08-.4-.12-.56.12-.16.24-.64.8-.79.97-.15.16-.29.18-.53.06-.24-.12-1.02-.38-1.95-1.2-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.37-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.56-1.36-.78-1.86-.2-.48-.4-.42-.56-.42h-.28"/></svg>
+  </a>
+</div>
+
+</x-dc>
+</body>
+</html>
